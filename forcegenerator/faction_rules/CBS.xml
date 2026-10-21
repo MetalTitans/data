@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+# MegaMek Data (C) 2025-2026 by The MegaMek Team is licensed under CC BY-NC-SA 4.0.
+# To view a copy of this license, visit https://creativecommons.org/licenses/by-nc-sa/4.0/
+#
+# NOTICE: The MegaMek organization is a non-profit group of volunteers
+# creating free software for the BattleTech community.
+#
+# MechWarrior, BattleMech, `Mech and AeroTech are registered trademarks
+# of The Topps Company, Inc. All Rights Reserved.
+#
+# Catalyst Game Labs and the Catalyst Game Labs logo are trademarks of
+# InMediaRes Productions, LLC.
+#
+# MechWarrior Copyright Microsoft Corporation. MegaMek Data was created under
+# Microsoft's "Game Content Usage Rules"
+# <https://www.xbox.com/en-US/developers/rules> and it is not endorsed by or
+# affiliated with Microsoft.
+-->
+<ruleset faction="CBS" ratingSystem="CLAN" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="formationRulesetSchema.xsd">
+
+    <defaults>
+        <echelon>%CLUSTER%</echelon>
+        <rankSystem>%RANK_CLAN%</rankSystem>
+        <rating>FL</rating>
+    </defaults>
+
+    <toc>
+        <unitType>
+            <option ifDateBetween="3060,">null,Mek,ProtoMek,Tank,VTOL,Infantry,BattleArmor,AeroSpaceFighter,Conventional Fighter,Warship,Dropship,Jumpship</option>
+            <option ifDateBetween="2870,3059">null,Mek,Tank,VTOL,Infantry,BattleArmor,AeroSpaceFighter,Conventional Fighter,Warship,Dropship,Jumpship</option>
+            <option ifDateBetween=",2869">null,Mek,Tank,VTOL,Infantry,AeroSpaceFighter,Conventional Fighter,Warship,Dropship,Jumpship</option>
+        </unitType>
+
+        <echelon>
+            <option ifUnitType="">%TOUMAN%,%GALAXY%,%CLUSTER%</option>
+            <option ifUnitType="Warship">%GALAXY%,%STAR%</option>
+            <option ifUnitType="Dropship|Jumpship">%STAR%</option>
+            <option ifUnitType="AeroSpaceFighter">%CLUSTER%,%TRINARY%,%BINARY%,%STAR%</option>
+            <option>%TRINARY%,%BINARY%,%STAR%</option>
+        </echelon>
+
+        <rating>
+            <option ifUnitType="Tank|VTOL">Keshik,FL:Front Line,SL:Second Line,Sol:Solahma,PG:Provisional Garrison</option>
+            <option ifUnitType="Infantry" ifDateBetween="2900,">SL:Second Line,PG:Provisional Garrison,Sol:Solahma</option>
+            <option ifEschelon="%TOUMAN%"></option>
+            <option ifEschelon="%GALAXY%">FL:Front Line,SL:Second Line</option>
+            <option>Keshik,FL:Front Line,SL:Second Line,Sol:Solahma,PG:Provisional Garrison</option>
+        </rating>
+    </toc>
+
+    <force echelon="%TOUMAN%" eschName="Touman">
+        <co>%KHAN%</co>
+        <xo title="Aide" position="0">%SAKHAN%</xo>
+
+        <subforces>
+            <subforce rating="Keshik" role="command"
+                      name="Blood Guard Keshik">%CLUSTER%
+            </subforce>
+            <subforce name="Blood Galaxy"
+                      unitType="Warship">%GALAXY%
+            </subforce>
+            <subforce rating="FL"
+                      name="Alpha Galaxy">%GALAXY%
+            </subforce>
+            <subforce rating="FL" ifDateBetween=",3059|3075,"
+                      name="Beta Galaxy">%GALAXY%
+            </subforce>
+            <subforce rating="FL" ifDateBetween=",3059"
+                      name="Delta Galaxy">%GALAXY%
+            </subforce>
+            <subforce rating="FL" ifDateBetween="3068,3074"
+                      name="Zeta Galaxy">%GALAXY%
+            </subforce>
+            <subforce rating="FL" ifDateBetween="3066,"
+                      name="Iota Galaxy">%GALAXY%
+            </subforce>
+            <subforce rating="FL" ifDateBetween=",3059"
+                      name="Kappa Galaxy">%GALAXY%
+            </subforce>
+            <subforce rating="FL" ifDateBetween="3010,3074"
+                      name="Omega Galaxy">%GALAXY%
+            </subforce>
+
+            <subforce rating="SL" ifDateBetween=",3059"
+                      name="Mu Provisional Galaxy">%GALAXY%
+            </subforce>
+            <subforce rating="SL"
+                      name="Omicron Provisional Galaxy" flags="protomek"
+                      ifDateBetween="3010,3074">%GALAXY%
+            </subforce>
+            <subforce rating="SL" name="Sigma Provisional Galaxy"
+                      ifDateBetween="2858,3072">%GALAXY%
+            </subforce>
+            <subforce rating="SL"
+                      name="Tau Provisional Galaxy">%GALAXY%
+            </subforce>
+            <subforce rating="SL" name="Upsilon Provisional Galaxy"
+                      ifDateBetween=",3072">%GALAXY%
+            </subforce>
+        </subforces>
+    </force>
+
+    <force echelon="%GALAXY%" eschName="Galaxy" ifUnitType="Warship">
+        <name>Blood Galaxy</name>
+        <co position="1">%GALAXY_CMDR%</co>
+
+        <subforces>
+            <subforce name="Blood Naval Star" unitType="Warship">%STAR%</subforce>
+        </subforces>
+    </force>
+
+    <!-- The naval reserve as a Clan naval star (5-6 vessels) nested under the Blood Galaxy,
+         rather than ships loose under the galaxy. -->
+    <force echelon="%STAR%" eschName="Naval Star" ifUnitType="Warship">
+        <name>Blood Naval Star</name>
+        <co>%STAR_CMDR%</co>
+
+        <subforces>
+            <!-- Supporting JumpShips keep the naval reserve a 5-6 vessel formation across the
+                 Clan's life as the named WarShip fleet is whittled down by losses. -->
+            <subforce unitType="Jumpship" num="2">%ELEMENT%</subforce>
+            <subforce chassis="Black Lion II Battlecruiser"
+                      fluffName="CBS Rocinante"
+                      ifDateBetween=",3072">%ELEMENT%
+            </subforce>
+            <subforce chassis="Aegis Heavy Cruiser"
+                      fluffName="CBS Exsanguine"
+                      ifDateBetween=",3082">%ELEMENT%
+            </subforce>
+            <subforce chassis="Lola III Destroyer"
+                      fluffName="CBS Blood Fury"
+                      ifDateBetween=",3064">%ELEMENT%
+            </subforce>
+            <subforce chassis="York Destroyer-Carrier"
+                      fluffName="CBS Stooping Kite"
+                      ifDateBetween="2950,3084">%ELEMENT%
+            </subforce>
+            <subforce chassis="Carrack Transport"
+                      fluffName="CBS Karianna Schmitt"
+                      ifDateBetween="3070,3084">%ELEMENT%
+            </subforce>
+        </subforces>
+    </force>
+
+    <force echelon="%GALAXY%" eschName="Galaxy">
+        <name>{greek} Galaxy</name>
+        <co position="0">%GALAXY_CMDR%</co>
+
+        <subforces ifRating="FL">
+            <subforceOption>
+                <option num="6">%CLUSTER%</option>
+                <option num="5">%CLUSTER%</option>
+            </subforceOption>
+            <!-- Aerospace lives with the combat galaxies now (one ASF cluster per front-line
+                 galaxy) rather than pooled in the naval reserve. Wrapped in a subforceOption so
+                 the engine generates it AFTER the combat clusters: SubForcesNode emits all plain
+                 <subforce> elements before any <subforceOption>, so a plain aero subforce would
+                 sort to the top of the galaxy regardless of XML order. -->
+            <subforceOption>
+                <option unitType="AeroSpaceFighter">%CLUSTER%</option>
+            </subforceOption>
+        </subforces>
+
+        <subforces ifRating="SL">
+            <subforceOption>
+                <option num="4">%CLUSTER%</option>
+                <option num="3">%CLUSTER%</option>
+            </subforceOption>
+        </subforces>
+    </force>
+
+    <!--All Blood Spirit clusters include three trinaries of Meks,
+    one BA/infantry, and one vehicle. Each front-line galaxy also fields
+    one Aerospace Cluster (aero was previously pooled in the naval reserve).-->
+
+    <force echelon="%CLUSTER%" eschName="Cluster" ifUnitType="AeroSpaceFighter">
+        <name>Aerospace Cluster</name>
+        <co>%STAR_COL%</co>
+
+        <subforces>
+            <subforceOption>
+                <option num="3" ifDateBetween="3071,">%TRINARY%</option>
+                <option num="4">%TRINARY%</option>
+                <option num="5" ifDateBetween=",3070">%TRINARY%</option>
+            </subforceOption>
+        </subforces>
+    </force>
+
+    <force echelon="%CLUSTER%" eschName="Cluster">
+        <name ifFlags="protomek" ifDateBetween="3074">Blood Cavalry</name>
+        <name ifRating="FL" ifWeightClass="A|H">Assault Cluster</name>
+        <name ifRating="FL" ifWeightClass="M">Battle Cluster</name>
+        <name ifRating="FL" ifWeightClass="L">Striker Cluster</name>
+        <name ifRating="SL">Crimson Guards Cluster</name>
+        <co>%STAR_COL%</co>
+        <xo ifRating="Keshik" title="Aide">%LOREMASTER%</xo>
+
+        <!-- Per-cluster-type weight targets (budget allocator). Clan Blood Spirit is a
+             resource-poor, striker/ProtoMek-leaning Clan: medium/light-centered, Assault a
+             clear minority. Picker rolls M~38/L~38/H~25/A0, so the M and L cluster targets
+             dominate the faction blend; what little Assault there is rides in the H and M
+             targets. Lore blend ~L25/M40/H25/A10. -->
+        <weightTarget ifWeightClass="A|H" unitType="Mek" spread="8">A:26,H:42,M:29,L:3</weightTarget>
+        <weightTarget ifWeightClass="M" unitType="Mek" spread="8">A:11,H:22,M:54,L:13</weightTarget>
+        <weightTarget ifWeightClass="L" unitType="Mek" spread="8">A:2,H:7,M:39,L:52</weightTarget>
+        <!-- Aerospace: no assault-class fighters exist (caps at Heavy). Poor Clan: lighter,
+             interceptor-leaning aero. One line covers every cluster. -->
+        <weightTarget unitType="AeroSpaceFighter" spread="8">A:0,H:30,M:42,L:28</weightTarget>
+        <!-- Vehicles: resource-poor second-line armor runs light/medium, cheaper than the Meks. -->
+        <weightTarget unitType="Tank" spread="8">A:2,H:25,M:38,L:35</weightTarget>
+
+        <weightClass>
+            <option weight="2">H</option>
+            <option ifRating="!Keshik" weight="3">M</option>
+            <option ifRating="!Keshik" weight="3">L</option>
+        </weightClass>
+
+        <subforces>
+            <subforceOption ifWeightClass="H|A">
+                <option weightClass="A,A,A" unitType="Mek" weight="3"
+                >%TRINARY%
+                </option>
+                <option weightClass="A,A,H" unitType="Mek" weight="4"
+                >%TRINARY%
+                </option>
+                <option weightClass="A,A,M" unitType="Mek" weight="2"
+                >%TRINARY%
+                </option>
+                <option weightClass="A,H,H" unitType="Mek" weight="2"
+                >%TRINARY%
+                </option>
+            </subforceOption>
+            <subforceOption ifWeightClass="M">
+                <option weightClass="M,M,M" unitType="Mek" weight="3"
+                >%TRINARY%
+                </option>
+                <option weightClass="H,M,M" unitType="Mek" weight="3"
+                >%TRINARY%
+                </option>
+                <option weightClass="M,M,L" unitType="Mek" weight="2"
+                >%TRINARY%
+                </option>
+                <option weightClass="H,M,L" unitType="Mek" weight="2"
+                >%TRINARY%
+                </option>
+                <option weightClass="A,M,M" unitType="Mek" weight="2"
+                >%TRINARY%
+                </option>
+                <option weightClass="H,H,M" unitType="Mek" weight="1"
+                >%TRINARY%
+                </option>
+            </subforceOption>
+            <subforceOption ifWeightClass="L">
+                <option weightClass="H,M,L" unitType="Mek"
+                >%TRINARY%
+                </option>
+                <option weightClass="M,M,M" unitType="Mek"
+                >%TRINARY%
+                </option>
+                <option weightClass="H,L,L" unitType="Mek"
+                >%TRINARY%
+                </option>
+                <option weightClass="M,M,L" unitType="Mek"
+                >%TRINARY%
+                </option>
+                <option weightClass="M,L,L" unitType="Mek"
+                >%TRINARY%
+                </option>
+                <option weightClass="L,L,L" unitType="Mek"
+                >%TRINARY%
+                </option>
+            </subforceOption>
+            <subforceOption ifWeightClass="A">
+                <option weightClass="A" unitType="Tank"
+                        weight="3">%TRINARY%
+                </option>
+                <option weightClass="H" unitType="Tank"
+                        weight="2">%TRINARY%
+                </option>
+                <option weightClass="M" unitType="Tank"
+                        weight="1">%TRINARY%
+                </option>
+            </subforceOption>
+            <subforceOption ifWeightClass="H">
+                <option weightClass="A" unitType="Tank"
+                >%TRINARY%
+                </option>
+                <option weightClass="H" unitType="Tank"
+                        weight="3">%TRINARY%
+                </option>
+                <option weightClass="M" unitType="Tank"
+                >%TRINARY%
+                </option>
+            </subforceOption>
+            <subforceOption ifWeightClass="M">
+                <option weightClass="A" unitType="Tank"
+                >%TRINARY%
+                </option>
+                <option weightClass="H" unitType="Tank"
+                        weight="3">%TRINARY%
+                </option>
+                <option weightClass="M" unitType="Tank"
+                        weight="2">%TRINARY%
+                </option>
+                <option weightClass="L" unitType="Tank"
+                        weight="3">%TRINARY%
+                </option>
+            </subforceOption>
+            <subforceOption ifWeightClass="L">
+                <option weightClass="H" unitType="Tank"
+                        weight="1">%TRINARY%
+                </option>
+                <option weightClass="M" unitType="Tank"
+                        weight="2">%TRINARY%
+                </option>
+                <option weightClass="L" unitType="Tank"
+                        weight="3">%TRINARY%
+                </option>
+            </subforceOption>
+
+            <subforceOption>
+                <option ifDateBetween="2880," unitType="BattleArmor"
+                        weight="2">%TRINARY%
+                </option>
+                <option ifDateBetween="2950," unitType="BattleArmor"
+                        ifRating="FL|Keshik" weight="2">%TRINARY%
+                </option>
+                <option ifDateBetween=",2869" unitType="Infantry"
+                        weight="2">%TRINARY%
+                </option>
+                <option ifRating="SL|Sol|PG" unitType="Infantry"
+                        weight="2">%TRINARY%
+                </option>
+            </subforceOption>
+        </subforces>
+    </force>
+
+    <force echelon="%TRINARY%" eschName="Trinary" ifUnitType="Mek">
+        <name ifRole="command">Trinary [Command]</name>
+        <name ifWeightClass="H|A"
+        >{ordinal:distinct} Trinary [Assault]
+        </name>
+        <name ifWeightClass="M">{ordinal:distinct} Trinary [Battle]</name>
+        <name ifWeightClass="L">{ordinal:distinct} Trinary [Striker]</name>
+        <co>%STAR_CAPTAIN%</co>
+
+        <weightClass>
+            <option weight="1">A</option>
+            <option weight="3">H</option>
+            <option weight="2">M</option>
+            <option weight="1">L</option>
+        </weightClass>
+
+        <!--By 3074 Omicron Provisional Galaxy was built around
+        ProtoMeks.-->
+        <unitType ifUnitType="Mek" ifFlags="protomek" ifDateBetween="3074,">
+            <option>ProtoMek</option>
+        </unitType>
+
+        <!-- As dependence on PMs grows, include entire trinaries
+        after 3070 -->
+
+        <ruleGroup>
+            <unitType ifUnitType="Mek" ifDateBetween="3070,"
+                      ifRole="!command" ifTopLevel="0">
+                <option>ProtoMek</option>
+                <option weight="5" />
+            </unitType>
+        </ruleGroup>
+
+        <subforces>
+            <subforceOption ifWeightClass="A">
+                <option weightClass="A,A,A">%STAR%</option>
+                <option weightClass="A,A,H" weight="3">%STAR%</option>
+                <option weightClass="A,A,L">%STAR%</option>
+                <option weightClass="A,A,M" weight="2">%STAR%</option>
+                <option weightClass="A,H,H" weight="3">%STAR%</option>
+            </subforceOption>
+            <subforceOption ifWeightClass="H">
+                <option weightClass="A,H,M" weight="3">%STAR%</option>
+                <option weightClass="A,H,L">%STAR%</option>
+                <option weightClass="A,M,M">%STAR%</option>
+                <option weightClass="H,H,H" weight="2">%STAR%</option>
+                <option weightClass="H,H,M" weight="2">%STAR%</option>
+            </subforceOption>
+            <subforceOption ifWeightClass="M">
+                <option weightClass="A,M,L">%STAR%</option>
+                <option weightClass="H,M,L" weight="3">%STAR%</option>
+                <option weightClass="H,L,L">%STAR%</option>
+                <option weightClass="M,M,M" weight="2">%STAR%</option>
+                <option weightClass="M,M,L" weight="2">%STAR%</option>
+            </subforceOption>
+            <subforceOption ifWeightClass="L">
+                <option weightClass="A,L,L">%STAR%</option>
+                <option weightClass="M,L,L" weight="4">%STAR%</option>
+                <option weightClass="L,L,L" weight="3">%STAR%</option>
+            </subforceOption>
+        </subforces>
+    </force>
+
+    <force echelon="%STAR%" eschName="Star" ifUnitType="Mek|ProtoMek">
+        <name>{phonetic} {name:parent} Star</name>
+        <co>%STAR_CMDR%</co>
+
+        <weightClass>
+            <option weight="1">A</option>
+            <option weight="3">H</option>
+            <option weight="2">M</option>
+            <option weight="1">L</option>
+            <option ifRole="command" weight="1">A</option>
+            <option ifRole="command" weight="1">H</option>
+        </weightClass>
+
+        <unitType ifUnitType="Mek" ifDateBetween="3060," ifRole="!command">
+            <option weight="6" />
+            <option>ProtoMek</option>
+            <option ifDateBetween="3067,">ProtoMek</option>
+            <option ifDateBetween="3075,">ProtoMek</option>
+        </unitType>
+
+        <ruleGroup>
+            <formation ifIndex="0">
+                <option weight="30" ifWeightClass="H|A">Battle</option>
+                <option weight="12" ifWeightClass="H|A">Heavy Battle</option>
+                <option weight="20" ifWeightClass="M">Medium Battle</option>
+                <option weight="20" ifWeightClass="L">Light Battle</option>
+                <option weight="12" ifWeightClass="H|A">Assault</option>
+                <option weight="8" ifWeightClass="L|M|H">Striker/Cavalry</option>
+                <option weight="4" ifWeightClass="H|A">Heavy Striker/Cavalry</option>
+                <option weight="4" ifWeightClass="L">Light Striker/Cavalry</option>
+                <option weight="1" ifWeightClass="L|M|H">Pursuit</option>
+                <option weight="1" role="+urban">Urban</option>
+            </formation>
+
+            <formation ifIndex="!0">
+                <option weight="20">Fire</option>
+                <option weight="3">Fire Support</option>
+                <option weight="2" ifWeightClass="H|A">Direct Fire</option>
+                <option weight="2" ifWeightClass="L|M">Light Fire</option>
+                <option weight="1" role="+anti_aircraft">Anti-Air</option>
+                <option weight="24" ifWeightClass="H|A">Battle</option>
+                <option weight="6" ifIndex="0,1">Battle</option>
+                <option weight="12" ifWeightClass="H|A">Heavy Battle</option>
+                <option weight="20" ifWeightClass="M">Medium Battle</option>
+                <option weight="20" ifWeightClass="L">Light Battle</option>
+                <option weight="6" ifWeightClass="H|A">Assault</option>
+                <option weight="4" ifWeightClass="L|M|H">Striker/Cavalry</option>
+                <option weight="4" ifWeightClass="H|A">Heavy Striker/Cavalry</option>
+                <option weight="2" ifWeightClass="L">Light Striker/Cavalry</option>
+                <option weight="1" ifWeightClass="L|M|H">Pursuit</option>
+                <option weight="1" ifWeightClass="L|M|H">Ranger</option>
+                <option weight="1" ifWeightClass="L|M|H">Probe</option>
+                <option weight="1" ifWeightClass="L|M|H">Sweep</option>
+                <option weight="1" role="+urban">Urban</option>
+                <option weight="24" ifWeightClass="L|M" role="+recon">Recon</option>
+                <option weight="8" ifWeightClass="H" role="+recon">Heavy Recon</option>
+                <option weight="6" ifWeightClass="L" role="+recon">Light Recon</option>
+            </formation>
+        </ruleGroup>
+
+        <subforces>
+            <asParent />
+        </subforces>
+    </force>
+</ruleset>

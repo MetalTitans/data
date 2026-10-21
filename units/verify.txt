@@ -1,0 +1,50 @@
+# MegaMek Data (C) 2025 by The MegaMek Team is licensed under CC BY-NC-SA 4.0.
+# To view a copy of this license, visit https://creativecommons.org/licenses/by-nc-sa/4.0/
+#
+# NOTICE: The MegaMek organization is a non-profit group of volunteers
+# creating free software for the BattleTech community.
+#
+# MechWarrior, BattleMech, `Mech and AeroTech are registered trademarks
+# of The Topps Company, Inc. All Rights Reserved.
+#
+# Catalyst Game Labs and the Catalyst Game Labs logo are trademarks of
+# InMediaRes Productions, LLC.
+#
+# MechWarrior Copyright Microsoft Corporation. MegaMek Data was created under
+# Microsoft's "Game Content Usage Rules"
+# <https://www.xbox.com/en-US/developers/rules> and it is not endorsed by or
+# affiliated with Microsoft.
+
+To check whether unit files are legal designs, run the script in the
+metal-titans-data folder (the one above this) for your system, from wherever
+the files are:
+
+  Windows (cmd):         verify.bat <file> [<file> ...]
+  Windows (PowerShell):  .\verify.ps1 <file> [<file> ...]
+  Linux and macOS:       ./verify.sh <file> [<file> ...]
+
+They find the game at ../metal-titans beside that folder (set METAL_TITANS to point
+elsewhere) and its Godot (set GODOT to name another executable). From the
+metal-titans folder the same check is:
+
+godot --headless --path . --script res://tools/verify_unit.gd -- <file> [<file> ...]
+
+where each <file> is an .mtf or .blk unit file anywhere on disk. Each file is
+reported as VALID, INVALID (with each reason), REFUSED (not readable as a
+unit) or UNKNOWN (no verifier for its unit type yet), with its weight. The
+command exits with 0 when every file is valid and 1 otherwise.
+
+  --options <file>   use another options file in place of the one beside
+                     this file (UnitVerifierOptions.xml)
+  --out <file>       also write the report to that file
+
+Every unit in unit_files.zip is checked the same way by the game, which marks
+the illegal ones in the hangar and the random army.
+
+The verification options are in UnitVerifierOptions.xml, beside this file:
+one section per unit type (mek, protomek, tank, aero, ba, infantry), with the
+weight rounding, how far over or under weight a unit may be, which checks
+run, how late a part may be introduced, and which equipment that failed to
+load is ignored. A section or value left out takes MegaMek's default.
+
+docs/UNIT_VERIFIER.md in the metal-titans folder says what each option does.
