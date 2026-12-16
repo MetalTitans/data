@@ -82,14 +82,20 @@
 
         <attachedForces>
             <subforce unitType="AeroSpaceFighter"
-                      name="Aerospace Support">%WING%
+                      name="Aerospace {echelon}">%WING%
             </subforce>
             <subforce unitType="Tank"
-                      name="Armor Support">%BATTALION%
+                      name="Armor {echelon}">%BATTALION%
             </subforce>
             <subforce unitType="Infantry"
-                      name="Infantry Support">%REGIMENT%
+                      name="Infantry {echelon}">%REGIMENT%
             </subforce>
+            <!-- Optional ground engineer support, attached at the regiment's ground level rather than under
+                 the aerospace wing, where it does not belong (same move as IS.xml). -->
+            <subforceOption>
+                <option weight="2" unitType="Infantry" role="engineer">%COMPANY%</option>
+                <option weight="1" />
+            </subforceOption>
         </attachedForces>
     </force>
 
@@ -225,13 +231,6 @@
                       num="3">%SQUADRON%
             </subforce>
         </subforces>
-
-        <attachedForces>
-            <subforceOption>
-                <option weight="2" unitType="Infantry" role="engineer">%COMPANY%</option>
-                <option weight="1" />
-            </subforceOption>
-        </attachedForces>
     </force>
 
     <force echelon="%SQUADRON%" eschName="Company" ifAugmented="1"

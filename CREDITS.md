@@ -1,8 +1,10 @@
 # Game data: third-party notice
 
 The unit files, force generator, names, random assignment tables, sourcebooks
-and universe data in this folder are from **MegaMek** 0.51.00.1, its `data`
-folder, by **The MegaMek Team**: https://megamek.org
+and universe data in this folder are from **MegaMek**, by **The MegaMek Team**:
+https://megamek.org. They are from its data repository as of December 14, 2026
+(https://github.com/MegaMek/mm-data, commit 8c51d57221), except the names, which
+are from the `data` folder of MegaMek 0.51.00.1.
 
 ## Which license covers what
 
@@ -11,7 +13,7 @@ folder, by **The MegaMek Team**: https://megamek.org
 | MegaMek Data, The MegaMek Team | CC BY-NC-SA 4.0 | `LICENSE-megamek-data.txt`, MegaMek's own `LICENSE.assets`, copied unchanged |
 | Metal Titans | the game's own | `verify.bat`, `verify.ps1` and `verify.sh`, written for this game |
 
-Everything else in this folder is from MegaMek: "MegaMek Data (C) 2025 by The
+Everything else in this folder is from MegaMek: "MegaMek Data (C) 2025-2026 by The
 MegaMek Team is licensed under CC BY-NC-SA 4.0"
 (https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
