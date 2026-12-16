@@ -1,0 +1,4254 @@
+{
+ "_generated": {
+  "by": "extract_tech.py",
+  "from": "upstream 0.51.01",
+  "warning": "Generated -- do not edit. The advancements are read out of the Java; only which constant each slot uses is transcribed, and each names its source below.",
+  "form": "Each advancement is the form tech_advancement.py writes: rating, availability per era [SL, SW, CLAN, DA], and effective IS/Clan years [prototype, production, common, extinct, reintroduced], -1 for none.",
+  "sources": {
+   "engines": "Engine.getTechAdvancement; clan = Engine.CLAN_ENGINE, large = rating over 400, support = Engine.SUPPORT_VEE_ENGINE",
+   "gyros": "Mek.GYRO_TA by Mek.GYRO_*",
+   "cockpits": "Mek.COCKPIT_TA by Mek.COCKPIT_*",
+   "mekConstruction": "Mek.getTechAdvancement, in branch order",
+   "lam": "LandAirMek.TA_LAM by LAM_STANDARD / LAM_BIMODAL",
+   "quadVee": "QuadVee.getConstructionTechAdvancement",
+   "structures": "EquipmentType.getStructureTechAdvancement; null is TA_NONE",
+   "heatSinks": "the MiscType rows the heat sink header names",
+   "aeroCockpits": "Aero.COCKPIT_TA by Aero.COCKPIT_*",
+   "battleArmor": "BattleArmor.TA_BATTLEARMOR by weight class",
+   "protoMek": "ProtoMek.TA_STANDARD_PROTOMEK, TA_QUAD, TA_ULTRA, TA_GLIDER",
+   "supportVehicles": "SupportTank, SupportVTOL, FixedWingSupport.getConstructionTechAdvancement constants",
+   "infantry": "ConvInfantry.getConstructionTechAdvancement, Infantry.getMotiveTechAdvancement by movement mode (beast: a mounted platoon), and the specialization advancements ConvInfantry.addSystemTechAdvancement adds",
+   "unit": "Entity / Mek / Tank / VTOL / Aero / ConvFighter / BattleArmor / ProtoMek unit-wide advancements"
+  }
+ },
+ "engines": {
+  "combustion": {
+   "standard": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "INTRO",
+    "availability": [
+     "A",
+     "A",
+     "A",
+     "A"
+    ],
+    "is": [
+     2100,
+     2100,
+     2295,
+     -1,
+     -1
+    ],
+    "clan": [
+     2100,
+     2100,
+     2295,
+     -1,
+     -1
+    ]
+   },
+   "large": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "EXPERIMENTAL",
+    "availability": [
+     "A",
+     "A",
+     "A",
+     "A"
+    ],
+    "is": [
+     -1,
+     2630,
+     3115,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     2630,
+     3115,
+     -1,
+     -1
+    ]
+   },
+   "support": {
+    "base": "ALL",
+    "rating": "B",
+    "level": "STANDARD",
+    "availability": [
+     "A",
+     "A",
+     "A",
+     "A"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   }
+  },
+  "fusion": {
+   "standard": {
+    "base": "ALL",
+    "rating": "D",
+    "level": "INTRO",
+    "availability": [
+     "C",
+     "E",
+     "D",
+     "D"
+    ],
+    "is": [
+     2100,
+     2100,
+     2295,
+     -1,
+     -1
+    ],
+    "clan": [
+     2100,
+     2100,
+     2295,
+     -1,
+     -1
+    ]
+   },
+   "large": {
+    "base": "ALL",
+    "rating": "D",
+    "level": "EXPERIMENTAL",
+    "availability": [
+     "C",
+     "E",
+     "D",
+     "D"
+    ],
+    "is": [
+     2630,
+     3080,
+     3115,
+     -1,
+     -1
+    ],
+    "clan": [
+     2630,
+     3080,
+     3115,
+     -1,
+     -1
+    ]
+   },
+   "support": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "STANDARD",
+    "availability": [
+     "C",
+     "E",
+     "D",
+     "C"
+    ],
+    "is": [
+     2100,
+     2100,
+     2100,
+     -1,
+     -1
+    ],
+    "clan": [
+     2100,
+     2100,
+     2100,
+     -1,
+     -1
+    ]
+   }
+  },
+  "xl": {
+   "standard": {
+    "base": "IS",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "D",
+     "F",
+     "E",
+     "D"
+    ],
+    "is": [
+     2556,
+     2579,
+     3045,
+     2865,
+     3035
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "large": {
+    "base": "IS",
+    "rating": "E",
+    "level": "EXPERIMENTAL",
+    "availability": [
+     "D",
+     "F",
+     "E",
+     "E"
+    ],
+    "is": [
+     2630,
+     3080,
+     -1,
+     2822,
+     3054
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "clan": {
+    "base": "CLAN",
+    "rating": "F",
+    "level": "STANDARD",
+    "availability": [
+     "D",
+     "E",
+     "D",
+     "D"
+    ],
+    "is": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     2819,
+     2827,
+     2829,
+     -1,
+     -1
+    ]
+   },
+   "clanLarge": {
+    "base": "CLAN",
+    "rating": "F",
+    "level": "EXPERIMENTAL",
+    "availability": [
+     "D",
+     "F",
+     "E",
+     "E"
+    ],
+    "is": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     2845,
+     3075,
+     -1,
+     -1,
+     -1
+    ]
+   }
+  },
+  "xxl": {
+   "standard": {
+    "base": "IS",
+    "rating": "F",
+    "level": "ADVANCED",
+    "availability": [
+     "X",
+     "X",
+     "F",
+     "E"
+    ],
+    "is": [
+     3055,
+     3120,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "large": {
+    "base": "IS",
+    "rating": "F",
+    "level": "EXPERIMENTAL",
+    "availability": [
+     "X",
+     "X",
+     "F",
+     "F"
+    ],
+    "is": [
+     2630,
+     3125,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "clan": {
+    "base": "CLAN",
+    "rating": "F",
+    "level": "ADVANCED",
+    "availability": [
+     "X",
+     "X",
+     "F",
+     "E"
+    ],
+    "is": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     3030,
+     3120,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "clanLarge": {
+    "base": "CLAN",
+    "rating": "F",
+    "level": "EXPERIMENTAL",
+    "availability": [
+     "X",
+     "X",
+     "F",
+     "F"
+    ],
+    "is": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     2630,
+     3125,
+     -1,
+     -1,
+     -1
+    ]
+   }
+  },
+  "fuel_cell": {
+   "standard": {
+    "base": "ALL",
+    "rating": "D",
+    "level": "ADVANCED",
+    "availability": [
+     "C",
+     "D",
+     "D",
+     "C"
+    ],
+    "is": [
+     2295,
+     2470,
+     3078,
+     -1,
+     -1
+    ],
+    "clan": [
+     2295,
+     2470,
+     3078,
+     -1,
+     -1
+    ]
+   },
+   "support": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "STANDARD",
+    "availability": [
+     "B",
+     "C",
+     "C",
+     "B"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   }
+  },
+  "light": {
+   "standard": {
+    "base": "IS",
+    "rating": "D",
+    "level": "STANDARD",
+    "availability": [
+     "X",
+     "X",
+     "E",
+     "D"
+    ],
+    "is": [
+     3050,
+     3062,
+     3067,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "large": {
+    "base": "IS",
+    "rating": "D",
+    "level": "EXPERIMENTAL",
+    "availability": [
+     "X",
+     "X",
+     "E",
+     "E"
+    ],
+    "is": [
+     3059,
+     3065,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   }
+  },
+  "compact": {
+   "standard": {
+    "base": "IS",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "X",
+     "X",
+     "E",
+     "D"
+    ],
+    "is": [
+     3055,
+     3066,
+     3067,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   }
+  },
+  "fission": {
+   "standard": {
+    "base": "IS",
+    "rating": "D",
+    "level": "ADVANCED",
+    "availability": [
+     "E",
+     "E",
+     "D",
+     "D"
+    ],
+    "is": [
+     2470,
+     2882,
+     3079,
+     -1,
+     -1
+    ],
+    "clan": [
+     2470,
+     2882,
+     3079,
+     -1,
+     -1
+    ]
+   },
+   "support": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "STANDARD",
+    "availability": [
+     "E",
+     "E",
+     "D",
+     "C"
+    ],
+    "is": [
+     2100,
+     2100,
+     2100,
+     -1,
+     -1
+    ],
+    "clan": [
+     2100,
+     2100,
+     2100,
+     -1,
+     -1
+    ]
+   }
+  },
+  "none": {
+   "standard": {
+    "base": "ALL",
+    "rating": "A",
+    "level": "STANDARD",
+    "availability": [
+     "A",
+     "A",
+     "A",
+     "A"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   }
+  },
+  "maglev": {
+   "standard": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "STANDARD",
+    "availability": [
+     "D",
+     "F",
+     "E",
+     "D"
+    ],
+    "is": [
+     2100,
+     2100,
+     2100,
+     -1,
+     -1
+    ],
+    "clan": [
+     2100,
+     2100,
+     2100,
+     -1,
+     -1
+    ]
+   }
+  },
+  "steam": {
+   "standard": {
+    "base": "ALL",
+    "rating": "A",
+    "level": "STANDARD",
+    "availability": [
+     "A",
+     "A",
+     "A",
+     "A"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   }
+  },
+  "battery": {
+   "standard": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "STANDARD",
+    "availability": [
+     "A",
+     "B",
+     "A",
+     "A"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   }
+  },
+  "solar": {
+   "standard": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "STANDARD",
+    "availability": [
+     "C",
+     "D",
+     "C",
+     "C"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   }
+  },
+  "external": {
+   "standard": {
+    "base": "ALL",
+    "rating": "B",
+    "level": "STANDARD",
+    "availability": [
+     "C",
+     "D",
+     "C",
+     "C"
+    ],
+    "is": [
+     -1,
+     -1,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     1950,
+     -1,
+     -1
+    ]
+   }
+  }
+ },
+ "gyros": {
+  "standard": {
+   "base": "ALL",
+   "rating": "D",
+   "level": "INTRO",
+   "availability": [
+    "C",
+    "C",
+    "C",
+    "C"
+   ],
+   "is": [
+    2295,
+    2350,
+    2505,
+    -1,
+    -1
+   ],
+   "clan": [
+    2295,
+    2350,
+    2505,
+    -1,
+    -1
+   ]
+  },
+  "xl": {
+   "base": "IS",
+   "rating": "E",
+   "level": "STANDARD",
+   "availability": [
+    "X",
+    "X",
+    "E",
+    "D"
+   ],
+   "is": [
+    3050,
+    3067,
+    3072,
+    -1,
+    -1
+   ],
+   "clan": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "compact": {
+   "base": "IS",
+   "rating": "E",
+   "level": "STANDARD",
+   "availability": [
+    "X",
+    "X",
+    "E",
+    "D"
+   ],
+   "is": [
+    3050,
+    3068,
+    3072,
+    -1,
+    -1
+   ],
+   "clan": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "heavy_duty": {
+   "base": "IS",
+   "rating": "E",
+   "level": "STANDARD",
+   "availability": [
+    "X",
+    "X",
+    "E",
+    "D"
+   ],
+   "is": [
+    3050,
+    3067,
+    3072,
+    -1,
+    -1
+   ],
+   "clan": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "none": {
+   "base": "IS",
+   "rating": "A",
+   "level": "ADVANCED",
+   "availability": [
+    "A",
+    "A",
+    "A",
+    "A"
+   ],
+   "is": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "superheavy": {
+   "base": "IS",
+   "rating": "D",
+   "level": "ADVANCED",
+   "availability": [
+    "X",
+    "F",
+    "F",
+    "F"
+   ],
+   "is": [
+    2900,
+    2940,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  }
+ },
+ "cockpits": {
+  "standard": {
+   "base": "ALL",
+   "rating": "D",
+   "level": "INTRO",
+   "availability": [
+    "C",
+    "C",
+    "C",
+    "C"
+   ],
+   "is": [
+    2463,
+    2470,
+    2487,
+    -1,
+    -1
+   ],
+   "clan": [
+    2463,
+    2470,
+    2487,
+    -1,
+    -1
+   ]
+  },
+  "small": {
+   "base": "ALL",
+   "rating": "E",
+   "level": "STANDARD",
+   "availability": [
+    "X",
+    "X",
+    "E",
+    "D"
+   ],
+   "is": [
+    3055,
+    3067,
+    3080,
+    -1,
+    -1
+   ],
+   "clan": [
+    -1,
+    3080,
+    3080,
+    -1,
+    -1
+   ]
+  },
+  "command_console": {
+   "base": "ALL",
+   "rating": "D",
+   "level": "ADVANCED",
+   "availability": [
+    "C",
+    "F",
+    "E",
+    "D"
+   ],
+   "is": [
+    2620,
+    2631,
+    -1,
+    2855,
+    3025
+   ],
+   "clan": [
+    2620,
+    2631,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "torso_mounted": {
+   "base": "ALL",
+   "rating": "D",
+   "level": "EXPERIMENTAL",
+   "availability": [
+    "X",
+    "X",
+    "F",
+    "F"
+   ],
+   "is": [
+    3053,
+    3075,
+    3100,
+    -1,
+    -1
+   ],
+   "clan": [
+    3055,
+    3075,
+    3100,
+    -1,
+    -1
+   ]
+  },
+  "dual": {
+   "base": "ALL",
+   "rating": "D",
+   "level": "UNOFFICIAL",
+   "availability": [
+    "C",
+    "C",
+    "C",
+    "C"
+   ],
+   "is": [
+    2463,
+    2470,
+    2487,
+    -1,
+    -1
+   ],
+   "clan": [
+    2463,
+    2470,
+    2487,
+    -1,
+    -1
+   ]
+  },
+  "industrial": {
+   "base": "ALL",
+   "rating": "C",
+   "level": "STANDARD",
+   "availability": [
+    "B",
+    "C",
+    "C",
+    "B"
+   ],
+   "is": [
+    2464,
+    2470,
+    2490,
+    -1,
+    -1
+   ],
+   "clan": [
+    2464,
+    2470,
+    2490,
+    -1,
+    -1
+   ]
+  },
+  "primitive": {
+   "base": "ALL",
+   "rating": "D",
+   "level": "ADVANCED",
+   "availability": [
+    "D",
+    "X",
+    "X",
+    "F"
+   ],
+   "is": [
+    2425,
+    2439,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    2425,
+    2439,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "primitive_industrial": {
+   "base": "ALL",
+   "rating": "C",
+   "level": "ADVANCED",
+   "availability": [
+    "C",
+    "X",
+    "X",
+    "F"
+   ],
+   "is": [
+    2295,
+    2350,
+    -1,
+    2520,
+    -1
+   ],
+   "clan": [
+    2295,
+    2350,
+    -1,
+    2520,
+    -1
+   ]
+  },
+  "superheavy": {
+   "base": "IS",
+   "rating": "E",
+   "level": "ADVANCED",
+   "availability": [
+    "X",
+    "X",
+    "F",
+    "E"
+   ],
+   "is": [
+    3055,
+    3076,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "superheavy_tripod": {
+   "base": "IS",
+   "rating": "E",
+   "level": "ADVANCED",
+   "availability": [
+    "X",
+    "F",
+    "X",
+    "F"
+   ],
+   "is": [
+    3125,
+    3135,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "tripod": {
+   "base": "IS",
+   "rating": "F",
+   "level": "ADVANCED",
+   "availability": [
+    "X",
+    "X",
+    "X",
+    "F"
+   ],
+   "is": [
+    2585,
+    2702,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "interface": {
+   "base": "ALL",
+   "rating": "E",
+   "level": "EXPERIMENTAL",
+   "availability": [
+    "X",
+    "X",
+    "F",
+    "F"
+   ],
+   "is": [
+    3069,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    3078,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "vrrp": {
+   "base": "IS",
+   "rating": "E",
+   "level": "EXPERIMENTAL",
+   "availability": [
+    "X",
+    "X",
+    "F",
+    "X"
+   ],
+   "is": [
+    3052,
+    -1,
+    -1,
+    3055,
+    -1
+   ],
+   "clan": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "quadvee": {
+   "base": "CLAN",
+   "rating": "F",
+   "level": "ADVANCED",
+   "availability": [
+    "X",
+    "X",
+    "X",
+    "F"
+   ],
+   "is": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    3125,
+    3135,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "superheavy_industrial": {
+   "base": "IS",
+   "rating": "D",
+   "level": "ADVANCED",
+   "availability": [
+    "X",
+    "F",
+    "F",
+    "F"
+   ],
+   "is": [
+    2900,
+    2940,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "superheavy_command_console": {
+   "base": "IS",
+   "rating": "E",
+   "level": "ADVANCED",
+   "availability": [
+    "X",
+    "X",
+    "F",
+    "E"
+   ],
+   "is": [
+    3055,
+    3076,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "small_command_console": {
+   "base": "ALL",
+   "rating": "E",
+   "level": "ADVANCED",
+   "availability": [
+    "X",
+    "X",
+    "E",
+    "D"
+   ],
+   "is": [
+    3055,
+    3067,
+    3080,
+    -1,
+    -1
+   ],
+   "clan": [
+    -1,
+    3080,
+    3080,
+    -1,
+    -1
+   ]
+  },
+  "tripod_industrial": {
+   "base": "IS",
+   "rating": "E",
+   "level": "ADVANCED",
+   "availability": [
+    "X",
+    "F",
+    "X",
+    "F"
+   ],
+   "is": [
+    3125,
+    3135,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "superheavy_tripod_industrial": {
+   "base": "IS",
+   "rating": "F",
+   "level": "ADVANCED",
+   "availability": [
+    "X",
+    "X",
+    "X",
+    "F"
+   ],
+   "is": [
+    2585,
+    2702,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  }
+ },
+ "mekConstruction": {
+  "tripod": {
+   "base": "IS",
+   "rating": "D",
+   "level": "ADVANCED",
+   "availability": [
+    "F",
+    "F",
+    "F",
+    "E"
+   ],
+   "is": [
+    2580,
+    2602,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "superheavyTripod": {
+   "base": "IS",
+   "rating": "D",
+   "level": "ADVANCED",
+   "availability": [
+    "X",
+    "F",
+    "X",
+    "F"
+   ],
+   "is": [
+    2925,
+    2940,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "primitiveIndustrial": {
+   "base": "IS",
+   "rating": "D",
+   "level": "ADVANCED",
+   "availability": [
+    "D",
+    "X",
+    "F",
+    "F"
+   ],
+   "is": [
+    2300,
+    2350,
+    2425,
+    2520,
+    -1
+   ],
+   "clan": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "primitive": {
+   "base": "IS",
+   "rating": "C",
+   "level": "ADVANCED",
+   "availability": [
+    "C",
+    "X",
+    "F",
+    "F"
+   ],
+   "is": [
+    2439,
+    2443,
+    2470,
+    2520,
+    -1
+   ],
+   "clan": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "industrialSuperheavy": {
+   "base": "IS",
+   "rating": "D",
+   "level": "ADVANCED",
+   "availability": [
+    "X",
+    "F",
+    "X",
+    "F"
+   ],
+   "is": [
+    2930,
+    2940,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    2930,
+    2940,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "industrial": {
+   "base": "ALL",
+   "rating": "C",
+   "level": "STANDARD",
+   "availability": [
+    "C",
+    "C",
+    "C",
+    "B"
+   ],
+   "is": [
+    2463,
+    2470,
+    2500,
+    -1,
+    -1
+   ],
+   "clan": [
+    2463,
+    2470,
+    2500,
+    -1,
+    -1
+   ]
+  },
+  "ultralight": {
+   "base": "ALL",
+   "rating": "D",
+   "level": "ADVANCED",
+   "availability": [
+    "E",
+    "F",
+    "E",
+    "E"
+   ],
+   "is": [
+    2495,
+    2519,
+    3070,
+    -1,
+    -1
+   ],
+   "clan": [
+    2495,
+    2519,
+    3070,
+    -1,
+    -1
+   ]
+  },
+  "superheavy": {
+   "base": "IS",
+   "rating": "D",
+   "level": "ADVANCED",
+   "availability": [
+    "X",
+    "F",
+    "F",
+    "F"
+   ],
+   "is": [
+    3077,
+    3078,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "standard": {
+   "base": "ALL",
+   "rating": "D",
+   "level": "INTRO",
+   "availability": [
+    "C",
+    "E",
+    "D",
+    "C"
+   ],
+   "is": [
+    2463,
+    2470,
+    2500,
+    -1,
+    -1
+   ],
+   "clan": [
+    2463,
+    2470,
+    2500,
+    -1,
+    -1
+   ]
+  }
+ },
+ "lam": {
+  "standard": {
+   "base": "IS",
+   "rating": "D",
+   "level": "EXPERIMENTAL",
+   "availability": [
+    "D",
+    "E",
+    "F",
+    "F"
+   ],
+   "is": [
+    2683,
+    2688,
+    -1,
+    3085,
+    -1
+   ],
+   "clan": [
+    -1,
+    2688,
+    -1,
+    2825,
+    -1
+   ]
+  },
+  "bimodal": {
+   "base": "IS",
+   "rating": "E",
+   "level": "EXPERIMENTAL",
+   "availability": [
+    "E",
+    "F",
+    "X",
+    "X"
+   ],
+   "is": [
+    2680,
+    2684,
+    -1,
+    2781,
+    -1
+   ],
+   "clan": [
+    -1,
+    2684,
+    -1,
+    2801,
+    -1
+   ]
+  }
+ },
+ "quadVee": {
+  "base": "CLAN",
+  "rating": "F",
+  "level": "ADVANCED",
+  "availability": [
+   "X",
+   "X",
+   "X",
+   "F"
+  ],
+  "is": [
+   -1,
+   -1,
+   -1,
+   -1,
+   -1
+  ],
+  "clan": [
+   3125,
+   3135,
+   -1,
+   -1,
+   -1
+  ]
+ },
+ "structures": {
+  "standard": {
+   "is": {
+    "base": "ALL",
+    "rating": "D",
+    "level": "INTRO",
+    "availability": [
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "is": [
+     2425,
+     2439,
+     2505,
+     -1,
+     -1
+    ],
+    "clan": [
+     2425,
+     2439,
+     2505,
+     -1,
+     -1
+    ]
+   },
+   "clan": {
+    "base": "ALL",
+    "rating": "D",
+    "level": "INTRO",
+    "availability": [
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "is": [
+     2425,
+     2439,
+     2505,
+     -1,
+     -1
+    ],
+    "clan": [
+     2425,
+     2439,
+     2505,
+     -1,
+     -1
+    ]
+   }
+  },
+  "industrial": {
+   "is": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "STANDARD",
+    "availability": [
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "is": [
+     2300,
+     2350,
+     2490,
+     -1,
+     -1
+    ],
+    "clan": [
+     2300,
+     2350,
+     2490,
+     -1,
+     -1
+    ]
+   },
+   "clan": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "STANDARD",
+    "availability": [
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "is": [
+     2300,
+     2350,
+     2490,
+     -1,
+     -1
+    ],
+    "clan": [
+     2300,
+     2350,
+     2490,
+     -1,
+     -1
+    ]
+   }
+  },
+  "endo_steel": {
+   "is": {
+    "base": "IS",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "D",
+     "F",
+     "E",
+     "D"
+    ],
+    "is": [
+     2475,
+     2487,
+     3040,
+     2850,
+     3035
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "clan": {
+    "base": "CLAN",
+    "rating": "F",
+    "level": "STANDARD",
+    "availability": [
+     "X",
+     "E",
+     "D",
+     "D"
+    ],
+    "is": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     2820,
+     2827,
+     2830,
+     -1,
+     -1
+    ]
+   }
+  },
+  "endo_steel_prototype": {
+   "is": {
+    "base": "IS",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "F",
+     "F",
+     "X",
+     "X"
+    ],
+    "is": [
+     2466,
+     -1,
+     -1,
+     2492,
+     3030
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "clan": null
+  },
+  "reinforced": {
+   "is": {
+    "base": "ALL",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "X",
+     "X",
+     "E",
+     "D"
+    ],
+    "is": [
+     -1,
+     3057,
+     3079,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     3065,
+     3079,
+     -1,
+     -1
+    ]
+   },
+   "clan": {
+    "base": "ALL",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "X",
+     "X",
+     "E",
+     "D"
+    ],
+    "is": [
+     -1,
+     3057,
+     3079,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     3065,
+     3079,
+     -1,
+     -1
+    ]
+   }
+  },
+  "composite": {
+   "is": {
+    "base": "IS",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "X",
+     "X",
+     "E",
+     "D"
+    ],
+    "is": [
+     -1,
+     3061,
+     3082,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "clan": null
+  },
+  "endo_composite": {
+   "is": {
+    "base": "IS",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "X",
+     "X",
+     "F",
+     "E"
+    ],
+    "is": [
+     -1,
+     3067,
+     3080,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "clan": {
+    "base": "CLAN",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "X",
+     "X",
+     "F",
+     "E"
+    ],
+    "is": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     3073,
+     3080,
+     -1,
+     -1
+    ]
+   }
+  }
+ },
+ "heatSinks": {
+  "single": {
+   "base": "ALL",
+   "rating": "C",
+   "level": "INTRO",
+   "availability": [
+    "B",
+    "B",
+    "B",
+    "B"
+   ],
+   "is": [
+    2100,
+    2100,
+    2100,
+    -1,
+    -1
+   ],
+   "clan": [
+    2100,
+    2100,
+    2100,
+    -1,
+    -1
+   ]
+  },
+  "is double": {
+   "base": "IS",
+   "rating": "E",
+   "level": "STANDARD",
+   "availability": [
+    "C",
+    "E",
+    "D",
+    "C"
+   ],
+   "is": [
+    2559,
+    2567,
+    3045,
+    2865,
+    3040
+   ],
+   "clan": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "clan double": {
+   "base": "CLAN",
+   "rating": "F",
+   "level": "STANDARD",
+   "availability": [
+    "X",
+    "E",
+    "D",
+    "C"
+   ],
+   "is": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    2820,
+    2822,
+    2829,
+    -1,
+    -1
+   ]
+  },
+  "double": {
+   "base": "IS",
+   "rating": "E",
+   "level": "STANDARD",
+   "availability": [
+    "C",
+    "E",
+    "D",
+    "C"
+   ],
+   "is": [
+    2559,
+    2567,
+    3045,
+    2865,
+    3040
+   ],
+   "clan": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "laser": {
+   "base": "CLAN",
+   "rating": "F",
+   "level": "STANDARD",
+   "availability": [
+    "X",
+    "X",
+    "E",
+    "D"
+   ],
+   "is": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    3035,
+    3051,
+    3060,
+    -1,
+    -1
+   ]
+  },
+  "clan laser": {
+   "base": "CLAN",
+   "rating": "F",
+   "level": "STANDARD",
+   "availability": [
+    "X",
+    "X",
+    "E",
+    "D"
+   ],
+   "is": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    3035,
+    3051,
+    3060,
+    -1,
+    -1
+   ]
+  },
+  "compact": {
+   "base": "IS",
+   "rating": "E",
+   "level": "ADVANCED",
+   "availability": [
+    "X",
+    "X",
+    "F",
+    "E"
+   ],
+   "is": [
+    3058,
+    3079,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  }
+ },
+ "aeroCockpits": [
+  {
+   "base": "ALL",
+   "rating": "C",
+   "level": "STANDARD",
+   "availability": [
+    "C",
+    "C",
+    "C",
+    "C"
+   ],
+   "is": [
+    2455,
+    2470,
+    2491,
+    -1,
+    -1
+   ],
+   "clan": [
+    2455,
+    2470,
+    2491,
+    -1,
+    -1
+   ]
+  },
+  {
+   "base": "IS",
+   "rating": "E",
+   "level": "STANDARD",
+   "availability": [
+    "X",
+    "X",
+    "E",
+    "D"
+   ],
+   "is": [
+    3060,
+    3070,
+    3080,
+    -1,
+    -1
+   ],
+   "clan": [
+    -1,
+    -1,
+    3080,
+    -1,
+    -1
+   ]
+  },
+  {
+   "base": "ALL",
+   "rating": "D",
+   "level": "ADVANCED",
+   "availability": [
+    "C",
+    "F",
+    "E",
+    "D"
+   ],
+   "is": [
+    2620,
+    2631,
+    -1,
+    2855,
+    3025
+   ],
+   "clan": [
+    2620,
+    2631,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "base": "ALL",
+   "rating": "C",
+   "level": "STANDARD",
+   "availability": [
+    "D",
+    "X",
+    "X",
+    "F"
+   ],
+   "is": [
+    2100,
+    2295,
+    -1,
+    2520,
+    -1
+   ],
+   "clan": [
+    2100,
+    2300,
+    -1,
+    2520,
+    -1
+   ]
+  }
+ ],
+ "battleArmor": [
+  {
+   "base": "ALL",
+   "rating": "D",
+   "level": "STANDARD",
+   "availability": [
+    "F",
+    "X",
+    "E",
+    "D"
+   ],
+   "is": [
+    2710,
+    -1,
+    3058,
+    2766,
+    2905
+   ],
+   "clan": [
+    2710,
+    -1,
+    3058,
+    -1,
+    -1
+   ]
+  },
+  {
+   "base": "ALL",
+   "rating": "E",
+   "level": "STANDARD",
+   "availability": [
+    "X",
+    "F",
+    "E",
+    "D"
+   ],
+   "is": [
+    -1,
+    3050,
+    3050,
+    -1,
+    -1
+   ],
+   "clan": [
+    2860,
+    2870,
+    2900,
+    -1,
+    -1
+   ]
+  },
+  {
+   "base": "ALL",
+   "rating": "E",
+   "level": "STANDARD",
+   "availability": [
+    "X",
+    "D",
+    "D",
+    "D"
+   ],
+   "is": [
+    2864,
+    3052,
+    3052,
+    -1,
+    -1
+   ],
+   "clan": [
+    2835,
+    2868,
+    2875,
+    -1,
+    -1
+   ]
+  },
+  {
+   "base": "ALL",
+   "rating": "E",
+   "level": "STANDARD",
+   "availability": [
+    "X",
+    "F",
+    "E",
+    "D"
+   ],
+   "is": [
+    -1,
+    3050,
+    3058,
+    -1,
+    -1
+   ],
+   "clan": [
+    2862,
+    2875,
+    3058,
+    -1,
+    -1
+   ]
+  },
+  {
+   "base": "ALL",
+   "rating": "E",
+   "level": "STANDARD",
+   "availability": [
+    "X",
+    "F",
+    "E",
+    "D"
+   ],
+   "is": [
+    -1,
+    3058,
+    3060,
+    -1,
+    -1
+   ],
+   "clan": [
+    2865,
+    2877,
+    3060,
+    -1,
+    -1
+   ]
+  }
+ ],
+ "protoMek": {
+  "standard": {
+   "base": "CLAN",
+   "rating": "F",
+   "level": "STANDARD",
+   "availability": [
+    "X",
+    "X",
+    "E",
+    "D"
+   ],
+   "is": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    3050,
+    3059,
+    3060,
+    -1,
+    -1
+   ]
+  },
+  "quad": {
+   "base": "CLAN",
+   "rating": "F",
+   "level": "ADVANCED",
+   "availability": [
+    "X",
+    "X",
+    "E",
+    "D"
+   ],
+   "is": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    3075,
+    3078,
+    3100,
+    -1,
+    -1
+   ]
+  },
+  "ultraheavy": {
+   "base": "CLAN",
+   "rating": "F",
+   "level": "ADVANCED",
+   "availability": [
+    "X",
+    "X",
+    "D",
+    "D"
+   ],
+   "is": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    3075,
+    3078,
+    3100,
+    -1,
+    -1
+   ]
+  },
+  "glider": {
+   "base": "CLAN",
+   "rating": "F",
+   "level": "ADVANCED",
+   "availability": [
+    "X",
+    "X",
+    "E",
+    "E"
+   ],
+   "is": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    3075,
+    3079,
+    3100,
+    -1,
+    -1
+   ]
+  }
+ },
+ "supportVehicles": {
+  "tank": {
+   "hover": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "STANDARD",
+    "availability": [
+     "A",
+     "B",
+     "A",
+     "A"
+    ],
+    "is": [
+     1950,
+     2100,
+     2100,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     2100,
+     2100,
+     -1,
+     -1
+    ]
+   },
+   "hoverLarge": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "STANDARD",
+    "availability": [
+     "B",
+     "C",
+     "B",
+     "B"
+    ],
+    "is": [
+     1950,
+     2100,
+     2100,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     2100,
+     2100,
+     -1,
+     -1
+    ]
+   },
+   "naval": {
+    "base": "ALL",
+    "rating": "A",
+    "level": "STANDARD",
+    "availability": [
+     "C",
+     "D",
+     "C",
+     "C"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   },
+   "navalLarge": {
+    "base": "ALL",
+    "rating": "A",
+    "level": "ADVANCED",
+    "availability": [
+     "C",
+     "E",
+     "D",
+     "D"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   },
+   "tracked": {
+    "base": "ALL",
+    "rating": "B",
+    "level": "STANDARD",
+    "availability": [
+     "B",
+     "C",
+     "B",
+     "B"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   },
+   "trackedLarge": {
+    "base": "ALL",
+    "rating": "B",
+    "level": "STANDARD",
+    "availability": [
+     "C",
+     "D",
+     "C",
+     "C"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   },
+   "wheeledSmall": {
+    "base": "ALL",
+    "rating": "A",
+    "level": "STANDARD",
+    "availability": [
+     "A",
+     "A",
+     "A",
+     "A"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   },
+   "wheeledMedium": {
+    "base": "ALL",
+    "rating": "A",
+    "level": "STANDARD",
+    "availability": [
+     "A",
+     "B",
+     "A",
+     "A"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   },
+   "wheeledLarge": {
+    "base": "ALL",
+    "rating": "A",
+    "level": "STANDARD",
+    "availability": [
+     "B",
+     "C",
+     "B",
+     "B"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   },
+   "wige": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "STANDARD",
+    "availability": [
+     "B",
+     "C",
+     "B",
+     "B"
+    ],
+    "is": [
+     2100,
+     2100,
+     2100,
+     -1,
+     -1
+    ],
+    "clan": [
+     2100,
+     2100,
+     2100,
+     -1,
+     -1
+    ]
+   },
+   "wigeLarge": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "STANDARD",
+    "availability": [
+     "C",
+     "D",
+     "C",
+     "C"
+    ],
+    "is": [
+     2100,
+     2100,
+     2100,
+     -1,
+     -1
+    ],
+    "clan": [
+     2100,
+     2100,
+     2100,
+     -1,
+     -1
+    ]
+   },
+   "rail": {
+    "base": "ALL",
+    "rating": "A",
+    "level": "ADVANCED",
+    "availability": [
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   },
+   "railLarge": {
+    "base": "ALL",
+    "rating": "A",
+    "level": "ADVANCED",
+    "availability": [
+     "C",
+     "D",
+     "D",
+     "D"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   }
+  },
+  "vtol": {
+   "standard": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "STANDARD",
+    "availability": [
+     "D",
+     "E",
+     "D",
+     "D"
+    ],
+    "is": [
+     1950,
+     2100,
+     2100,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     2100,
+     2100,
+     -1,
+     -1
+    ]
+   },
+   "large": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "STANDARD",
+    "availability": [
+     "C",
+     "D",
+     "C",
+     "C"
+    ],
+    "is": [
+     1950,
+     2100,
+     2100,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     2100,
+     2100,
+     -1,
+     -1
+    ]
+   }
+  },
+  "fixedWing": {
+   "standard": {
+    "base": "ALL",
+    "rating": "B",
+    "level": "STANDARD",
+    "availability": [
+     "C",
+     "D",
+     "C",
+     "C"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   },
+   "large": {
+    "base": "ALL",
+    "rating": "B",
+    "level": "STANDARD",
+    "availability": [
+     "D",
+     "E",
+     "D",
+     "D"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   },
+   "airshipSmall": {
+    "base": "ALL",
+    "rating": "A",
+    "level": "STANDARD",
+    "availability": [
+     "C",
+     "D",
+     "C",
+     "C"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   },
+   "airshipMedium": {
+    "base": "ALL",
+    "rating": "B",
+    "level": "STANDARD",
+    "availability": [
+     "D",
+     "E",
+     "D",
+     "D"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   },
+   "airshipLarge": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "ADVANCED",
+    "availability": [
+     "D",
+     "E",
+     "D",
+     "D"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   },
+   "satelliteSmall": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "ADVANCED",
+    "availability": [
+     "C",
+     "D",
+     "C",
+     "C"
+    ],
+    "is": [
+     2100,
+     2100,
+     2100,
+     -1,
+     -1
+    ],
+    "clan": [
+     2100,
+     2100,
+     2100,
+     -1,
+     -1
+    ]
+   },
+   "satelliteMedium": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "ADVANCED",
+    "availability": [
+     "C",
+     "D",
+     "D",
+     "D"
+    ],
+    "is": [
+     2100,
+     2100,
+     2100,
+     -1,
+     -1
+    ],
+    "clan": [
+     2100,
+     2100,
+     2100,
+     -1,
+     -1
+    ]
+   },
+   "satelliteLarge": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "ADVANCED",
+    "availability": [
+     "D",
+     "E",
+     "D",
+     "D"
+    ],
+    "is": [
+     2100,
+     2100,
+     2100,
+     -1,
+     -1
+    ],
+    "clan": [
+     2100,
+     2100,
+     2100,
+     -1,
+     -1
+    ]
+   }
+  }
+ },
+ "infantry": {
+  "construction": {
+   "base": "ALL",
+   "rating": "C",
+   "level": "STANDARD",
+   "availability": [
+    "A",
+    "A",
+    "A",
+    "A"
+   ],
+   "is": [
+    1950,
+    1950,
+    1950,
+    -1,
+    -1
+   ],
+   "clan": [
+    1950,
+    1950,
+    1950,
+    -1,
+    -1
+   ]
+  },
+  "motive": {
+   "leg": {
+    "base": "ALL",
+    "rating": "A",
+    "level": "STANDARD",
+    "availability": [
+     "A",
+     "A",
+     "A",
+     "A"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   },
+   "motorized": {
+    "base": "ALL",
+    "rating": "B",
+    "level": "STANDARD",
+    "availability": [
+     "A",
+     "A",
+     "A",
+     "A"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   },
+   "jump": {
+    "base": "ALL",
+    "rating": "D",
+    "level": "STANDARD",
+    "availability": [
+     "B",
+     "B",
+     "B",
+     "B"
+    ],
+    "is": [
+     2100,
+     2100,
+     2100,
+     -1,
+     -1
+    ],
+    "clan": [
+     2100,
+     2100,
+     2100,
+     -1,
+     -1
+    ]
+   },
+   "umu": {
+    "base": "ALL",
+    "rating": "B",
+    "level": "ADVANCED",
+    "availability": [
+     "D",
+     "D",
+     "D",
+     "D"
+    ],
+    "is": [
+     1950,
+     1950,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "wheeled": {
+    "base": "ALL",
+    "rating": "A",
+    "level": "STANDARD",
+    "availability": [
+     "A",
+     "B",
+     "A",
+     "A"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   },
+   "tracked": {
+    "base": "ALL",
+    "rating": "B",
+    "level": "STANDARD",
+    "availability": [
+     "B",
+     "C",
+     "B",
+     "B"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   },
+   "hover": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "STANDARD",
+    "availability": [
+     "A",
+     "B",
+     "A",
+     "B"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   },
+   "vtol": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "ADVANCED",
+    "availability": [
+     "C",
+     "D",
+     "D",
+     "C"
+    ],
+    "is": [
+     2100,
+     2100,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     2100,
+     2100,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "submarine": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "ADVANCED",
+    "availability": [
+     "D",
+     "D",
+     "D",
+     "D"
+    ],
+    "is": [
+     1950,
+     1950,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "beast": {
+    "base": "ALL",
+    "rating": "A",
+    "level": "ADVANCED",
+    "availability": [
+     "A",
+     "A",
+     "A",
+     "A"
+    ],
+    "is": [
+     1950,
+     1950,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     -1,
+     -1,
+     -1
+    ]
+   }
+  },
+  "specializations": {
+   "combatEngineers": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "ADVANCED",
+    "availability": [
+     "A",
+     "B",
+     "A",
+     "A"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   },
+   "marines": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "ADVANCED",
+    "availability": [
+     "A",
+     "A",
+     "A",
+     "A"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   },
+   "mountainTroops": {
+    "base": "ALL",
+    "rating": "B",
+    "level": "ADVANCED",
+    "availability": [
+     "A",
+     "A",
+     "A",
+     "A"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   },
+   "paratroops": {
+    "base": "ALL",
+    "rating": "B",
+    "level": "ADVANCED",
+    "availability": [
+     "A",
+     "A",
+     "A",
+     "A"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   },
+   "paramedics": {
+    "base": "ALL",
+    "rating": "B",
+    "level": "ADVANCED",
+    "availability": [
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   },
+   "tagTroops": {
+    "base": "ALL",
+    "rating": "E",
+    "level": "ADVANCED",
+    "availability": [
+     "F",
+     "X",
+     "E",
+     "E"
+    ],
+    "is": [
+     2580,
+     2600,
+     -1,
+     2535,
+     3037
+    ],
+    "clan": [
+     2580,
+     2600,
+     -1,
+     -1,
+     -1
+    ]
+   }
+  }
+ },
+ "unit": {
+  "omni": {
+   "base": "ALL",
+   "rating": "E",
+   "level": "STANDARD",
+   "availability": [
+    "X",
+    "E",
+    "E",
+    "D"
+   ],
+   "is": [
+    -1,
+    -1,
+    3052,
+    -1,
+    -1
+   ],
+   "clan": [
+    2849,
+    2856,
+    2864,
+    -1,
+    -1
+   ]
+  },
+  "omniVehicle": {
+   "base": "ALL",
+   "rating": "E",
+   "level": "STANDARD",
+   "availability": [
+    "X",
+    "E",
+    "E",
+    "D"
+   ],
+   "is": [
+    3003,
+    -1,
+    3052,
+    -1,
+    -1
+   ],
+   "clan": [
+    2849,
+    2856,
+    2864,
+    -1,
+    -1
+   ]
+  },
+  "patchworkArmor": {
+   "base": "ALL",
+   "rating": "A",
+   "level": "ADVANCED",
+   "availability": [
+    "E",
+    "D",
+    "E",
+    "E"
+   ],
+   "is": [
+    1950,
+    3075,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    1950,
+    3075,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "mixedTech": {
+   "base": "ALL",
+   "rating": "A",
+   "level": "STANDARD",
+   "availability": [
+    "X",
+    "X",
+    "E",
+    "D"
+   ],
+   "is": [
+    -1,
+    3045,
+    3077,
+    -1,
+    -1
+   ],
+   "clan": [
+    -1,
+    2815,
+    3077,
+    -1,
+    -1
+   ]
+  },
+  "armoredComponent": {
+   "base": "ALL",
+   "rating": "E",
+   "level": "ADVANCED",
+   "availability": [
+    "X",
+    "X",
+    "F",
+    "E"
+   ],
+   "is": [
+    3061,
+    3077,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    3061,
+    3077,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "frankenMek": {
+   "base": "ALL",
+   "rating": "C",
+   "level": "EXPERIMENTAL",
+   "availability": [
+    "A",
+    "A",
+    "A",
+    "A"
+   ],
+   "is": [
+    1950,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    1950,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "fullHeadEject": {
+   "base": "ALL",
+   "rating": "D",
+   "level": "STANDARD",
+   "availability": [
+    "X",
+    "X",
+    "E",
+    "D"
+   ],
+   "is": [
+    -1,
+    3015,
+    3023,
+    -1,
+    -1
+   ],
+   "clan": [
+    -1,
+    -1,
+    3052,
+    -1,
+    -1
+   ]
+  },
+  "riscHeatSinkKit": {
+   "base": "IS",
+   "rating": "D",
+   "level": "EXPERIMENTAL",
+   "availability": [
+    "X",
+    "X",
+    "X",
+    "F"
+   ],
+   "is": [
+    3134,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    3134,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "industrialAdvancedFireControl": {
+   "base": "ALL",
+   "rating": "D",
+   "level": "STANDARD",
+   "availability": [
+    "D",
+    "E",
+    "E",
+    "D"
+   ],
+   "is": [
+    2464,
+    2470,
+    2491,
+    -1,
+    -1
+   ],
+   "clan": [
+    2464,
+    2470,
+    2491,
+    -1,
+    -1
+   ]
+  },
+  "combatVehicle": {
+   "base": "ALL",
+   "rating": "D",
+   "level": "INTRO",
+   "availability": [
+    "C",
+    "C",
+    "C",
+    "B"
+   ],
+   "is": [
+    -1,
+    2470,
+    2490,
+    -1,
+    -1
+   ],
+   "clan": [
+    -1,
+    2470,
+    2490,
+    -1,
+    -1
+   ]
+  },
+  "superheavyVehicle": {
+   "base": "ALL",
+   "rating": "C",
+   "level": "STANDARD",
+   "availability": [
+    "E",
+    "F",
+    "F",
+    "E"
+   ],
+   "is": [
+    2465,
+    -1,
+    3070,
+    -1,
+    -1
+   ],
+   "clan": [
+    2465,
+    -1,
+    3070,
+    -1,
+    -1
+   ]
+  },
+  "dualTurret": {
+   "base": "ALL",
+   "rating": "B",
+   "level": "STANDARD",
+   "availability": [
+    "F",
+    "F",
+    "F",
+    "E"
+   ],
+   "is": [
+    1950,
+    -1,
+    3075,
+    -1,
+    -1
+   ],
+   "clan": [
+    1950,
+    -1,
+    3075,
+    -1,
+    -1
+   ]
+  },
+  "chinTurret": {
+   "base": "ALL",
+   "rating": "B",
+   "level": "ADVANCED",
+   "availability": [
+    "F",
+    "F",
+    "F",
+    "D"
+   ],
+   "is": [
+    1950,
+    3074,
+    3080,
+    -1,
+    -1
+   ],
+   "clan": [
+    1950,
+    3074,
+    3080,
+    -1,
+    -1
+   ]
+  },
+  "clanCase": {
+   "base": "CLAN",
+   "rating": "F",
+   "level": "STANDARD",
+   "availability": [
+    "X",
+    "F",
+    "D",
+    "C"
+   ],
+   "is": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    2819,
+    2825,
+    2828,
+    -1,
+    -1
+   ]
+  },
+  "aerospaceFighter": {
+   "base": "ALL",
+   "rating": "D",
+   "level": "STANDARD",
+   "availability": [
+    "C",
+    "E",
+    "D",
+    "C"
+   ],
+   "is": [
+    -1,
+    2470,
+    2490,
+    -1,
+    -1
+   ],
+   "clan": [
+    -1,
+    2470,
+    2490,
+    -1,
+    -1
+   ]
+  },
+  "aerospaceFighterPrimitive": {
+   "base": "IS",
+   "rating": "D",
+   "level": "ADVANCED",
+   "availability": [
+    "D",
+    "X",
+    "F",
+    "F"
+   ],
+   "is": [
+    2100,
+    2195,
+    -1,
+    2786,
+    -1
+   ],
+   "clan": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "conventionalFighter": {
+   "base": "ALL",
+   "rating": "D",
+   "level": "STANDARD",
+   "availability": [
+    "C",
+    "D",
+    "C",
+    "B"
+   ],
+   "is": [
+    -1,
+    2470,
+    2490,
+    -1,
+    -1
+   ],
+   "clan": [
+    -1,
+    2470,
+    2490,
+    -1,
+    -1
+   ]
+  },
+  "exoskeleton": {
+   "base": "ALL",
+   "rating": "C",
+   "level": "STANDARD",
+   "availability": [
+    "B",
+    "B",
+    "B",
+    "B"
+   ],
+   "is": [
+    2095,
+    -1,
+    2195,
+    -1,
+    -1
+   ],
+   "clan": [
+    2095,
+    -1,
+    2195,
+    -1,
+    -1
+   ]
+  },
+  "protoMekInterfaceCockpit": {
+   "base": "IS",
+   "rating": "E",
+   "level": "EXPERIMENTAL",
+   "availability": [
+    "X",
+    "X",
+    "F",
+    "X"
+   ],
+   "is": [
+    3066,
+    -1,
+    -1,
+    3085,
+    -1
+   ],
+   "clan": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "smallCraft": {
+   "base": "ALL",
+   "rating": "D",
+   "level": "STANDARD",
+   "availability": [
+    "D",
+    "E",
+    "D",
+    "D"
+   ],
+   "is": [
+    -1,
+    2345,
+    2400,
+    -1,
+    -1
+   ],
+   "clan": [
+    -1,
+    2350,
+    2400,
+    -1,
+    -1
+   ]
+  },
+  "smallCraftPrimitive": {
+   "base": "IS",
+   "rating": "D",
+   "level": "STANDARD",
+   "availability": [
+    "D",
+    "X",
+    "F",
+    "F"
+   ],
+   "is": [
+    2100,
+    2195,
+    -1,
+    2786,
+    -1
+   ],
+   "clan": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "dropship": {
+   "base": "ALL",
+   "rating": "D",
+   "level": "STANDARD",
+   "availability": [
+    "D",
+    "E",
+    "D",
+    "D"
+   ],
+   "is": [
+    -1,
+    2465,
+    2490,
+    -1,
+    -1
+   ],
+   "clan": [
+    -1,
+    2470,
+    2490,
+    -1,
+    -1
+   ]
+  },
+  "dropshipPrimitive": {
+   "base": "IS",
+   "rating": "D",
+   "level": "STANDARD",
+   "availability": [
+    "D",
+    "X",
+    "X",
+    "X"
+   ],
+   "is": [
+    2100,
+    2195,
+    -1,
+    2500,
+    -1
+   ],
+   "clan": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "dockingCollar": {
+   "base": "ALL",
+   "rating": "C",
+   "level": "STANDARD",
+   "availability": [
+    "C",
+    "C",
+    "C",
+    "C"
+   ],
+   "is": [
+    2458,
+    2470,
+    2500,
+    -1,
+    -1
+   ],
+   "clan": [
+    2458,
+    2470,
+    2500,
+    -1,
+    -1
+   ]
+  },
+  "jumpship": {
+   "base": "ALL",
+   "rating": "D",
+   "level": "ADVANCED",
+   "availability": [
+    "D",
+    "E",
+    "D",
+    "F"
+   ],
+   "is": [
+    -1,
+    2295,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    -1,
+    2300,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "jumpshipPrimitive": {
+   "base": "IS",
+   "rating": "D",
+   "level": "ADVANCED",
+   "availability": [
+    "D",
+    "X",
+    "X",
+    "X"
+   ],
+   "is": [
+    2095,
+    2195,
+    -1,
+    2500,
+    -1
+   ],
+   "clan": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "warship": {
+   "base": "ALL",
+   "rating": "E",
+   "level": "ADVANCED",
+   "availability": [
+    "D",
+    "E",
+    "E",
+    "F"
+   ],
+   "is": [
+    2290,
+    2305,
+    -1,
+    2950,
+    3050
+   ],
+   "clan": [
+    2290,
+    2305,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "spaceStation": {
+   "base": "ALL",
+   "rating": "D",
+   "level": "ADVANCED",
+   "availability": [
+    "C",
+    "D",
+    "C",
+    "C"
+   ],
+   "is": [
+    2100,
+    2100,
+    -1,
+    -1,
+    -1
+   ],
+   "clan": [
+    2100,
+    2100,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "spaceStationKfAdapter": {
+   "base": "ALL",
+   "rating": "D",
+   "level": "ADVANCED",
+   "availability": [
+    "D",
+    "F",
+    "D",
+    "D"
+   ],
+   "is": [
+    2350,
+    2375,
+    -1,
+    2850,
+    3048
+   ],
+   "clan": [
+    2350,
+    2375,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "spaceStationModular": {
+   "base": "ALL",
+   "rating": "D",
+   "level": "ADVANCED",
+   "availability": [
+    "F",
+    "F",
+    "F",
+    "F"
+   ],
+   "is": [
+    2565,
+    2585,
+    -1,
+    2790,
+    3090
+   ],
+   "clan": [
+    2565,
+    2585,
+    -1,
+    -1,
+    -1
+   ]
+  }
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "_generated": {
+  "by": "extract_criticals.py",
+  "from": "upstream 0.51.01 (server/totalWarfare/TWGameManager.java, units/{Biped,Quad,Tripod}Mek.java)",
+  "kind": "criticals",
+  "warning": "Generated -- do not edit. Rerun when upstream updates.",
+  "notes": {
+   "rows": "`[maxRoll, hits]`, inclusive, in ascending order. The first row whose maxRoll is at least the modified 2d6 gives the number of critical hits. A roll ABOVE the last row is `catastrophic` and depends on the location, not the roll.",
+   "variants": "`standard` is Total Warfare. `tacops` is Tactical Operations' alternate column, chosen with the `tacops_crit_roll` option -- it is strictly kinder up to 12 and adds a third row above it.",
+   "catastrophic": "What a roll above the table does, by location kind. A limb is blown off outright; the head takes the MechWarrior with it; a torso takes three hits instead, or four for an IndustrialMek on a modified 14 or better.",
+   "slots": "Slot count per location, per chassis config. This is the DENOMINATOR of the slot roll: a hit picks uniformly among the location's slots and rerolls when it lands on an empty or already-destroyed one, which is what the published d6 tables amount to.",
+   "modifiers": "Added to the 2d6 before the table is read. Not all are applicable yet -- nothing here tracks armor types or quirks -- but a modifier discovered later is one silently missing from every battle until then."
+  }
+ },
+ "rows": {
+  "standard": [
+   [
+    7,
+    0
+   ],
+   [
+    9,
+    1
+   ],
+   [
+    11,
+    2
+   ]
+  ],
+  "tacops": [
+   [
+    8,
+    0
+   ],
+   [
+    10,
+    1
+   ],
+   [
+    12,
+    2
+   ],
+   [
+    14,
+    3
+   ]
+  ]
+ },
+ "catastrophic": {
+  "arm": "blownOff",
+  "leg": "blownOff",
+  "head": "blownOff",
+  "headKillsCrew": true,
+  "torso": 3,
+  "torsoIndustrialFrom": [
+   14,
+   4
+  ]
+ },
+ "slots": {
+  "biped": {
+   "Head": 6,
+   "Center Torso": 12,
+   "Right Torso": 12,
+   "Left Torso": 12,
+   "Right Arm": 12,
+   "Left Arm": 12,
+   "Right Leg": 6,
+   "Left Leg": 6
+  },
+  "quad": {
+   "Head": 6,
+   "Center Torso": 12,
+   "Right Torso": 12,
+   "Left Torso": 12,
+   "Right Arm": 6,
+   "Left Arm": 6,
+   "Right Leg": 6,
+   "Left Leg": 6
+  },
+  "tripod": {
+   "Head": 6,
+   "Center Torso": 12,
+   "Right Torso": 12,
+   "Left Torso": 12,
+   "Right Arm": 12,
+   "Left Arm": 12,
+   "Right Leg": 6,
+   "Left Leg": 6,
+   "Center Leg": 6
+  }
+ },
+ "modifiers": {
+  "industrialMek": 2,
+  "reinforcedStructure": -1,
+  "antiPenetrativeAblation": -2,
+  "quirkPoorWork": 1,
+  "quirkPrototype": 2
+ }
+}

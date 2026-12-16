@@ -1,0 +1,454 @@
+{
+ "_authored": {
+  "by": "hand, not extract_equipment.py",
+  "why": [
+   "These crit-slot entries are NOT equipment. Upstream models them as system",
+   "criticals (Mek.systemNames, Mek.SYSTEM_*), so there is no equipment row to",
+   "extract. They are also rulebook facts rather than upstream facts: every",
+   "BattleMech has a gyro, an engine, sensors, life support, a cockpit and this",
+   "actuator layout.",
+   "They dominate the corpus -- together they carry roughly 40% of every crit",
+   "slot across upstream's 4295 shipped .mtf files, far more than any weapon."
+  ],
+  "sources": [
+   "common/units/Mek.java:155 -- systemNames[]",
+   "common/loaders/MtfFile.java:1452 -- systemNameToIndex(), upstream's own .mtf reader",
+   "common/loaders/MtfFile.java:931-999 -- actuator handling",
+   "common/equipment/EquipmentType.java:148 -- structureNames[]"
+  ],
+  "asymmetries": [
+   "CRIT SLOT vs HEADER: 'Fusion Engine' means different things in different places and MUST NOT be conflated. In a crit slot it is a fixed label for the engine SYSTEM -- upstream writes 'Fusion Engine' there even for an XL or an ICE engine (measured: all 1089 XL 'Mechs and all 81 ICE 'Mechs write 'Fusion Engine' in their criticals). The actual engine TYPE lives only in the `engine:` header line, e.g. 'engine:300 XL Engine'. A parser that reads the engine type off a crit slot gets it wrong for two thirds of the corpus.",
+   "The crit-slot engine label also answers to plain 'Engine' (MtfFile.systemNameToIndex), so both spellings map to the same system.",
+   "Mek.systemNames stores 'Upper Arm' but a .mtf crit line writes 'Upper Arm Actuator'. Matching only the systemNames spelling fails silently on every real file."
+  ]
+ },
+ "entries": [
+  {
+   "id": "engine",
+   "name": "Engine",
+   "aliases": [
+    "Fusion Engine"
+   ],
+   "relocated": true,
+   "note": "Crit-slot label for the engine system ONLY. Carries no type information -- read the type from the `engine:` header and match it against engineTypes below."
+  },
+  {
+   "id": "gyro",
+   "name": "Gyro",
+   "relocated": true
+  },
+  {
+   "id": "cockpit",
+   "name": "Cockpit",
+   "relocated": true
+  },
+  {
+   "id": "sensors",
+   "name": "Sensors",
+   "relocated": true
+  },
+  {
+   "id": "life_support",
+   "name": "Life Support",
+   "relocated": true
+  },
+  {
+   "id": "shoulder",
+   "name": "Shoulder",
+   "limb": "arm"
+  },
+  {
+   "id": "upper_arm",
+   "name": "Upper Arm Actuator",
+   "limb": "arm"
+  },
+  {
+   "id": "lower_arm",
+   "name": "Lower Arm Actuator",
+   "limb": "arm",
+   "removable": true
+  },
+  {
+   "id": "hand",
+   "name": "Hand Actuator",
+   "limb": "arm",
+   "removable": true
+  },
+  {
+   "id": "hip",
+   "name": "Hip",
+   "limb": "leg"
+  },
+  {
+   "id": "upper_leg",
+   "name": "Upper Leg Actuator",
+   "limb": "leg"
+  },
+  {
+   "id": "lower_leg",
+   "name": "Lower Leg Actuator",
+   "limb": "leg"
+  },
+  {
+   "id": "foot",
+   "name": "Foot Actuator",
+   "limb": "leg"
+  },
+  {
+   "name": "Landing Gear",
+   "aliases": [],
+   "note": "LAM system critical, not equipment. MtfFile.java special-cases it by name into LandAirMek.LAM_LANDING_GEAR, exactly as it does the engine and gyro -- so it never appears in upstream's equipment database and a lookup for it can only ever miss.",
+   "source": "loaders/MtfFile.java LandAirMek.LAM_LANDING_GEAR"
+  },
+  {
+   "name": "Avionics",
+   "aliases": [],
+   "note": "LAM system critical, not equipment. Same special case as Landing Gear, one branch further down MtfFile.java.",
+   "source": "loaders/MtfFile.java LandAirMek.LAM_AVIONICS"
+  },
+  {
+   "name": "Conversion Gear",
+   "aliases": [],
+   "note": "LAM system critical, not equipment. Mek.java builds the crit name directly ('Conversion Gear'); it is never an EquipmentType, so a lookup for it could only ever miss -- the same shape as Landing Gear and Avionics.",
+   "source": "units/Mek.java:6788"
+  }
+ ],
+ "structureTypes": [
+  {
+   "name": "Standard",
+   "abbrev": "STD"
+  },
+  {
+   "name": "Industrial",
+   "abbrev": "IND"
+  },
+  {
+   "name": "Endo Steel",
+   "abbrev": "ES",
+   "aliases": [
+    "IS Endo Steel",
+    "Clan Endo Steel"
+   ]
+  },
+  {
+   "name": "Endo Steel Prototype",
+   "abbrev": "ES-P"
+  },
+  {
+   "name": "Reinforced",
+   "abbrev": "REIN"
+  },
+  {
+   "name": "Composite",
+   "abbrev": "COMP"
+  },
+  {
+   "name": "Endo-Composite",
+   "abbrev": "EC",
+   "aliases": [
+    "IS Endo-Composite",
+    "Clan Endo-Composite"
+   ]
+  }
+ ],
+ "critNameSuffixes": [
+  {
+   "suffix": "(ARMORED)",
+   "flag": "armored",
+   "note": "MtfFile.ARMORED, line 206"
+  },
+  {
+   "suffix": "(OMNIPOD)",
+   "flag": "omnipod",
+   "note": "OmniMech pod mount"
+  },
+  {
+   "suffix": "(R)",
+   "flag": "rear",
+   "note": "Rear-facing mount, MtfFile.java:1030"
+  }
+ ],
+ "engineTypes": {
+  "_note": [
+   "Parsed from the `engine:` header, whose form is '<rating> <type> Engine'.",
+   "The rating is a number and is NOT part of the type.",
+   "Counts are occurrences across the 4295 shipped .mtf files.",
+   "The '(IS)' and '(Clan)' qualifiers are tech-base tags on the same underlying",
+   "type, not distinct types -- normalize them off and keep the tech base separately.",
+   "STATS LIVE IN data/equipment/engines.json (extract_engines.py): the",
+   "ENGINE_RATINGS weight table, per-type weight multipliers, and side-torso slot",
+   "counts. The tech base matters there, not just as a label: a Clan XL takes 2",
+   "side slots where an IS XL takes 3."
+  ],
+  "types": [
+   {
+    "id": "fusion",
+    "name": "Fusion",
+    "count": 1491
+   },
+   {
+    "id": "xl",
+    "name": "XL",
+    "count": 2243
+   },
+   {
+    "id": "light",
+    "name": "Light",
+    "count": 304
+   },
+   {
+    "id": "xxl",
+    "name": "XXL",
+    "count": 94
+   },
+   {
+    "id": "large_xxl",
+    "name": "Large XXL",
+    "count": 4
+   },
+   {
+    "id": "compact",
+    "name": "Compact",
+    "count": 33
+   },
+   {
+    "id": "ice",
+    "name": "ICE",
+    "count": 82
+   },
+   {
+    "id": "fuel_cell",
+    "name": "Fuel Cell",
+    "count": 42
+   },
+   {
+    "id": "fission",
+    "name": "Fission",
+    "count": 2
+   }
+  ],
+  "techBaseSuffixes": [
+   "(Clan)",
+   "(IS)"
+  ]
+ },
+ "contextualVocabulary": {
+  "_why": [
+   "A .mtf reuses vocabulary across contexts more than it looks like it does.",
+   "The same concept is spelled differently in a header than in a crit slot, and",
+   "sometimes the same string means different things in the two places. Each case",
+   "below was found by scanning all 4295 shipped .mtf files, not by reading docs.",
+   "STANDING RULE: when adding a field to the parser, check the corpus for whether",
+   "its vocabulary is context-dependent BEFORE assuming one spelling works."
+  ],
+  "typeInHeaderOnly": {
+   "_why": "These three declare a TYPE in the header, but their crit slots carry a fixed generic label with no type information at all. Reading the type off a crit slot is always wrong.",
+   "cases": [
+    {
+     "headerKey": "engine",
+     "critLabel": "Fusion Engine",
+     "critLabelAliases": [
+      "Engine"
+     ],
+     "headerTypes": 9,
+     "note": "Crit says 'Fusion Engine' even for XL and ICE. 1089 XL and 81 ICE 'Mechs confirm."
+    },
+    {
+     "headerKey": "gyro",
+     "critLabel": "Gyro",
+     "headerTypes": 6,
+     "note": "17220 crit slots all say 'Gyro'. Header distinguishes Standard / XL / Compact / Heavy Duty / Superheavy / None, and the type changes the center-torso slot count -- see Engine.java getCenterTorsoCriticalSlots(gyroType)."
+    },
+    {
+     "headerKey": "cockpit",
+     "critLabel": "Cockpit",
+     "headerTypes": 12,
+     "note": "Header distinguishes Standard / Small / Industrial / Command Console / Interface / QuadVee and more."
+    }
+   ]
+  },
+  "spellingDiffersByContext": {
+   "_why": "Armor is the dangerous one: the header and the crit slots use two different, incompatible naming conventions for the same armor type. Measured: 26 distinct header values, ZERO of which appear verbatim in any crit slot.",
+   "cases": [
+    {
+     "headerKey": "armor",
+     "headerForm": "<Type>(<Tech Base>)   e.g. 'Ferro-Fibrous(Clan)'",
+     "critForm": "<TechBase> <Type>     e.g. 'Clan Ferro-Fibrous'",
+     "techBaseMap": {
+      "Inner Sphere": "IS",
+      "Clan": "Clan"
+     },
+     "examples": [
+      {
+       "header": "Standard(Inner Sphere)",
+       "crit": null,
+       "note": "Standard armor occupies no crit slots, so it never appears in criticals."
+      },
+      {
+       "header": "Ferro-Fibrous(Clan)",
+       "crit": "Clan Ferro-Fibrous"
+      },
+      {
+       "header": "Ferro-Fibrous(Inner Sphere)",
+       "crit": "IS Ferro-Fibrous"
+      },
+      {
+       "header": "Light Ferro-Fibrous(Inner Sphere)",
+       "crit": "IS Light Ferro-Fibrous"
+      },
+      {
+       "header": "Ferro-Lamellor(Clan)",
+       "crit": "Clan Ferro-Lamellor"
+      }
+     ],
+     "translation": "Strip the parenthesized tech base off the header value, map it through techBaseMap, and prefix it. Do NOT attempt a direct string match -- it never succeeds."
+    }
+   ]
+  },
+  "sameStringBothPlaces": {
+   "_why": "Structure appears with the SAME spelling in both the header and the crit slots, but the two occurrences mean different things: the header declares the type, the crit entries are the physical slots it occupies (endo steel scatters 14 of them). Counting crit occurrences as a second type declaration, or as equipment, is wrong.",
+   "cases": [
+    {
+     "headerKey": "structure",
+     "critEntries": true,
+     "units": 2333,
+     "examples": [
+      "IS Endo Steel",
+      "Clan Endo Steel",
+      "IS Endo-Composite"
+     ]
+    }
+   ]
+  },
+  "critLineParameters": {
+   "_why": "A crit line is NOT always a bare name. A few carry a colon-delimited parameter, and it sits BETWEEN the suffix and any further suffix -- so a normalizer that only strips trailing suffixes fails on them. Rare (14 occurrences, 4 distinct) but they exist, and a silent mismatch here is a unit that loads with missing equipment.",
+   "pattern": "<Name> [(SUFFIX)][:KEY:VALUE] [(SUFFIX)]",
+   "examples": [
+    "Liquid Storage (OMNIPOD):SIZE:1.0",
+    "Communications Equipment (OMNIPOD):SIZE:3.0",
+    "Liquid Storage (OMNIPOD):SIZE:1.0 (ARMORED)",
+    "Cargo (OMNIPOD):SIZE:0.5"
+   ],
+   "note": "The same `:SIZE:` form also appears as a header VALUE -- `cargo:SIZE:0.5` -- so the header value is itself a key:value pair, not a scalar."
+  },
+  "weaponsBlock": {
+   "_why": [
+    "The `Weapons:N` block and the crit slots describe the SAME weapons using TWO",
+    "DIFFERENT naming systems. Measured over 22519 weapon lines in 4295 files:",
+    "only 29.4% of block names appear verbatim in any crit slot. The other 70.6%",
+    "are the same weapon under a different spelling."
+   ],
+   "namingMismatch": {
+    "blockForm": "display name, e.g. 'ER Medium Laser'",
+    "critForm": "internal name, e.g. 'ISERMediumLaser' / 'CLERMediumLaser'",
+    "examples": [
+     {
+      "block": "ER Medium Laser",
+      "crit": [
+       "ISERMediumLaser",
+       "CLERMediumLaser"
+      ]
+     },
+     {
+      "block": "Medium Pulse Laser",
+      "crit": [
+       "ISMediumPulseLaser",
+       "CLMediumPulseLaser"
+      ]
+     },
+     {
+      "block": "ER PPC",
+      "crit": [
+       "ISERPPC",
+       "CLERPPC"
+      ]
+     },
+     {
+      "block": "Improved Heavy Medium Laser",
+      "crit": [
+       "CLImprovedMediumHeavyLaser"
+      ],
+      "note": "WORD ORDER DIFFERS -- 'Heavy Medium' vs 'MediumHeavy'. De-spacing the block name does not produce the crit name; only an alias lookup works."
+     }
+    ],
+    "ambiguity": "A block name is AMBIGUOUS about tech base: 'ER Medium Laser' maps to the IS variant 1643 times and the Clan variant 1196 times. The block alone cannot tell you which. The crit slot can.",
+    "consequence": "Do NOT try to match a block line to a crit line by string manipulation. Resolve BOTH through the equipment index by alias and compare the resulting entry ids.",
+    "recommendation": "Prefer the CRIT SLOTS as the source of truth for what a unit mounts and where: they carry unambiguous internal names and exact placement. Treat the Weapons block as a cross-check -- if the two disagree after resolution, the file is suspect and should fail loudly rather than load half-right."
+   },
+   "commaInsideName": {
+    "_why": "A weapon line is `Name, Location` -- but the NAME can itself contain a comma, so splitting on the first comma is wrong. Only 4 occurrences in the shipped corpus, all the same weapon, but it silently produces a garbage name and an invalid location.",
+    "examples": [
+     "Rifle (Cannon, Heavy), Left Torso",
+     "Rifle (Cannon, Heavy), Right Arm"
+    ],
+    "files": [
+     "Deep Lord RCL-Z1M MilitiaMech",
+     "Phoenix PX-1KR",
+     "Arbiter ARB-001",
+     "Dig Lord RCL-Z1 Armed MiningMech"
+    ],
+    "fix": "Split on the LAST comma, or match the trailing field against the known location names and treat everything before it as the name."
+   },
+   "verifiedClean": {
+    "_note": "Checked and found NO problem -- recorded so nobody re-checks them.",
+    "items": [
+     "`Weapons:N` count always matches the number of lines that follow (0 mismatches in 4295 files).",
+     "Weapon-block location names use the SAME spellings as the crit section headers (Left Arm, Right Torso, ...), with no abbreviated forms."
+    ]
+   }
+  },
+  "nameMeansDifferentThingsByUnit": {
+   "_why": [
+    "A crit name is not a unique key. 224 display names are shared by more than",
+    "one entry and 76 of those are names the corpus actually writes -- including",
+    "the most common weapons in the game. `ER PPC` is Clan (15 damage) or Inner",
+    "Sphere (10 damage) depending on the UNIT, not on the crit line. Resolving a",
+    "crit name without the unit's context silently produces the wrong weapon,",
+    "which is worse than failing to resolve it, because nothing reports it.",
+    "Measured over all 4295 .mtf files: 98.1% of the 92530 references resolve",
+    "unambiguously once the rules below are applied. See resolve_check.py,",
+    "which reimplements upstream's EquipmentType.get(String, TechBase) and is the",
+    "specification the Lua loader has to match."
+   ],
+   "algorithm": [
+    "Source: EquipmentType.get(String key, TechBase techBase), called from",
+    "MtfFile.getEquipmentType as get(name, mek.isMixedTech() ? null : mek.getTechBase()).",
+    "1. Lower-case the key.",
+    "2. If a tech base is known and the key does not already start with 'clan ' or",
+    "   'is ', look up ('clan '|'is ') + key first. This is the branch that does the",
+    "   real work -- 'Clan ER PPC' is a registered alias of CLERPPC. 10.5% of all",
+    "   references resolve here and nowhere else.",
+    "3. Otherwise look the bare key up among internal names and aliases (84.6%).",
+    "4. Only if that misses, fall back to matching DISPLAY names. Display names are",
+    "   not lookup identities and upstream takes the first match in registration",
+    "   order, so this branch is arbitrary whenever the name is shared.",
+    "5. If the entry found has a tech base that contradicts the unit's, re-pick from",
+    "   the collision set. ALL means mixed-tech and satisfies either side.",
+    "An ABSENT techBase is not a contradiction -- system criticals never had one."
+   ],
+   "extraRuleForMtf": {
+    "rule": "A .mtf is a BattleMech, so BattleArmor equipment is never a valid answer.",
+    "why": "`Small Laser`, `ER Medium Laser` and `Heavy Medium Laser` each name both a BA weapon and a 'Mech weapon with different tonnage and slots. Excluding the 124 BattleArmor-only entries removes 508 ambiguous references. Upstream separates them later, when the Mounted is validated against the Entity; at lookup time the source path is the signal.",
+    "signal": "entry.source contains 'battleArmor/'"
+   },
+   "residual": {
+    "ambiguousReferences": 966,
+    "onMixedTechUnits": 775,
+    "note": "A `techbase: Mixed (...)` unit passes no tech base at all, by MtfFile's own logic, so 80% of what is left is ambiguous in upstream too and is not a defect in this data. The other 191 are upstream alias quirks -- a Clan unit asking for 'Anti-Missile System' misses because the registered alias is 'Clan Anti-Missile Sys', not '...System'. Matching upstream means reproducing these, not fixing them."
+   },
+   "policy": {
+    "rule": "An ambiguous equipment reference REFUSES the whole unit. Never guess.",
+    "why": "An ambiguous name still returns a real weapon, just possibly the wrong one -- Clan ER PPC is 15 damage, Inner Sphere ER PPC is 10. Resolving by registration order is what upstream does and it is silent. A unit that loads with the wrong weapon is worse than one that does not load, because nothing downstream can tell.",
+    "filterByUnitType": "Equipment is not universally mountable, and the unit type is the filter. Only a BattleArmor unit may mount BattleArmor equipment (source path contains 'battleArmor/'). A .mtf is always a BattleMech; a .blk declares <UnitType>. Applying this removed 153 of the 165 ambiguous .blk references.",
+    "rejected": "Synthesizing the missing 'Clan X' / 'IS X' aliases. It works -- upstream's own alias lists mis-spell the qualified form ('Clan Anti-Missile Sys', 'ISSmall Laser' with no space, 'CL ER Flamer') and deriving the 119 missing ones cuts .mtf ambiguity from 191 references to 23 -- but it means guessing at author intent to paper over upstream's typos. Rejected.",
+    "measured": {
+     "mtfFilesRefused": 534,
+     "mtfFiles": 4295,
+     "blkFilesRefused": 9,
+     "blkFiles": 6695,
+     "note": "543 of 10990 files, 4.9%."
+    }
+   }
+  }
+ }
+}

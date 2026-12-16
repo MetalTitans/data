@@ -1,0 +1,3728 @@
+{
+ "_generated": {
+  "by": "extract_equipment.py",
+  "from": "upstream 0.51.01",
+  "kind": "armor",
+  "warning": "Generated -- do not edit. Rerun the extractor when upstream updates. Corrections and house rules belong in an overrides file merged over this one; an edit made here is lost on the next run.",
+  "notes": {
+   "id": "Unique internal name. Prefer it over `name`, which collides.",
+   "aliases": "Other names a .mtf file may use (upstream addLookupName).",
+   "expr": "The Java held a value that is computed per unit. This one really does need a rule -- enum references and not-applicable sentinels have already been resolved.",
+   "null": "upstream set the field to a not-applicable sentinel. The field does not apply to this entry (a minimumRange of null is a weapon with no minimum range) -- it is NOT the same as the field being absent.",
+   "ammoType": "An AmmoTypeEnum member name. Look it up in enums.json for its id, display name and category.",
+   "armorType": "Armor only. The EquipmentType.T_ARMOR_* code, which is how a .blk names a vehicle's armor.",
+   "registered": "Ammo only. The round's place in AmmoType.initializeTypes's registration, which is the order getMunitionsFor lists rounds in and getOneshotAmmo tries them.",
+   "kgPerShot": "Ammo only. Kilograms a shot, where upstream sets it (AmmoType.kgPerShot). Absent: getKgPerShot's 1000 / shots. Battle armor and ProtoMeks weigh ammunition by the shot.",
+   "weightPerPoint": "Armor only. Tons a point (ArmorType.getWeightPerPoint), how battle armor and ProtoMek armor is weighed. Absent: upstream's 0.0.",
+   "ammoWeight": "Infantry weapons only. Tons a clip (InfantryWeapon.ammoWeight); 0.0 is the base class's own value.",
+   "ammoCost": "Infantry weapons only. C-bills a clip (InfantryWeapon.ammoCost); absent is the base class's 0.",
+   "pptDropship": "Armor only. Points a ton gives a small craft or DropShip, by size: under 12,500, 20,000, 35,000, 50,000, 65,000 tons for a spheroid (6,000, 9,500, 12,500, 17,500, 25,000 aerodyne), then the last (ArmorType.getPointsPerTon(Entity)).",
+   "rulesBooks": "The books whose rules cover the item (`EquipmentType.getRulesRefs`), as book codes (SourceBookCode: TM, TW, TO_AUE, ...); the Advanced Search's rules references read them. Absent: none named.",
+   "pptCapital": "Armor only. Points a ton gives a JumpShip, WarShip or space station: under 150,000 tons, under 250,000, then the last.",
+   "weightPerPointSV": "Armor only. Tons a point on a support vehicle, by armor tech rating (ArmorType.getSVWeightPerPoint). A rating not listed is upstream's 0.0.",
+   "tech": "The TechAdvancement: `rating` (A-F), `level` (the static SimpleTechLevel), `availability` per era [Star League, Succession Wars, Clan Invasion, Dark Age], and the Inner Sphere (`is`) and Clan (`clan`) years [prototype, production, common, extinct, reintroduced], -1 for none. Approximate years are already moved the five years upstream's getDate moves them. Absent: upstream's blank advancement, which a composite tech level ignores.",
+   "baseClasses": "Weapons only. Upstream sets most weapon stats in abstract base-class constructors, so a stat here may come from one of these rather than from the file named by `source`. Nearest ancestor first; a field set nearer the leaf wins, as in Java."
+  }
+ },
+ "entries": [
+  {
+   "name": "Anti-Penetrative Ablation",
+   "id": "IS Anti-Penetrative Ablation",
+   "aliases": [
+    "IS Anti-Penetrative Ablation"
+   ],
+   "criticalSlots": {
+    "expr": "CRITICAL_SLOTS_VARIABLE"
+   },
+   "bv": 0,
+   "cost": 15000.0,
+   "techBase": "IS",
+   "pptMultiplier": 0.75,
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "patchworkSlotsCVFtr": 1,
+   "tankSlots": 1,
+   "svSlots": 1,
+   "flags": [
+    "F_ANTI_PENETRATIVE_ABLATIVE",
+    "F_MEK_EQUIPMENT",
+    "F_TANK_EQUIPMENT",
+    "F_VTOL_EQUIPMENT",
+    "F_FIGHTER_EQUIPMENT",
+    "F_SUPPORT_TANK_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "IO_AE",
+    "CORE"
+   ],
+   "armorType": 23,
+   "tech": {
+    "base": "IS",
+    "rating": "E",
+    "level": "ADVANCED",
+    "availability": [
+     "X",
+     "X",
+     "X",
+     "E"
+    ],
+    "is": [
+     3095,
+     3114,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createAntiPenetrativeAblation"
+  },
+  {
+   "name": "BA Advanced",
+   "id": "IS BA Advanced",
+   "aliases": [
+    "IS BA Advanced"
+   ],
+   "criticalSlots": 5,
+   "bv": 0,
+   "cost": 12500.0,
+   "shortName": "Advanced",
+   "techBase": "IS",
+   "spreadable": true,
+   "weightPerPoint": 0.04,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_BA_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "TM"
+   ],
+   "armorType": 30,
+   "tech": {
+    "base": "IS",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "X",
+     "X",
+     "F",
+     "E"
+    ],
+    "is": [
+     -1,
+     3057,
+     3060,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createISBAAdvancedArmor"
+  },
+  {
+   "name": "BA Fire Resistant",
+   "id": "Clan BA Fire Resistant",
+   "aliases": [
+    "Clan BA Fire Resistant"
+   ],
+   "criticalSlots": 5,
+   "bv": 0,
+   "cost": 10000.0,
+   "shortName": "Fire Resistant",
+   "techBase": "CLAN",
+   "spreadable": true,
+   "weightPerPoint": 0.03,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_FIRE_RESISTANT",
+    "F_BA_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "TM",
+    "TW"
+   ],
+   "armorType": 35,
+   "tech": {
+    "base": "CLAN",
+    "rating": "F",
+    "level": "STANDARD",
+    "availability": [
+     "X",
+     "X",
+     "F",
+     "E"
+    ],
+    "is": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     3047,
+     3058,
+     3065,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createClanBAFireResistantArmor"
+  },
+  {
+   "name": "BA Laser Reflective (Reflec/Glazed)",
+   "id": "IS BA Laser Reflective (Reflec/Glazed)",
+   "aliases": [
+    "IS BA Laser Reflective (Reflec/Glazed)",
+    "IS BA Reflective"
+   ],
+   "criticalSlots": 7,
+   "bv": 0,
+   "cost": 37000.0,
+   "shortName": "Reflective",
+   "techBase": "IS",
+   "spreadable": true,
+   "weightPerPoint": 0.055,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_BA_EQUIPMENT",
+    "F_REFLECTIVE"
+   ],
+   "rulesBooks": [
+    "TO_AUE"
+   ],
+   "armorType": 37,
+   "tech": {
+    "base": "IS",
+    "rating": "F",
+    "level": "ADVANCED",
+    "availability": [
+     "X",
+     "X",
+     "F",
+     "E"
+    ],
+    "is": [
+     3074,
+     3105,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createISBAReflectiveArmor"
+  },
+  {
+   "name": "BA Laser Reflective (Reflec/Glazed)",
+   "id": "Clan BA Laser Reflective (Reflec/Glazed)",
+   "aliases": [
+    "Clan BA Laser Reflective (Reflec/Glazed)",
+    "Clan BA Reflective"
+   ],
+   "criticalSlots": 7,
+   "bv": 0,
+   "cost": 37000.0,
+   "shortName": "Reflective",
+   "techBase": "CLAN",
+   "spreadable": true,
+   "weightPerPoint": 0.03,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_BA_EQUIPMENT",
+    "F_REFLECTIVE"
+   ],
+   "rulesBooks": [
+    "TO_AUE"
+   ],
+   "armorType": 37,
+   "tech": {
+    "base": "CLAN",
+    "rating": "F",
+    "level": "ADVANCED",
+    "availability": [
+     "X",
+     "X",
+     "F",
+     "E"
+    ],
+    "is": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     3074,
+     3105,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createClanBAReflectiveArmor"
+  },
+  {
+   "name": "BA Mimetic",
+   "id": "IS BA Mimetic",
+   "aliases": [
+    "IS BA Mimetic"
+   ],
+   "criticalSlots": 7,
+   "bv": 0,
+   "cost": 15000.0,
+   "shortName": "Mimetic",
+   "techBase": "IS",
+   "spreadable": true,
+   "weightPerPoint": 0.05,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_STEALTH",
+    "F_VISUAL_CAMO",
+    "F_BA_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "TM",
+    "TW"
+   ],
+   "armorType": 36,
+   "tech": {
+    "base": "IS",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "X",
+     "X",
+     "F",
+     "E"
+    ],
+    "is": [
+     3053,
+     3061,
+     3065,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createISBAMimeticCamo"
+  },
+  {
+   "name": "BA Reactive (Blazer)",
+   "id": "IS BA Reactive (Blazer)",
+   "aliases": [
+    "IS BA Reactive (Blazer)",
+    "IS BA Reactive"
+   ],
+   "criticalSlots": 7,
+   "bv": 0,
+   "cost": 37000.0,
+   "shortName": "Reactive",
+   "techBase": "IS",
+   "spreadable": true,
+   "weightPerPoint": 0.06,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_BA_EQUIPMENT",
+    "F_REACTIVE"
+   ],
+   "rulesBooks": [
+    "TO_AUE"
+   ],
+   "armorType": 38,
+   "tech": {
+    "base": "IS",
+    "rating": "F",
+    "level": "ADVANCED",
+    "availability": [
+     "X",
+     "X",
+     "F",
+     "E"
+    ],
+    "is": [
+     3075,
+     3105,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createISBAReactiveArmor"
+  },
+  {
+   "name": "BA Reactive (Blazer)",
+   "id": "Clan BA Reactive (Blazer)",
+   "aliases": [
+    "Clan BA Reactive (Blazer)",
+    "Clan BA Reactive"
+   ],
+   "criticalSlots": 7,
+   "bv": 0,
+   "cost": 37000.0,
+   "shortName": "Reactive",
+   "techBase": "CLAN",
+   "spreadable": true,
+   "weightPerPoint": 0.035,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_BA_EQUIPMENT",
+    "F_REACTIVE"
+   ],
+   "rulesBooks": [
+    "TO_AUE"
+   ],
+   "armorType": 38,
+   "tech": {
+    "base": "CLAN",
+    "rating": "F",
+    "level": "ADVANCED",
+    "availability": [
+     "X",
+     "X",
+     "F",
+     "E"
+    ],
+    "is": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     3075,
+     3105,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createClanBAReactiveArmor"
+  },
+  {
+   "name": "BA Standard (Basic)",
+   "id": "IS BA Standard (Basic)",
+   "aliases": [
+    "IS BA Standard (Basic)"
+   ],
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 10000.0,
+   "shortName": "Standard (Basic)",
+   "techBase": "ALL",
+   "spreadable": true,
+   "weightPerPoint": 0.05,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_BA_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "TM"
+   ],
+   "armorType": 28,
+   "tech": {
+    "base": "ALL",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "F",
+     "F",
+     "E",
+     "D"
+    ],
+    "is": [
+     2675,
+     -1,
+     3049,
+     -1,
+     3050
+    ],
+    "clan": [
+     2675,
+     2868,
+     3054,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createISBAStandardArmor"
+  },
+  {
+   "name": "BA Standard (Basic)",
+   "id": "Clan BA Standard (Basic)",
+   "aliases": [
+    "Clan BA Standard (Basic)"
+   ],
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 10000.0,
+   "shortName": "Standard (Basic)",
+   "techBase": "CLAN",
+   "spreadable": true,
+   "weightPerPoint": 0.025,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_BA_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "TM"
+   ],
+   "armorType": 28,
+   "tech": {
+    "base": "CLAN",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "F",
+     "F",
+     "E",
+     "D"
+    ],
+    "is": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     2675,
+     2863,
+     3054,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createClanBAStandardArmor"
+  },
+  {
+   "name": "BA Standard (Prototype)",
+   "id": "IS BA Standard (Prototype)",
+   "aliases": [
+    "IS BA Standard (Prototype)"
+   ],
+   "criticalSlots": 4,
+   "bv": 0,
+   "cost": 10000.0,
+   "shortName": "Standard (Prototype)",
+   "techBase": "IS",
+   "spreadable": true,
+   "weightPerPoint": 0.1,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_BA_EQUIPMENT"
+   ],
+   "armorType": 29,
+   "tech": {
+    "base": "IS",
+    "rating": "E",
+    "level": "EXPERIMENTAL",
+    "availability": [
+     "F",
+     "F",
+     "E",
+     "D"
+    ],
+    "is": [
+     3050,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createISBAStandardPrototypeArmor"
+  },
+  {
+   "name": "BA Stealth (Basic)",
+   "id": "IS BA Stealth (Basic)",
+   "aliases": [
+    "IS BA Stealth (Basic)"
+   ],
+   "criticalSlots": 3,
+   "bv": 0,
+   "cost": 12000.0,
+   "shortName": "Stealth (Basic)",
+   "techBase": "IS",
+   "spreadable": true,
+   "weightPerPoint": 0.055,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_STEALTH",
+    "F_BA_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "TM",
+    "TW"
+   ],
+   "armorType": 31,
+   "tech": {
+    "base": "IS",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "F",
+     "F",
+     "E",
+     "D"
+    ],
+    "is": [
+     2695,
+     2710,
+     3054,
+     2770,
+     3052
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createISBABasicStealth"
+  },
+  {
+   "name": "BA Stealth (Basic)",
+   "id": "Clan BA Stealth (Basic)",
+   "aliases": [
+    "Clan BA Stealth (Basic)"
+   ],
+   "criticalSlots": 3,
+   "bv": 0,
+   "cost": 12000.0,
+   "shortName": "Stealth (Basic)",
+   "techBase": "CLAN",
+   "spreadable": true,
+   "weightPerPoint": 0.03,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_STEALTH",
+    "F_BA_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "TM",
+    "TW"
+   ],
+   "armorType": 31,
+   "tech": {
+    "base": "CLAN",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "F",
+     "F",
+     "E",
+     "D"
+    ],
+    "is": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     3054,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createClanBABasicStealth"
+  },
+  {
+   "name": "BA Stealth (Improved)",
+   "id": "IS BA Stealth (Improved)",
+   "aliases": [
+    "IS BA Stealth (Improved)"
+   ],
+   "criticalSlots": 5,
+   "bv": 0,
+   "cost": 20000.0,
+   "shortName": "Stealth (Improved)",
+   "techBase": "IS",
+   "spreadable": true,
+   "weightPerPoint": 0.06,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_STEALTH",
+    "F_BA_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "TM",
+    "TW"
+   ],
+   "armorType": 33,
+   "tech": {
+    "base": "IS",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "X",
+     "X",
+     "F",
+     "E"
+    ],
+    "is": [
+     3050,
+     3057,
+     3059,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createISBAImprovedStealth"
+  },
+  {
+   "name": "BA Stealth (Improved)",
+   "id": "Clan BA Stealth (Improved)",
+   "aliases": [
+    "Clan BA Stealth (Improved)"
+   ],
+   "criticalSlots": 5,
+   "bv": 0,
+   "cost": 20000.0,
+   "shortName": "Stealth (Improved)",
+   "techBase": "CLAN",
+   "spreadable": true,
+   "weightPerPoint": 0.035,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_STEALTH",
+    "F_BA_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "TM",
+    "TW"
+   ],
+   "armorType": 33,
+   "tech": {
+    "base": "CLAN",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "X",
+     "X",
+     "F",
+     "E"
+    ],
+    "is": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     3058,
+     3059,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createClanBAImprovedStealth"
+  },
+  {
+   "name": "BA Stealth (Prototype)",
+   "id": "IS BA Stealth (Prototype)",
+   "aliases": [
+    "IS BA Stealth (Prototype)",
+    "Clan BA Stealth (Prototype)"
+   ],
+   "criticalSlots": 4,
+   "bv": 0,
+   "cost": 50000.0,
+   "shortName": "Stealth (Prototype)",
+   "techBase": "IS",
+   "spreadable": true,
+   "weightPerPoint": 0.1,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_STEALTH",
+    "F_BA_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "TM",
+    "TW"
+   ],
+   "armorType": 34,
+   "tech": {
+    "base": "IS",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "X",
+     "X",
+     "F",
+     "X"
+    ],
+    "is": [
+     3050,
+     3052,
+     3054,
+     3055,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createISBAStealthPrototype"
+  },
+  {
+   "name": "BA Stealth (Standard)",
+   "id": "IS BA Stealth (Standard)",
+   "aliases": [
+    "IS BA Stealth (Standard)",
+    "IS BA Stealth"
+   ],
+   "criticalSlots": 4,
+   "bv": 0,
+   "cost": 15000.0,
+   "shortName": "Stealth",
+   "techBase": "IS",
+   "spreadable": true,
+   "weightPerPoint": 0.06,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_STEALTH",
+    "F_BA_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "TM",
+    "TW"
+   ],
+   "armorType": 32,
+   "tech": {
+    "base": "IS",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "F",
+     "X",
+     "E",
+     "D"
+    ],
+    "is": [
+     2705,
+     2720,
+     3055,
+     2770,
+     3053
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createISBAStandardStealth"
+  },
+  {
+   "name": "BA Stealth (Standard)",
+   "id": "Clan BA Stealth (Standard)",
+   "aliases": [
+    "Clan BA Stealth (Standard)",
+    "Clan BA Stealth"
+   ],
+   "criticalSlots": 4,
+   "bv": 0,
+   "cost": 15000.0,
+   "shortName": "Stealth",
+   "techBase": "CLAN",
+   "spreadable": true,
+   "weightPerPoint": 0.035,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_STEALTH",
+    "F_BA_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "TM",
+    "TW"
+   ],
+   "armorType": 32,
+   "tech": {
+    "base": "CLAN",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "F",
+     "X",
+     "E",
+     "D"
+    ],
+    "is": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     3055,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createClanBAStandardStealth"
+  },
+  {
+   "name": "Ballistic-Reinforced",
+   "id": "IS Ballistic-Reinforced",
+   "aliases": [
+    "IS Ballistic-Reinforced"
+   ],
+   "criticalSlots": {
+    "expr": "CRITICAL_SLOTS_VARIABLE"
+   },
+   "bv": 0,
+   "cost": 25000.0,
+   "techBase": "IS",
+   "pptMultiplier": 0.75,
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "fighterSlots": 2,
+   "patchworkSlotsCVFtr": 1,
+   "tankSlots": 1,
+   "svSlots": 1,
+   "flags": [
+    "F_BALLISTIC_REINFORCED",
+    "F_MEK_EQUIPMENT",
+    "F_FIGHTER_EQUIPMENT",
+    "F_TANK_EQUIPMENT",
+    "F_VTOL_EQUIPMENT",
+    "F_SUPPORT_TANK_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "IO_AE",
+    "CORE"
+   ],
+   "armorType": 26,
+   "tech": {
+    "base": "IS",
+    "rating": "E",
+    "level": "ADVANCED",
+    "availability": [
+     "X",
+     "X",
+     "X",
+     "E"
+    ],
+    "is": [
+     3115,
+     3131,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createBallisticReinforced"
+  },
+  {
+   "name": "BAR 10 Armor",
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 625.0,
+   "shortName": "BAR 10",
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_SUPPORT_TANK_EQUIPMENT",
+    "F_SUPPORT_VEE_BAR_ARMOR"
+   ],
+   "weightPerPointSV": {
+    "D": 0.063,
+    "E": 0.056,
+    "F": 0.052
+   },
+   "rulesBooks": [
+    "TM"
+   ],
+   "armorType": 51,
+   "tech": {
+    "base": "ALL",
+    "rating": "D",
+    "level": "STANDARD",
+    "availability": [
+     "D",
+     "D",
+     "D",
+     "C"
+    ],
+    "is": [
+     2415,
+     2430,
+     2435,
+     -1,
+     -1
+    ],
+    "clan": [
+     2415,
+     2430,
+     2435,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createSVArmorBAR10"
+  },
+  {
+   "name": "BAR 2 Armor",
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 50.0,
+   "shortName": "BAR 2",
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_SUPPORT_TANK_EQUIPMENT",
+    "F_SUPPORT_VEE_BAR_ARMOR"
+   ],
+   "weightPerPointSV": {
+    "A": 0.04,
+    "B": 0.025,
+    "C": 0.016,
+    "D": 0.013,
+    "E": 0.012,
+    "F": 0.011
+   },
+   "rulesBooks": [
+    "TM"
+   ],
+   "armorType": 43,
+   "tech": {
+    "base": "ALL",
+    "rating": "A",
+    "level": "STANDARD",
+    "availability": [
+     "A",
+     "A",
+     "A",
+     "A"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createSVArmorBAR2"
+  },
+  {
+   "name": "BAR 3 Armor",
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 100.0,
+   "shortName": "BAR 3",
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_SUPPORT_TANK_EQUIPMENT",
+    "F_SUPPORT_VEE_BAR_ARMOR"
+   ],
+   "weightPerPointSV": {
+    "A": 0.06,
+    "B": 0.038,
+    "C": 0.024,
+    "D": 0.019,
+    "E": 0.017,
+    "F": 0.016
+   },
+   "rulesBooks": [
+    "TM"
+   ],
+   "armorType": 44,
+   "tech": {
+    "base": "ALL",
+    "rating": "A",
+    "level": "STANDARD",
+    "availability": [
+     "A",
+     "A",
+     "A",
+     "A"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createSVArmorBAR3"
+  },
+  {
+   "name": "BAR 4 Armor",
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 150.0,
+   "shortName": "BAR 4",
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_SUPPORT_TANK_EQUIPMENT",
+    "F_SUPPORT_VEE_BAR_ARMOR"
+   ],
+   "weightPerPointSV": {
+    "B": 0.05,
+    "C": 0.032,
+    "D": 0.026,
+    "E": 0.023,
+    "F": 0.021
+   },
+   "rulesBooks": [
+    "TM"
+   ],
+   "armorType": 45,
+   "tech": {
+    "base": "ALL",
+    "rating": "B",
+    "level": "STANDARD",
+    "availability": [
+     "B",
+     "B",
+     "A",
+     "A"
+    ],
+    "is": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     1950,
+     1950,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createSVArmorBAR4"
+  },
+  {
+   "name": "BAR 5 Armor",
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 200.0,
+   "shortName": "BAR 5",
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_SUPPORT_TANK_EQUIPMENT",
+    "F_SUPPORT_VEE_BAR_ARMOR"
+   ],
+   "weightPerPointSV": {
+    "B": 0.063,
+    "C": 0.04,
+    "D": 0.032,
+    "E": 0.028,
+    "F": 0.026
+   },
+   "rulesBooks": [
+    "TM"
+   ],
+   "armorType": 46,
+   "tech": {
+    "base": "ALL",
+    "rating": "B",
+    "level": "STANDARD",
+    "availability": [
+     "B",
+     "B",
+     "B",
+     "A"
+    ],
+    "is": [
+     2100,
+     2100,
+     2100,
+     -1,
+     -1
+    ],
+    "clan": [
+     2100,
+     2100,
+     2100,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createSVArmorBAR5"
+  },
+  {
+   "name": "BAR 6 Armor",
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 250.0,
+   "shortName": "BAR 6",
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_SUPPORT_TANK_EQUIPMENT",
+    "F_SUPPORT_VEE_BAR_ARMOR"
+   ],
+   "weightPerPointSV": {
+    "C": 0.048,
+    "D": 0.038,
+    "E": 0.034,
+    "F": 0.032
+   },
+   "rulesBooks": [
+    "TM"
+   ],
+   "armorType": 47,
+   "tech": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "STANDARD",
+    "availability": [
+     "C",
+     "B",
+     "B",
+     "A"
+    ],
+    "is": [
+     2100,
+     2100,
+     2100,
+     -1,
+     -1
+    ],
+    "clan": [
+     2100,
+     2100,
+     2100,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createSVArmorBAR6"
+  },
+  {
+   "name": "BAR 7 Armor",
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 300.0,
+   "shortName": "BAR 7",
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_SUPPORT_TANK_EQUIPMENT",
+    "F_SUPPORT_VEE_BAR_ARMOR"
+   ],
+   "weightPerPointSV": {
+    "C": 0.056,
+    "D": 0.045,
+    "E": 0.04,
+    "F": 0.037
+   },
+   "rulesBooks": [
+    "TM"
+   ],
+   "armorType": 48,
+   "tech": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "STANDARD",
+    "availability": [
+     "C",
+     "B",
+     "B",
+     "B"
+    ],
+    "is": [
+     2245,
+     2295,
+     2305,
+     -1,
+     -1
+    ],
+    "clan": [
+     2245,
+     2295,
+     2305,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createSVArmorBAR7"
+  },
+  {
+   "name": "BAR 8 Armor",
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 400.0,
+   "shortName": "BAR 8",
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_SUPPORT_TANK_EQUIPMENT",
+    "F_SUPPORT_VEE_BAR_ARMOR"
+   ],
+   "weightPerPointSV": {
+    "D": 0.051,
+    "E": 0.045,
+    "F": 0.042
+   },
+   "rulesBooks": [
+    "TM"
+   ],
+   "armorType": 49,
+   "tech": {
+    "base": "ALL",
+    "rating": "D",
+    "level": "STANDARD",
+    "availability": [
+     "C",
+     "C",
+     "B",
+     "B"
+    ],
+    "is": [
+     2415,
+     2430,
+     2435,
+     -1,
+     -1
+    ],
+    "clan": [
+     2415,
+     2430,
+     2435,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createSVArmorBAR8"
+  },
+  {
+   "name": "BAR 9 Armor",
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 500.0,
+   "shortName": "BAR 9",
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_SUPPORT_TANK_EQUIPMENT",
+    "F_SUPPORT_VEE_BAR_ARMOR"
+   ],
+   "weightPerPointSV": {
+    "D": 0.057,
+    "E": 0.051,
+    "F": 0.047
+   },
+   "rulesBooks": [
+    "TM"
+   ],
+   "armorType": 50,
+   "tech": {
+    "base": "ALL",
+    "rating": "D",
+    "level": "STANDARD",
+    "availability": [
+     "C",
+     "C",
+     "C",
+     "B"
+    ],
+    "is": [
+     2415,
+     2430,
+     2435,
+     -1,
+     -1
+    ],
+    "clan": [
+     2415,
+     2430,
+     2435,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createSVArmorBAR9"
+  },
+  {
+   "name": "Commercial",
+   "aliases": [
+    "IS Commercial",
+    "Clan Commercial"
+   ],
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 3000.0,
+   "techBase": "ALL",
+   "pptMultiplier": 1.5,
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_COMMERCIAL_ARMOR",
+    "F_MEK_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "TM"
+   ],
+   "armorType": 10,
+   "tech": {
+    "base": "ALL",
+    "rating": "B",
+    "level": "STANDARD",
+    "availability": [
+     "B",
+     "B",
+     "A",
+     "A"
+    ],
+    "is": [
+     2285,
+     2295,
+     2310,
+     -1,
+     -1
+    ],
+    "clan": [
+     2285,
+     2295,
+     2310,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createCommercialArmor"
+  },
+  {
+   "name": "Electric Discharge ProtoMech",
+   "id": "Clan Electric Discharge ProtoMech",
+   "aliases": [
+    "Clan Electric Discharge ProtoMech",
+    "CLEDPArmor"
+   ],
+   "criticalSlots": 1,
+   "bv": 32,
+   "cost": 1250.0,
+   "shortName": "EDP",
+   "techBase": "CLAN",
+   "spreadable": true,
+   "weightPerPoint": 0.075,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_PROTOMEK_EQUIPMENT",
+    "F_ELECTRIC_DISCHARGE_ARMOR"
+   ],
+   "rulesBooks": [
+    "IO_AE"
+   ],
+   "armorType": 18,
+   "tech": {
+    "base": "CLAN",
+    "rating": "F",
+    "level": "EXPERIMENTAL",
+    "availability": [
+     "X",
+     "X",
+     "F",
+     "X"
+    ],
+    "is": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     3066,
+     -1,
+     -1,
+     3085,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createElectricDischargeArmor"
+  },
+  {
+   "name": "Ferro-Aluminum",
+   "id": "IS Ferro-Aluminum",
+   "aliases": [
+    "IS Ferro-Aluminum",
+    "IS Ferro-Aluminum Armor"
+   ],
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 20000.0,
+   "techBase": "IS",
+   "pptMultiplier": 1.12,
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "fighterSlots": 2,
+   "patchworkSlotsCVFtr": 1,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_FERRO_FIBROUS",
+    "F_FIGHTER_EQUIPMENT",
+    "F_SC_EQUIPMENT",
+    "F_DS_EQUIPMENT"
+   ],
+   "pptDropship": [
+    17.92,
+    15.68,
+    13.44,
+    11.2,
+    8.96,
+    6.72
+   ],
+   "rulesBooks": [
+    "TM"
+   ],
+   "armorType": 19,
+   "tech": {
+    "base": "IS",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "D",
+     "F",
+     "D",
+     "C"
+    ],
+    "is": [
+     2557,
+     2571,
+     3055,
+     2815,
+     3040
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createISFerroAluminum"
+  },
+  {
+   "name": "Ferro-Aluminum",
+   "id": "Clan Ferro-Aluminum",
+   "aliases": [
+    "Clan Ferro-Aluminum",
+    "Clan Ferro-Aluminum Armor"
+   ],
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 20000.0,
+   "techBase": "CLAN",
+   "pptMultiplier": 1.2,
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "fighterSlots": 2,
+   "patchworkSlotsCVFtr": 1,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_FERRO_FIBROUS",
+    "F_FIGHTER_EQUIPMENT",
+    "F_SC_EQUIPMENT",
+    "F_DS_EQUIPMENT"
+   ],
+   "pptDropship": [
+    24.0,
+    20.4,
+    16.8,
+    14.4,
+    12.0,
+    8.4
+   ],
+   "rulesBooks": [
+    "TM"
+   ],
+   "armorType": 19,
+   "tech": {
+    "base": "CLAN",
+    "rating": "F",
+    "level": "STANDARD",
+    "availability": [
+     "X",
+     "E",
+     "D",
+     "C"
+    ],
+    "is": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     2815,
+     2820,
+     2830,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createClanFerroAluminum"
+  },
+  {
+   "name": "Ferro-Carbide",
+   "id": "IS Ferro-Carbide",
+   "aliases": [
+    "IS Ferro-Carbide"
+   ],
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 75000.0,
+   "techBase": "IS",
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_CAPITAL_ARMOR",
+    "F_FERRO_CARBIDE",
+    "F_JS_EQUIPMENT",
+    "F_WS_EQUIPMENT",
+    "F_SS_EQUIPMENT"
+   ],
+   "pptCapital": [
+    1.2,
+    1.0,
+    0.8
+   ],
+   "rulesBooks": [
+    "SO"
+   ],
+   "armorType": 11,
+   "tech": {
+    "base": "IS",
+    "rating": "E",
+    "level": "ADVANCED",
+    "availability": [
+     "E",
+     "X",
+     "E",
+     "D"
+    ],
+    "is": [
+     2545,
+     2570,
+     -1,
+     2950,
+     3055
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createISFerroCarbideArmor"
+  },
+  {
+   "name": "Ferro-Carbide",
+   "id": "Clan Ferro-Carbide",
+   "aliases": [
+    "Clan Ferro-Carbide"
+   ],
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 75000.0,
+   "techBase": "CLAN",
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_CAPITAL_ARMOR",
+    "F_FERRO_CARBIDE",
+    "F_JS_EQUIPMENT",
+    "F_WS_EQUIPMENT",
+    "F_SS_EQUIPMENT"
+   ],
+   "pptCapital": [
+    1.4,
+    1.1,
+    0.9
+   ],
+   "rulesBooks": [
+    "SO"
+   ],
+   "armorType": 11,
+   "tech": {
+    "base": "CLAN",
+    "rating": "E",
+    "level": "ADVANCED",
+    "availability": [
+     "E",
+     "X",
+     "E",
+     "D"
+    ],
+    "is": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     2545,
+     2570,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createClanFerroCarbideArmor"
+  },
+  {
+   "name": "Ferro-Fibrous",
+   "id": "IS Ferro-Fibrous",
+   "aliases": [
+    "IS Ferro-Fibrous",
+    "IS Ferro-Fibrous Armor",
+    "IS Ferro Fibre"
+   ],
+   "criticalSlots": {
+    "expr": "CRITICAL_SLOTS_VARIABLE"
+   },
+   "bv": 0,
+   "cost": 20000.0,
+   "techBase": "ALL",
+   "pptMultiplier": 1.12,
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "patchworkSlotsCVFtr": 1,
+   "tankSlots": 2,
+   "svSlots": 2,
+   "flags": [
+    "F_FERRO_FIBROUS",
+    "F_MEK_EQUIPMENT",
+    "F_TANK_EQUIPMENT",
+    "F_VTOL_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "TM",
+    "BMM",
+    "TW",
+    "CORE"
+   ],
+   "armorType": 1,
+   "tech": {
+    "base": "ALL",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "D",
+     "F",
+     "D",
+     "C"
+    ],
+    "is": [
+     2557,
+     2571,
+     3055,
+     2815,
+     3040
+    ],
+    "clan": [
+     2557,
+     2571,
+     2815,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createISFerroFibrous"
+  },
+  {
+   "name": "Ferro-Fibrous",
+   "id": "Clan Ferro-Fibrous",
+   "aliases": [
+    "Clan Ferro-Fibrous",
+    "Clan Ferro-Fibrous Armor",
+    "Clan Ferro Fibre"
+   ],
+   "criticalSlots": {
+    "expr": "CRITICAL_SLOTS_VARIABLE"
+   },
+   "bv": 0,
+   "cost": 20000.0,
+   "techBase": "CLAN",
+   "pptMultiplier": 1.2,
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "patchworkSlotsCVFtr": 1,
+   "tankSlots": 1,
+   "svSlots": 1,
+   "flags": [
+    "F_FERRO_FIBROUS",
+    "F_MEK_EQUIPMENT",
+    "F_TANK_EQUIPMENT",
+    "F_VTOL_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "TM",
+    "BMM",
+    "TW",
+    "CORE"
+   ],
+   "armorType": 1,
+   "tech": {
+    "base": "CLAN",
+    "rating": "F",
+    "level": "STANDARD",
+    "availability": [
+     "X",
+     "E",
+     "D",
+     "C"
+    ],
+    "is": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     2815,
+     2820,
+     2830,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createClanFerroFibrous"
+  },
+  {
+   "name": "Ferro-Fibrous Prototype",
+   "id": "IS Ferro-Fibrous Prototype",
+   "aliases": [
+    "IS Ferro-Fibrous Prototype",
+    "IS Ferro-Fibrous Armor Prototype"
+   ],
+   "criticalSlots": {
+    "expr": "CRITICAL_SLOTS_VARIABLE"
+   },
+   "bv": 0,
+   "cost": 60000.0,
+   "techBase": "IS",
+   "pptMultiplier": 1.12,
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "patchworkSlotsCVFtr": 1,
+   "tankSlots": 3,
+   "svSlots": 3,
+   "flags": [
+    "F_FERRO_FIBROUS_PROTO",
+    "F_MEK_EQUIPMENT",
+    "F_TANK_EQUIPMENT",
+    "F_VTOL_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "IO_AE"
+   ],
+   "armorType": 9,
+   "tech": {
+    "base": "IS",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "F",
+     "F",
+     "X",
+     "X"
+    ],
+    "is": [
+     2552,
+     -1,
+     -1,
+     2576,
+     3029
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createFerroFibrousPrototype"
+  },
+  {
+   "name": "Ferro-Lamellor",
+   "id": "Clan Ferro-Lamellor",
+   "aliases": [
+    "Clan Ferro-Lamellor"
+   ],
+   "criticalSlots": {
+    "expr": "CRITICAL_SLOTS_VARIABLE"
+   },
+   "bv": 0,
+   "cost": 35000.0,
+   "techBase": "CLAN",
+   "pptMultiplier": 0.875,
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "fighterSlots": 2,
+   "patchworkSlotsCVFtr": 1,
+   "tankSlots": 1,
+   "svSlots": 1,
+   "flags": [
+    "F_FERRO_LAMELLOR",
+    "F_MEK_EQUIPMENT",
+    "F_TANK_EQUIPMENT",
+    "F_FIGHTER_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "TO_AUE",
+    "BMM",
+    "CORE"
+   ],
+   "armorType": 16,
+   "tech": {
+    "base": "CLAN",
+    "rating": "F",
+    "level": "ADVANCED",
+    "availability": [
+     "X",
+     "X",
+     "F",
+     "E"
+    ],
+    "is": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     3070,
+     3109,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createFerroLamellorArmor"
+  },
+  {
+   "name": "Hardened",
+   "id": "IS Hardened",
+   "aliases": [
+    "IS Hardened",
+    "Clan Hardened"
+   ],
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 15000.0,
+   "techBase": "ALL",
+   "pptMultiplier": 0.5,
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "tankSlots": 1,
+   "svSlots": 0,
+   "flags": [
+    "F_HARDENED_ARMOR",
+    "F_MEK_EQUIPMENT",
+    "F_TANK_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "TO_AUE",
+    "BMM",
+    "CORE"
+   ],
+   "armorType": 4,
+   "tech": {
+    "base": "ALL",
+    "rating": "D",
+    "level": "ADVANCED",
+    "availability": [
+     "X",
+     "X",
+     "F",
+     "E"
+    ],
+    "is": [
+     3047,
+     3076,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     3061,
+     3076,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createHardenedArmor"
+  },
+  {
+   "name": "Heat-Dissipating",
+   "id": "IS Heat-Dissipating",
+   "aliases": [
+    "IS Heat-Dissipating",
+    "Clan Heat-Dissipating"
+   ],
+   "criticalSlots": {
+    "expr": "CRITICAL_SLOTS_VARIABLE"
+   },
+   "bv": 0,
+   "cost": 25000.0,
+   "techBase": "ALL",
+   "pptMultiplier": 0.625,
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_HEAT_DISSIPATING",
+    "F_MEK_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "IO_AE",
+    "CORE"
+   ],
+   "armorType": 24,
+   "tech": {
+    "base": "ALL",
+    "rating": "E",
+    "level": "ADVANCED",
+    "availability": [
+     "X",
+     "X",
+     "X",
+     "E"
+    ],
+    "is": [
+     3110,
+     3123,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     3110,
+     3126,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createHeatDissipating"
+  },
+  {
+   "name": "Heavy Ferro-Aluminum",
+   "id": "IS Heavy Ferro-Aluminum",
+   "aliases": [
+    "IS Heavy Ferro-Aluminum",
+    "IS Heavy Ferro-Aluminum Armor"
+   ],
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 25000.0,
+   "techBase": "IS",
+   "pptMultiplier": 1.24,
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "fighterSlots": 4,
+   "patchworkSlotsCVFtr": 2,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_HEAVY_FERRO",
+    "F_FIGHTER_EQUIPMENT",
+    "F_SC_EQUIPMENT",
+    "F_DS_EQUIPMENT"
+   ],
+   "pptDropship": [
+    19.84,
+    17.36,
+    14.88,
+    12.4,
+    9.92,
+    7.44
+   ],
+   "rulesBooks": [
+    "TM"
+   ],
+   "armorType": 20,
+   "tech": {
+    "base": "IS",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "X",
+     "X",
+     "E",
+     "D"
+    ],
+    "is": [
+     3051,
+     3069,
+     3070,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createHeavyFerroAluminum"
+  },
+  {
+   "name": "Heavy Ferro-Fibrous",
+   "id": "IS Heavy Ferro-Fibrous",
+   "aliases": [
+    "IS Heavy Ferro-Fibrous",
+    "IS Heavy Ferro-Fibrous Armor"
+   ],
+   "criticalSlots": {
+    "expr": "CRITICAL_SLOTS_VARIABLE"
+   },
+   "bv": 0,
+   "cost": 25000.0,
+   "techBase": "IS",
+   "pptMultiplier": 1.24,
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "patchworkSlotsCVFtr": 2,
+   "tankSlots": 3,
+   "svSlots": 3,
+   "flags": [
+    "F_HEAVY_FERRO",
+    "F_MEK_EQUIPMENT",
+    "F_TANK_EQUIPMENT",
+    "F_VTOL_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "TM",
+    "BMM",
+    "TW",
+    "CORE"
+   ],
+   "armorType": 6,
+   "tech": {
+    "base": "IS",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "X",
+     "X",
+     "E",
+     "D"
+    ],
+    "is": [
+     3051,
+     3069,
+     3070,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createHeavyFerroFibrous"
+  },
+  {
+   "name": "Heavy Industrial",
+   "id": "IS Heavy Industrial",
+   "aliases": [
+    "IS Heavy Industrial",
+    "Clan Heavy Industrial"
+   ],
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 10000.0,
+   "techBase": "ALL",
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_HEAVY_INDUSTRIAL_ARMOR",
+    "F_MEK_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "TM"
+   ],
+   "armorType": 15,
+   "tech": {
+    "base": "ALL",
+    "rating": "D",
+    "level": "STANDARD",
+    "availability": [
+     "C",
+     "C",
+     "C",
+     "B"
+    ],
+    "is": [
+     2460,
+     2465,
+     2470,
+     -1,
+     -1
+    ],
+    "clan": [
+     2460,
+     2465,
+     2470,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createHeavyIndustrialArmor"
+  },
+  {
+   "name": "Impact-Resistant",
+   "id": "IS Impact-Resistant",
+   "aliases": [
+    "IS Impact-Resistant"
+   ],
+   "criticalSlots": {
+    "expr": "CRITICAL_SLOTS_VARIABLE"
+   },
+   "bv": 0,
+   "cost": 20000.0,
+   "techBase": "IS",
+   "pptMultiplier": 0.875,
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_IMPACT_RESISTANT",
+    "F_MEK_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "IO_AE",
+    "CORE"
+   ],
+   "armorType": 25,
+   "tech": {
+    "base": "IS",
+    "rating": "E",
+    "level": "ADVANCED",
+    "availability": [
+     "X",
+     "X",
+     "X",
+     "E"
+    ],
+    "is": [
+     3085,
+     3103,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createImpactResistant"
+  },
+  {
+   "name": "Improved Ferro-Aluminum",
+   "id": "IS Improved Ferro-Aluminum",
+   "aliases": [
+    "IS Improved Ferro-Aluminum",
+    "ImprovedFerroAluminum"
+   ],
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 50000.0,
+   "techBase": "IS",
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_CAPITAL_ARMOR",
+    "F_IMP_FERRO",
+    "F_JS_EQUIPMENT",
+    "F_WS_EQUIPMENT",
+    "F_SS_EQUIPMENT"
+   ],
+   "pptCapital": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "rulesBooks": [
+    "SO"
+   ],
+   "armorType": 13,
+   "tech": {
+    "base": "IS",
+    "rating": "E",
+    "level": "ADVANCED",
+    "availability": [
+     "E",
+     "X",
+     "E",
+     "D"
+    ],
+    "is": [
+     2495,
+     2515,
+     -1,
+     2950,
+     3052
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createISImpFerroAluminumArmor"
+  },
+  {
+   "name": "Improved Ferro-Aluminum",
+   "id": "Clan Improved Ferro-Aluminum",
+   "aliases": [
+    "Clan Improved Ferro-Aluminum"
+   ],
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 50000.0,
+   "techBase": "CLAN",
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_CAPITAL_ARMOR",
+    "F_IMP_FERRO",
+    "F_JS_EQUIPMENT",
+    "F_WS_EQUIPMENT",
+    "F_SS_EQUIPMENT"
+   ],
+   "pptCapital": [
+    1.2,
+    0.9,
+    0.7
+   ],
+   "rulesBooks": [
+    "SO"
+   ],
+   "armorType": 13,
+   "tech": {
+    "base": "CLAN",
+    "rating": "E",
+    "level": "ADVANCED",
+    "availability": [
+     "E",
+     "X",
+     "E",
+     "D"
+    ],
+    "is": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     2500,
+     2515,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createClanImpFerroAluminumArmor"
+  },
+  {
+   "name": "Industrial",
+   "id": "Industrial Armor",
+   "aliases": [
+    "Industrial Armor",
+    "Industrial  Armor",
+    "IS Industrial Armor",
+    "IS Industrial  Armor",
+    "Clan Industrial Armor",
+    "Clan Industrial  Armor"
+   ],
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 5000.0,
+   "techBase": "ALL",
+   "pptMultiplier": 0.67,
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_INDUSTRIAL_ARMOR",
+    "F_MEK_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "TM"
+   ],
+   "armorType": 14,
+   "tech": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "STANDARD",
+    "availability": [
+     "B",
+     "C",
+     "B",
+     "B"
+    ],
+    "is": [
+     2425,
+     2434,
+     2434,
+     -1,
+     -1
+    ],
+    "clan": [
+     2425,
+     2434,
+     2434,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createIndustrialArmor"
+  },
+  {
+   "name": "Lamellor Ferro-Carbide",
+   "id": "IS Lamellor Ferro-Carbide",
+   "aliases": [
+    "IS Lamellor Ferro-Carbide"
+   ],
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 100000.0,
+   "techBase": "ALL",
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_CAPITAL_ARMOR",
+    "F_JS_EQUIPMENT",
+    "F_WS_EQUIPMENT",
+    "F_SS_EQUIPMENT"
+   ],
+   "pptCapital": [
+    1.4,
+    1.2,
+    1.0
+   ],
+   "rulesBooks": [
+    "SO"
+   ],
+   "armorType": 12,
+   "tech": {
+    "base": "ALL",
+    "rating": "E",
+    "level": "ADVANCED",
+    "availability": [
+     "E",
+     "F",
+     "E",
+     "D"
+    ],
+    "is": [
+     2595,
+     2615,
+     -1,
+     2950,
+     3055
+    ],
+    "clan": [
+     2595,
+     2615,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createISLamellorFerroCarbideArmor"
+  },
+  {
+   "name": "Lamellor Ferro-Carbide",
+   "id": "Clan Lamellor Ferro-Carbide",
+   "aliases": [
+    "Clan Lamellor Ferro-Carbide"
+   ],
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 100000.0,
+   "techBase": "CLAN",
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_CAPITAL_ARMOR",
+    "F_JS_EQUIPMENT",
+    "F_WS_EQUIPMENT",
+    "F_SS_EQUIPMENT"
+   ],
+   "pptCapital": [
+    1.6,
+    1.3,
+    1.1
+   ],
+   "rulesBooks": [
+    "SO"
+   ],
+   "armorType": 12,
+   "tech": {
+    "base": "CLAN",
+    "rating": "E",
+    "level": "ADVANCED",
+    "availability": [
+     "E",
+     "F",
+     "E",
+     "D"
+    ],
+    "is": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     2595,
+     2615,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createClanLamellorFerroCarbideArmor"
+  },
+  {
+   "name": "Light Ferro-Aluminum",
+   "id": "IS Light Ferro-Aluminum",
+   "aliases": [
+    "IS Light Ferro-Aluminum",
+    "IS Light Ferro-Aluminum Armor"
+   ],
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 15000.0,
+   "techBase": "IS",
+   "pptMultiplier": 1.06,
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "fighterSlots": 1,
+   "patchworkSlotsCVFtr": 1,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_LIGHT_FERRO",
+    "F_FIGHTER_EQUIPMENT",
+    "F_SC_EQUIPMENT",
+    "F_DS_EQUIPMENT"
+   ],
+   "pptDropship": [
+    16.96,
+    14.84,
+    12.72,
+    10.6,
+    8.48,
+    6.36
+   ],
+   "rulesBooks": [
+    "TM"
+   ],
+   "armorType": 21,
+   "tech": {
+    "base": "IS",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "X",
+     "X",
+     "E",
+     "D"
+    ],
+    "is": [
+     3050,
+     3067,
+     3070,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createLightFerroAluminum"
+  },
+  {
+   "name": "Light Ferro-Fibrous",
+   "id": "IS Light Ferro-Fibrous",
+   "aliases": [
+    "IS Light Ferro-Fibrous",
+    "IS Light Ferro-Fibrous Armor",
+    "IS LightFerro"
+   ],
+   "criticalSlots": {
+    "expr": "CRITICAL_SLOTS_VARIABLE"
+   },
+   "bv": 0,
+   "cost": 15000.0,
+   "techBase": "IS",
+   "pptMultiplier": 1.06,
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "patchworkSlotsCVFtr": 1,
+   "tankSlots": 1,
+   "svSlots": 1,
+   "flags": [
+    "F_LIGHT_FERRO",
+    "F_MEK_EQUIPMENT",
+    "F_TANK_EQUIPMENT",
+    "F_VTOL_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "TM",
+    "BMM",
+    "TW",
+    "CORE"
+   ],
+   "armorType": 5,
+   "tech": {
+    "base": "IS",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "X",
+     "X",
+     "E",
+     "D"
+    ],
+    "is": [
+     3050,
+     3067,
+     3070,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createLightFerroFibrous"
+  },
+  {
+   "name": "No Armor",
+   "aliases": [
+    "Unknown"
+   ],
+   "criticalSlots": 0,
+   "bv": 0,
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "armorType": -1,
+   "tech": {
+    "base": "ALL",
+    "rating": "C",
+    "level": "STANDARD",
+    "availability": [
+     "A",
+     "A",
+     "A",
+     "A"
+    ],
+    "is": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createNoArmor"
+  },
+  {
+   "name": "Patchwork",
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 0.0,
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_MEK_EQUIPMENT",
+    "F_TANK_EQUIPMENT",
+    "F_SUPPORT_TANK_EQUIPMENT",
+    "F_VTOL_EQUIPMENT",
+    "F_FIGHTER_EQUIPMENT"
+   ],
+   "armorType": 7,
+   "tech": {
+    "base": "ALL",
+    "rating": "A",
+    "level": "ADVANCED",
+    "availability": [
+     "E",
+     "D",
+     "E",
+     "E"
+    ],
+    "is": [
+     1950,
+     3075,
+     3075,
+     -1,
+     -1
+    ],
+    "clan": [
+     1950,
+     3075,
+     3075,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createPatchworkArmor"
+  },
+  {
+   "name": "Primitive",
+   "id": "IS Primitive",
+   "aliases": [
+    "IS Primitive"
+   ],
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 5000.0,
+   "techBase": "IS",
+   "pptMultiplier": 0.67,
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_PRIMITIVE_ARMOR",
+    "F_MEK_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "IO_AE"
+   ],
+   "armorType": 17,
+   "tech": {
+    "base": "IS",
+    "rating": "C",
+    "level": "STANDARD",
+    "availability": [
+     "B",
+     "C",
+     "B",
+     "B"
+    ],
+    "is": [
+     2100,
+     2285,
+     2310,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createPrimitiveArmor"
+  },
+  {
+   "name": "Primitive Aerospace",
+   "id": "IS Primitive Aerospace",
+   "aliases": [
+    "IS Primitive Aerospace"
+   ],
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 5000.0,
+   "shortName": "Primitive",
+   "techBase": "IS",
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_PRIMITIVE_ARMOR",
+    "F_SC_EQUIPMENT",
+    "F_DS_EQUIPMENT",
+    "F_JS_EQUIPMENT",
+    "F_WS_EQUIPMENT",
+    "F_SS_EQUIPMENT"
+   ],
+   "pptDropship": [
+    16.0,
+    14.0,
+    12.0,
+    10.0,
+    8.0,
+    6.0
+   ],
+   "pptCapital": [
+    0.8,
+    0.6,
+    0.4
+   ],
+   "rulesBooks": [
+    "IO_AE"
+   ],
+   "armorType": 40,
+   "tech": {
+    "base": "IS",
+    "rating": "C",
+    "level": "STANDARD",
+    "availability": [
+     "B",
+     "C",
+     "B",
+     "B"
+    ],
+    "is": [
+     2100,
+     2295,
+     2310,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createPrimitiveLCAerospaceArmor"
+  },
+  {
+   "name": "Primitive Fighter",
+   "id": "IS Primitive Fighter",
+   "aliases": [
+    "IS Primitive Fighter"
+   ],
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 5000.0,
+   "shortName": "Primitive",
+   "techBase": "IS",
+   "pptMultiplier": 0.67,
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_PRIMITIVE_ARMOR",
+    "F_FIGHTER_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "IO_AE"
+   ],
+   "armorType": 39,
+   "tech": {
+    "base": "IS",
+    "rating": "C",
+    "level": "ADVANCED",
+    "availability": [
+     "B",
+     "C",
+     "B",
+     "B"
+    ],
+    "is": [
+     2100,
+     2295,
+     2310,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createPrimitiveFighterArmor"
+  },
+  {
+   "name": "Prototype Ferro-Aluminum",
+   "id": "IS Prototype Ferro-Aluminum",
+   "aliases": [
+    "IS Prototype Ferro-Aluminum",
+    "IS Ferro-Alum Armor Prototype"
+   ],
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 60000.0,
+   "techBase": "IS",
+   "pptMultiplier": 1.12,
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "fighterSlots": 3,
+   "patchworkSlotsCVFtr": 1,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_FERRO_FIBROUS_PROTO",
+    "F_FIGHTER_EQUIPMENT",
+    "F_SC_EQUIPMENT",
+    "F_DS_EQUIPMENT"
+   ],
+   "pptDropship": [
+    17.92,
+    15.68,
+    13.44,
+    11.2,
+    8.96,
+    6.72
+   ],
+   "rulesBooks": [
+    "IO_AE"
+   ],
+   "armorType": 27,
+   "tech": {
+    "base": "IS",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "F",
+     "F",
+     "X",
+     "X"
+    ],
+    "is": [
+     2552,
+     -1,
+     -1,
+     2576,
+     3029
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createFerroAluminumPrototype"
+  },
+  {
+   "name": "Reactive",
+   "id": "IS Reactive",
+   "aliases": [
+    "IS Reactive",
+    "IS Reactive Armor"
+   ],
+   "criticalSlots": {
+    "expr": "CRITICAL_SLOTS_VARIABLE"
+   },
+   "bv": 0,
+   "cost": 30000.0,
+   "techBase": "IS",
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "fighterSlots": 3,
+   "patchworkSlotsCVFtr": 1,
+   "tankSlots": 2,
+   "svSlots": 2,
+   "flags": [
+    "F_REACTIVE",
+    "F_MEK_EQUIPMENT",
+    "F_TANK_EQUIPMENT",
+    "F_VTOL_EQUIPMENT",
+    "F_SUPPORT_TANK_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "TO_AUE",
+    "CORE"
+   ],
+   "armorType": 2,
+   "tech": {
+    "base": "IS",
+    "rating": "E",
+    "level": "ADVANCED",
+    "availability": [
+     "X",
+     "X",
+     "F",
+     "E"
+    ],
+    "is": [
+     3063,
+     3076,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createISReactive"
+  },
+  {
+   "name": "Reactive",
+   "id": "Clan Reactive",
+   "aliases": [
+    "Clan Reactive",
+    "Clan Reactive Armor"
+   ],
+   "criticalSlots": {
+    "expr": "CRITICAL_SLOTS_VARIABLE"
+   },
+   "bv": 0,
+   "cost": 30000.0,
+   "techBase": "CLAN",
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "fighterSlots": 1,
+   "patchworkSlotsCVFtr": 1,
+   "tankSlots": 1,
+   "svSlots": 1,
+   "flags": [
+    "F_REACTIVE",
+    "F_MEK_EQUIPMENT",
+    "F_TANK_EQUIPMENT",
+    "F_VTOL_EQUIPMENT",
+    "F_SUPPORT_TANK_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "TO_AUE",
+    "CORE"
+   ],
+   "armorType": 2,
+   "tech": {
+    "base": "CLAN",
+    "rating": "F",
+    "level": "ADVANCED",
+    "availability": [
+     "X",
+     "X",
+     "F",
+     "E"
+    ],
+    "is": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     3065,
+     3076,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createClanReactive"
+  },
+  {
+   "name": "Reflective",
+   "id": "IS Reflective",
+   "aliases": [
+    "IS Reflective",
+    "IS Reflective Armor"
+   ],
+   "criticalSlots": {
+    "expr": "CRITICAL_SLOTS_VARIABLE"
+   },
+   "bv": 0,
+   "cost": 30000.0,
+   "techBase": "IS",
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "fighterSlots": 1,
+   "patchworkSlotsCVFtr": 1,
+   "tankSlots": 1,
+   "svSlots": 1,
+   "flags": [
+    "F_REFLECTIVE",
+    "F_MEK_EQUIPMENT",
+    "F_TANK_EQUIPMENT",
+    "F_VTOL_EQUIPMENT",
+    "F_SUPPORT_TANK_EQUIPMENT",
+    "F_FIGHTER_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "TO_AUE",
+    "BMM",
+    "CORE"
+   ],
+   "armorType": 3,
+   "tech": {
+    "base": "IS",
+    "rating": "E",
+    "level": "ADVANCED",
+    "availability": [
+     "X",
+     "X",
+     "F",
+     "E"
+    ],
+    "is": [
+     3058,
+     3075,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createISReflective"
+  },
+  {
+   "name": "Reflective",
+   "id": "Clan Reflective",
+   "aliases": [
+    "Clan Reflective",
+    "Clan Reflective Armor"
+   ],
+   "criticalSlots": {
+    "expr": "CRITICAL_SLOTS_VARIABLE"
+   },
+   "bv": 0,
+   "cost": 30000.0,
+   "techBase": "CLAN",
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "fighterSlots": 1,
+   "patchworkSlotsCVFtr": 1,
+   "tankSlots": 1,
+   "svSlots": 1,
+   "flags": [
+    "F_REFLECTIVE",
+    "F_MEK_EQUIPMENT",
+    "F_TANK_EQUIPMENT",
+    "F_VTOL_EQUIPMENT",
+    "F_SUPPORT_TANK_EQUIPMENT",
+    "F_FIGHTER_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "TO_AUE",
+    "BMM",
+    "CORE"
+   ],
+   "armorType": 3,
+   "tech": {
+    "base": "CLAN",
+    "rating": "F",
+    "level": "ADVANCED",
+    "availability": [
+     "X",
+     "X",
+     "F",
+     "E"
+    ],
+    "is": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     3061,
+     3075,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createClanReflective"
+  },
+  {
+   "name": "Standard",
+   "id": "Standard Armor",
+   "aliases": [
+    "Standard Armor",
+    "IS Standard Armor",
+    "Clan Standard Armor",
+    "Regular Armor"
+   ],
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 10000.0,
+   "spreadable": true,
+   "weightPerPoint": 0.05,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_MEK_EQUIPMENT",
+    "F_TANK_EQUIPMENT",
+    "F_SUPPORT_TANK_EQUIPMENT",
+    "F_VTOL_EQUIPMENT",
+    "F_FIGHTER_EQUIPMENT"
+   ],
+   "armorType": 0,
+   "tech": {
+    "base": "ALL",
+    "rating": "D",
+    "level": "INTRO",
+    "availability": [
+     "C",
+     "C",
+     "C",
+     "B"
+    ],
+    "is": [
+     2455,
+     2470,
+     2470,
+     -1,
+     -1
+    ],
+    "clan": [
+     2455,
+     2470,
+     2470,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createStandardArmor"
+  },
+  {
+   "name": "Standard Aerospace",
+   "id": "IS Standard Aerospace",
+   "aliases": [
+    "IS Standard Aerospace"
+   ],
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 10000.0,
+   "techBase": "IS",
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_SC_EQUIPMENT",
+    "F_DS_EQUIPMENT",
+    "F_JS_EQUIPMENT",
+    "F_WS_EQUIPMENT",
+    "F_SS_EQUIPMENT"
+   ],
+   "pptDropship": [
+    16.0,
+    14.0,
+    12.0,
+    10.0,
+    8.0,
+    6.0
+   ],
+   "pptCapital": [
+    0.8,
+    0.6,
+    0.4
+   ],
+   "rulesBooks": [
+    "TM"
+   ],
+   "armorType": 41,
+   "tech": {
+    "base": "IS",
+    "rating": "D",
+    "level": "STANDARD",
+    "availability": [
+     "C",
+     "C",
+     "C",
+     "B"
+    ],
+    "is": [
+     2455,
+     2470,
+     2470,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createISAeroSpaceArmor"
+  },
+  {
+   "name": "Standard Aerospace",
+   "id": "Clan Standard Aerospace",
+   "aliases": [
+    "Clan Standard Aerospace"
+   ],
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 10000.0,
+   "techBase": "CLAN",
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_SC_EQUIPMENT",
+    "F_DS_EQUIPMENT",
+    "F_JS_EQUIPMENT",
+    "F_WS_EQUIPMENT",
+    "F_SS_EQUIPMENT"
+   ],
+   "pptDropship": [
+    20.0,
+    17.0,
+    14.0,
+    12.0,
+    10.0,
+    7.0
+   ],
+   "pptCapital": [
+    1.0,
+    0.7,
+    0.5
+   ],
+   "rulesBooks": [
+    "TM"
+   ],
+   "armorType": 41,
+   "tech": {
+    "base": "CLAN",
+    "rating": "D",
+    "level": "STANDARD",
+    "availability": [
+     "C",
+     "C",
+     "C",
+     "B"
+    ],
+    "is": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     2470,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createClanAeroSpaceArmor"
+  },
+  {
+   "name": "Standard ProtoMech",
+   "aliases": [
+    "Clan Standard ProtoMech"
+   ],
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 625.0,
+   "shortName": "Standard",
+   "spreadable": true,
+   "weightPerPoint": 0.05,
+   "omniFixedOnly": true,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_PROTOMEK_EQUIPMENT"
+   ],
+   "armorType": 42,
+   "source": "equipment/ArmorType.java",
+   "factory": "createStandardProtomekArmor"
+  },
+  {
+   "name": "Stealth",
+   "id": "IS Stealth",
+   "aliases": [
+    "IS Stealth",
+    "IS Stealth Armor"
+   ],
+   "criticalSlots": 12,
+   "bv": 0,
+   "cost": 50000.0,
+   "techBase": "IS",
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "patchworkSlotsCVFtr": 1,
+   "tankSlots": 0,
+   "svSlots": 0,
+   "flags": [
+    "F_STEALTH",
+    "F_MEK_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "TM",
+    "BMM",
+    "CORE",
+    "TW"
+   ],
+   "armorType": 8,
+   "tech": {
+    "base": "IS",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "X",
+     "X",
+     "E",
+     "D"
+    ],
+    "is": [
+     3046,
+     3063,
+     3072,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createMekStealth"
+  },
+  {
+   "name": "Vehicular Stealth",
+   "id": "IS Vehicular Stealth",
+   "aliases": [
+    "IS Vehicular Stealth",
+    "IS Vehicular Stealth Armor"
+   ],
+   "criticalSlots": 0,
+   "bv": 0,
+   "cost": 50000.0,
+   "shortName": "Stealth",
+   "techBase": "IS",
+   "spreadable": true,
+   "omniFixedOnly": true,
+   "fighterSlots": 2,
+   "patchworkSlotsCVFtr": 1,
+   "tankSlots": 2,
+   "svSlots": 2,
+   "flags": [
+    "F_STEALTH",
+    "F_TANK_EQUIPMENT",
+    "F_FIGHTER_EQUIPMENT",
+    "F_VTOL_EQUIPMENT",
+    "F_SUPPORT_TANK_EQUIPMENT"
+   ],
+   "rulesBooks": [
+    "TO_AUE"
+   ],
+   "armorType": 22,
+   "tech": {
+    "base": "IS",
+    "rating": "E",
+    "level": "STANDARD",
+    "availability": [
+     "X",
+     "X",
+     "F",
+     "E"
+    ],
+    "is": [
+     -1,
+     3067,
+     3079,
+     -1,
+     -1
+    ],
+    "clan": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "source": "equipment/ArmorType.java",
+   "factory": "createVehicularStealth"
+  }
+ ]
+}

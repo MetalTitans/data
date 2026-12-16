@@ -1,0 +1,10 @@
+{
+	"_comment": "The Normal game mode: the standard rules at the standard scale. Every rulebook but the duel's, every unit type. docs/proposal-gladiatura.md, 4.",
+	"id": "normal",
+	"rulebooks": ["core_rules", "total_warfare"],
+	"defaultRulebook": "core_rules",
+	"hexMeters": 30.0,
+	"unitTypes": [],
+	"_menusComment": "The main menu entries the mode hides: a ludus is the duel's troupe.",
+	"hiddenMenus": ["ludus"]
+}

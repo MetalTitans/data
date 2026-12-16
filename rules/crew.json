@@ -1,0 +1,140 @@
+{
+ "_generated": {
+  "by": "extract_crew.py",
+  "from": "upstream 0.51.01 (units/CrewType.java, units/Crew.java, rules/RulesCharts.java)",
+  "kind": "crew",
+  "warning": "Generated -- do not edit. Rerun when upstream updates.",
+  "verified": "Nine facts checked against the source, including that a tripod's gunner sits in a different slot from its pilot.",
+  "notes": {
+   "byCockpit": "Which layout a 'Mech has, and it is the COCKPIT that decides -- Mek's constructor switches on it. Keyed by the string a `cockpit:` header carries. A cockpit that is not listed seats a SINGLE crew, which is most of them.",
+   "default": "The layout for any cockpit byCockpit does not name.",
+   "layouts": "CrewType. Each slot carries its OWN skills and its own hits, so a gunner can be knocked out while the pilot walks the 'Mech home.",
+   "positions": "Which slot answers for which job. Absent means the layout has nobody in that job -- upstream writes -1, which is not carried across.",
+   "death": "Crew.DEATH: hits at or above this are fatal.",
+   "maxSkill": "Crew.MAX_SKILL: the worst a skill can be.",
+   "consciousness": "RulesCharts.escalatingFailure, which RulesPilot.pilotHits rolls against ONCE PER HIT TAKEN -- the first hit is a 3+, the second a 5+. Both rule systems inherit this chart from the abstract base, so it is one table and not two.",
+   "skills": "NOT here. Crew skills are not a unit statistic -- no .mtf carries them, a scenario does (`Unit_Strike_1=Wraith TR1,X,3,4`) -- so they arrive when a unit is fielded."
+  }
+ },
+ "default": "SINGLE",
+ "byCockpit": {
+  "Command Console": "COMMAND_CONSOLE",
+  "Dual Cockpit": "DUAL",
+  "QuadVee Cockpit": "QUADVEE",
+  "Small Command Console": "COMMAND_CONSOLE",
+  "Superheavy Command Console": "COMMAND_CONSOLE",
+  "Superheavy Tripod Cockpit": "SUPERHEAVY_TRIPOD",
+  "Superheavy Tripod Industrial Cockpit": "SUPERHEAVY_TRIPOD",
+  "Tripod Cockpit": "TRIPOD",
+  "Tripod Industrial Cockpit": "TRIPOD"
+ },
+ "death": 6,
+ "maxSkill": 8,
+ "consciousness": {
+  "byHits": {
+   "0": 2,
+   "1": 3,
+   "2": 5,
+   "3": 7,
+   "4": 10
+  },
+  "beyond": 11
+ },
+ "layouts": {
+  "SINGLE": {
+   "roles": [
+    "Pilot"
+   ],
+   "pilotPos": 0,
+   "gunnerPos": 0,
+   "maxPrimaryTargets": 1
+  },
+  "CREW": {
+   "roles": [
+    "Commander"
+   ],
+   "pilotPos": 0,
+   "gunnerPos": 0,
+   "maxPrimaryTargets": 1
+  },
+  "VESSEL": {
+   "roles": [
+    "Commander"
+   ],
+   "pilotPos": 0,
+   "gunnerPos": 0,
+   "maxPrimaryTargets": -1
+  },
+  "TRIPOD": {
+   "roles": [
+    "Pilot",
+    "Gunner"
+   ],
+   "pilotPos": 0,
+   "gunnerPos": 1,
+   "maxPrimaryTargets": 3
+  },
+  "SUPERHEAVY_TRIPOD": {
+   "roles": [
+    "Pilot",
+    "Gunner",
+    "Tech Officer"
+   ],
+   "pilotPos": 0,
+   "gunnerPos": 1,
+   "commanderPos": 2,
+   "techPos": 2,
+   "maxPrimaryTargets": 3
+  },
+  "QUADVEE": {
+   "roles": [
+    "Pilot",
+    "Gunner"
+   ],
+   "pilotPos": 0,
+   "gunnerPos": 1,
+   "maxPrimaryTargets": 3
+  },
+  "DUAL": {
+   "roles": [
+    "Pilot",
+    "Gunner"
+   ],
+   "pilotPos": 0,
+   "gunnerPos": 1,
+   "maxPrimaryTargets": 2
+  },
+  "COMMAND_CONSOLE": {
+   "roles": [
+    "Pilot",
+    "Commander"
+   ],
+   "pilotPos": 0,
+   "gunnerPos": 0,
+   "commanderPos": 1,
+   "maxPrimaryTargets": 1
+  },
+  "INFANTRY_CREW": {
+   "roles": [
+    "Commander"
+   ],
+   "pilotPos": 0,
+   "gunnerPos": 0,
+   "maxPrimaryTargets": 1
+  },
+  "BUILDING": {
+   "roles": [
+    "Commander"
+   ],
+   "pilotPos": 0,
+   "gunnerPos": 0,
+   "maxPrimaryTargets": -1
+  },
+  "NONE": {
+   "roles": [],
+   "pilotPos": 0,
+   "gunnerPos": 0,
+   "maxPrimaryTargets": -1
+  }
+ }
+}

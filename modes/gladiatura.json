@@ -1,0 +1,55 @@
+{
+	"_comment": "The Gladiatura game mode: 'Mech duels by the Gladiatura rulebook, BattleMechs only. docs/proposal-gladiatura.md, 4.",
+	"id": "gladiatura",
+	"rulebooks": [
+		"gladiatura"
+	],
+	"defaultRulebook": "gladiatura",
+	"hexMeters": 7.5,
+	"unitTypes": [
+		"BattleMech"
+	],
+	"_rosterComment": "The 'Mechs the hangar offers: the arena fiction's own and those that fit its weight divisions (docs/proposal-gladiatura.md, 5.1), and every Clan 'Mech, for the later timeline; each only with a model to draw it.",
+	"roster": {
+		"chassis": [
+			"Centurion",
+			"Hunchback",
+			"Wolverine",
+			"Griffin",
+			"Shadow Hawk",
+			"Rifleman",
+			"Thunderbolt",
+			"Archer",
+			"Warhammer",
+			"Marauder",
+			"Atlas",
+			"Locust",
+			"Stinger",
+			"Wasp",
+			"Commando",
+			"Valkyrie",
+			"Jenner",
+			"Panther",
+			"Phoenix Hawk",
+			"Vindicator",
+			"Blackjack",
+			"Dragon",
+			"Catapult",
+			"Crusader",
+			"Orion",
+			"Awesome",
+			"Zeus",
+			"Stalker",
+			"BattleMaster",
+			"Highlander",
+			"Marauder II"
+		],
+		"clan": true,
+		"modeledOnly": true
+	},
+	"_menusComment": "The main menu entries the mode hides: the random force builds armies, not duels, and unit lists give way to the Ludus.",
+	"hiddenMenus": [
+		"forces",
+		"randomForce"
+	]
+}

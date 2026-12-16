@@ -1,0 +1,311 @@
+{
+ "_generated": {
+  "by": "extract_internal_structure.py",
+  "from": "upstream 0.51.01 (units/Mek.java autoSetInternal)",
+  "kind": "internalStructure",
+  "warning": "Generated -- do not edit. Rerun when upstream updates.",
+  "verified": "Six rows checked against published record sheets, chosen to catch a shifted column.",
+  "notes": {
+   "byWeight": "Keyed by tonnage. Each value gives the structure points of one location of each kind.",
+   "locations": "Which column serves each crit-section name, so a rule asks by location rather than by column.",
+   "irregular": "The table is not derived from anything -- upstream's own comment calls it 'stupid irregular table'. A 50-ton 'Mech has 16 center torso where a 55-ton has 18, and the arm column runs 6, 6, 7 across 35, 40 and 45 tons."
+  }
+ },
+ "columns": [
+  "head",
+  "centerTorso",
+  "sideTorso",
+  "arm",
+  "leg"
+ ],
+ "locations": {
+  "Head": "head",
+  "Center Torso": "centerTorso",
+  "Left Torso": "sideTorso",
+  "Right Torso": "sideTorso",
+  "Left Arm": "arm",
+  "Right Arm": "arm",
+  "Left Leg": "leg",
+  "Right Leg": "leg",
+  "Front Left Leg": "leg",
+  "Front Right Leg": "leg",
+  "Rear Left Leg": "leg",
+  "Rear Right Leg": "leg",
+  "Center Leg": "leg"
+ },
+ "byWeight": {
+  "10": {
+   "head": 3,
+   "centerTorso": 4,
+   "sideTorso": 3,
+   "arm": 1,
+   "leg": 2
+  },
+  "15": {
+   "head": 3,
+   "centerTorso": 5,
+   "sideTorso": 4,
+   "arm": 2,
+   "leg": 3
+  },
+  "20": {
+   "head": 3,
+   "centerTorso": 6,
+   "sideTorso": 5,
+   "arm": 3,
+   "leg": 4
+  },
+  "25": {
+   "head": 3,
+   "centerTorso": 8,
+   "sideTorso": 6,
+   "arm": 4,
+   "leg": 6
+  },
+  "30": {
+   "head": 3,
+   "centerTorso": 10,
+   "sideTorso": 7,
+   "arm": 5,
+   "leg": 7
+  },
+  "35": {
+   "head": 3,
+   "centerTorso": 11,
+   "sideTorso": 8,
+   "arm": 6,
+   "leg": 8
+  },
+  "40": {
+   "head": 3,
+   "centerTorso": 12,
+   "sideTorso": 10,
+   "arm": 6,
+   "leg": 10
+  },
+  "45": {
+   "head": 3,
+   "centerTorso": 14,
+   "sideTorso": 11,
+   "arm": 7,
+   "leg": 11
+  },
+  "50": {
+   "head": 3,
+   "centerTorso": 16,
+   "sideTorso": 12,
+   "arm": 8,
+   "leg": 12
+  },
+  "55": {
+   "head": 3,
+   "centerTorso": 18,
+   "sideTorso": 13,
+   "arm": 9,
+   "leg": 13
+  },
+  "60": {
+   "head": 3,
+   "centerTorso": 20,
+   "sideTorso": 14,
+   "arm": 10,
+   "leg": 14
+  },
+  "65": {
+   "head": 3,
+   "centerTorso": 21,
+   "sideTorso": 15,
+   "arm": 10,
+   "leg": 15
+  },
+  "70": {
+   "head": 3,
+   "centerTorso": 22,
+   "sideTorso": 15,
+   "arm": 11,
+   "leg": 15
+  },
+  "75": {
+   "head": 3,
+   "centerTorso": 23,
+   "sideTorso": 16,
+   "arm": 12,
+   "leg": 16
+  },
+  "80": {
+   "head": 3,
+   "centerTorso": 25,
+   "sideTorso": 17,
+   "arm": 13,
+   "leg": 17
+  },
+  "85": {
+   "head": 3,
+   "centerTorso": 27,
+   "sideTorso": 18,
+   "arm": 14,
+   "leg": 18
+  },
+  "90": {
+   "head": 3,
+   "centerTorso": 29,
+   "sideTorso": 19,
+   "arm": 15,
+   "leg": 19
+  },
+  "95": {
+   "head": 3,
+   "centerTorso": 30,
+   "sideTorso": 20,
+   "arm": 16,
+   "leg": 20
+  },
+  "100": {
+   "head": 3,
+   "centerTorso": 31,
+   "sideTorso": 21,
+   "arm": 17,
+   "leg": 21
+  },
+  "105": {
+   "head": 4,
+   "centerTorso": 32,
+   "sideTorso": 22,
+   "arm": 17,
+   "leg": 22
+  },
+  "110": {
+   "head": 4,
+   "centerTorso": 33,
+   "sideTorso": 23,
+   "arm": 18,
+   "leg": 23
+  },
+  "115": {
+   "head": 4,
+   "centerTorso": 35,
+   "sideTorso": 24,
+   "arm": 19,
+   "leg": 24
+  },
+  "120": {
+   "head": 4,
+   "centerTorso": 36,
+   "sideTorso": 25,
+   "arm": 20,
+   "leg": 25
+  },
+  "125": {
+   "head": 4,
+   "centerTorso": 38,
+   "sideTorso": 26,
+   "arm": 21,
+   "leg": 26
+  },
+  "130": {
+   "head": 4,
+   "centerTorso": 39,
+   "sideTorso": 27,
+   "arm": 21,
+   "leg": 27
+  },
+  "135": {
+   "head": 4,
+   "centerTorso": 41,
+   "sideTorso": 28,
+   "arm": 22,
+   "leg": 28
+  },
+  "140": {
+   "head": 4,
+   "centerTorso": 42,
+   "sideTorso": 29,
+   "arm": 23,
+   "leg": 29
+  },
+  "145": {
+   "head": 4,
+   "centerTorso": 44,
+   "sideTorso": 31,
+   "arm": 24,
+   "leg": 31
+  },
+  "150": {
+   "head": 4,
+   "centerTorso": 45,
+   "sideTorso": 32,
+   "arm": 25,
+   "leg": 32
+  },
+  "155": {
+   "head": 4,
+   "centerTorso": 47,
+   "sideTorso": 33,
+   "arm": 26,
+   "leg": 33
+  },
+  "160": {
+   "head": 4,
+   "centerTorso": 48,
+   "sideTorso": 34,
+   "arm": 26,
+   "leg": 34
+  },
+  "165": {
+   "head": 4,
+   "centerTorso": 50,
+   "sideTorso": 35,
+   "arm": 27,
+   "leg": 35
+  },
+  "170": {
+   "head": 4,
+   "centerTorso": 51,
+   "sideTorso": 36,
+   "arm": 28,
+   "leg": 36
+  },
+  "175": {
+   "head": 4,
+   "centerTorso": 53,
+   "sideTorso": 37,
+   "arm": 29,
+   "leg": 37
+  },
+  "180": {
+   "head": 4,
+   "centerTorso": 54,
+   "sideTorso": 38,
+   "arm": 30,
+   "leg": 38
+  },
+  "185": {
+   "head": 4,
+   "centerTorso": 56,
+   "sideTorso": 39,
+   "arm": 31,
+   "leg": 39
+  },
+  "190": {
+   "head": 4,
+   "centerTorso": 57,
+   "sideTorso": 40,
+   "arm": 31,
+   "leg": 40
+  },
+  "195": {
+   "head": 4,
+   "centerTorso": 59,
+   "sideTorso": 41,
+   "arm": 32,
+   "leg": 41
+  },
+  "200": {
+   "head": 4,
+   "centerTorso": 60,
+   "sideTorso": 42,
+   "arm": 33,
+   "leg": 42
+  }
+ }
+}
