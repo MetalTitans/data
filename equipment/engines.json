@@ -1,0 +1,544 @@
+{
+ "_generated": {
+  "by": "extract_engines.py",
+  "from": "upstream 0.51.01",
+  "source": "common/equipment/Engine.java",
+  "warning": "Generated -- do not edit. The weight multipliers and side-slot table are transcribed from getWeightEngine() and getSideTorsoCriticalSlots(); re-check them if upstream changes either method.",
+  "critical": "A .mtf crit slot says 'Fusion Engine' regardless of the real engine type -- the type comes ONLY from the `engine:` header line. Reading the type off a crit slot is wrong for two thirds of the corpus."
+ },
+ "weightFormula": {
+  "steps": [
+   "index = ceil(engineRating / 5)",
+   "base  = ratingTable[index]",
+   "weight = base * type.weightMultiplier",
+   "if type.minimumTons then weight = max(type.minimumTons, weight) end",
+   "round to the nearest half ton (RoundWeight.STANDARD)"
+  ],
+  "note": "Tank and support-vehicle engines take further multipliers that are out of scope while v1 is BattleMechs only."
+ },
+ "ratingTable": {
+  "_note": "ENGINE_RATINGS, indexed by ceil(rating / 5). Index 0 is unused.",
+  "values": [
+   0.0,
+   0.25,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.5,
+   1.5,
+   1.5,
+   2.0,
+   2.0,
+   2.0,
+   2.5,
+   2.5,
+   3.0,
+   3.0,
+   3.0,
+   3.5,
+   3.5,
+   4.0,
+   4.0,
+   4.0,
+   4.5,
+   4.5,
+   5.0,
+   5.0,
+   5.5,
+   5.5,
+   6.0,
+   6.0,
+   6.0,
+   7.0,
+   7.0,
+   7.5,
+   7.5,
+   8.0,
+   8.5,
+   8.5,
+   9.0,
+   9.5,
+   10.0,
+   10.0,
+   10.5,
+   11.0,
+   11.5,
+   12.0,
+   12.5,
+   13.0,
+   13.5,
+   14.0,
+   14.5,
+   15.5,
+   16.0,
+   16.5,
+   17.5,
+   18.0,
+   19.0,
+   19.5,
+   20.5,
+   21.5,
+   22.5,
+   23.5,
+   24.5,
+   25.5,
+   27.0,
+   28.5,
+   29.5,
+   31.5,
+   33.0,
+   34.5,
+   36.5,
+   38.5,
+   41.0,
+   43.5,
+   46.0,
+   49.0,
+   52.5,
+   56.5,
+   61.0,
+   66.5,
+   72.5,
+   79.5,
+   87.5,
+   97.0,
+   107.5,
+   119.5,
+   133.5,
+   150.0,
+   168.5,
+   190.0,
+   214.5,
+   243.0,
+   275.5,
+   313.0,
+   356.0,
+   405.5,
+   462.5
+  ]
+ },
+ "types": [
+  {
+   "id": "combustion",
+   "name": "ICE",
+   "mtfNames": [
+    "ICE"
+   ],
+   "weightMultiplier": 2.0,
+   "fusion": false,
+   "freeHeatSinks": 0,
+   "heat": {
+    "standing": 0,
+    "walk": 1,
+    "run": 2,
+    "jumpMinimum": 3,
+    "jumpPerHex": 1
+   },
+   "svWeightMultiplier": {
+    "A": 0.0,
+    "B": 3.0,
+    "C": 2.0,
+    "D": 1.5,
+    "E": 1.3,
+    "F": 1.0
+   }
+  },
+  {
+   "id": "fusion",
+   "name": "Fusion",
+   "mtfNames": [
+    "Fusion"
+   ],
+   "weightMultiplier": 1.0,
+   "fusion": true,
+   "freeHeatSinks": 10,
+   "heat": {
+    "standing": 0,
+    "walk": 1,
+    "run": 2,
+    "jumpMinimum": 3,
+    "jumpPerHex": 1
+   },
+   "svWeightMultiplier": {
+    "A": 0.0,
+    "B": 0.0,
+    "C": 1.5,
+    "D": 1.0,
+    "E": 0.75,
+    "F": 0.5
+   }
+  },
+  {
+   "id": "xl",
+   "name": "XL",
+   "mtfNames": [
+    "XL"
+   ],
+   "weightMultiplier": 0.5,
+   "fusion": true,
+   "freeHeatSinks": 10,
+   "heat": {
+    "standing": 0,
+    "walk": 1,
+    "run": 2,
+    "jumpMinimum": 3,
+    "jumpPerHex": 1
+   },
+   "svWeightMultiplier": {
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.0,
+    "D": 0.0,
+    "E": 0.0,
+    "F": 0.0
+   }
+  },
+  {
+   "id": "xxl",
+   "name": "XXL",
+   "mtfNames": [
+    "XXL",
+    "Large XXL"
+   ],
+   "weightMultiplier": 0.3333333333333333,
+   "fusion": true,
+   "freeHeatSinks": 10,
+   "heat": {
+    "standing": 2,
+    "walk": 4,
+    "run": 6,
+    "jumpMinimum": 6,
+    "jumpPerHex": 2
+   },
+   "svWeightMultiplier": {
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.0,
+    "D": 0.0,
+    "E": 0.0,
+    "F": 0.0
+   }
+  },
+  {
+   "id": "fuel_cell",
+   "name": "Fuel Cell",
+   "mtfNames": [
+    "Fuel Cell"
+   ],
+   "weightMultiplier": 1.2,
+   "fusion": false,
+   "freeHeatSinks": 1,
+   "heat": {
+    "standing": 0,
+    "walk": 1,
+    "run": 2,
+    "jumpMinimum": 3,
+    "jumpPerHex": 1
+   },
+   "svWeightMultiplier": {
+    "A": 0.0,
+    "B": 0.0,
+    "C": 1.2,
+    "D": 1.0,
+    "E": 0.9,
+    "F": 0.7
+   }
+  },
+  {
+   "id": "light",
+   "name": "Light",
+   "mtfNames": [
+    "Light"
+   ],
+   "weightMultiplier": 0.75,
+   "fusion": true,
+   "freeHeatSinks": 10,
+   "heat": {
+    "standing": 0,
+    "walk": 1,
+    "run": 2,
+    "jumpMinimum": 3,
+    "jumpPerHex": 1
+   },
+   "svWeightMultiplier": {
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.0,
+    "D": 0.0,
+    "E": 0.0,
+    "F": 0.0
+   }
+  },
+  {
+   "id": "compact",
+   "name": "Compact",
+   "mtfNames": [
+    "Compact"
+   ],
+   "weightMultiplier": 1.5,
+   "fusion": true,
+   "freeHeatSinks": 10,
+   "heat": {
+    "standing": 0,
+    "walk": 1,
+    "run": 2,
+    "jumpMinimum": 3,
+    "jumpPerHex": 1
+   },
+   "svWeightMultiplier": {
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.0,
+    "D": 0.0,
+    "E": 0.0,
+    "F": 0.0
+   }
+  },
+  {
+   "id": "fission",
+   "name": "Fission",
+   "mtfNames": [
+    "Fission"
+   ],
+   "weightMultiplier": 1.75,
+   "fusion": false,
+   "minimumTons": 5,
+   "freeHeatSinks": 5,
+   "heat": {
+    "standing": 0,
+    "walk": 1,
+    "run": 2,
+    "jumpMinimum": 3,
+    "jumpPerHex": 1
+   },
+   "svWeightMultiplier": {
+    "A": 0.0,
+    "B": 0.0,
+    "C": 1.75,
+    "D": 1.5,
+    "E": 1.4,
+    "F": 1.3
+   }
+  },
+  {
+   "id": "none",
+   "name": "None",
+   "mtfNames": [],
+   "weightMultiplier": 0.0,
+   "fusion": false,
+   "freeHeatSinks": 0,
+   "heat": {
+    "standing": 0,
+    "walk": 1,
+    "run": 2,
+    "jumpMinimum": 3,
+    "jumpPerHex": 1
+   },
+   "svWeightMultiplier": {
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.0,
+    "D": 0.0,
+    "E": 0.0,
+    "F": 0.0
+   }
+  },
+  {
+   "id": "maglev",
+   "name": "MagLev",
+   "mtfNames": [],
+   "weightMultiplier": 1.0,
+   "fusion": false,
+   "supportVehicleOnly": true,
+   "freeHeatSinks": 0,
+   "heat": {
+    "standing": 0,
+    "walk": 1,
+    "run": 2,
+    "jumpMinimum": 3,
+    "jumpPerHex": 1
+   },
+   "svWeightMultiplier": {
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.8,
+    "D": 0.7,
+    "E": 0.6,
+    "F": 0.5
+   }
+  },
+  {
+   "id": "steam",
+   "name": "Steam",
+   "mtfNames": [],
+   "weightMultiplier": 1.0,
+   "fusion": false,
+   "supportVehicleOnly": true,
+   "freeHeatSinks": 0,
+   "heat": {
+    "standing": 0,
+    "walk": 1,
+    "run": 2,
+    "jumpMinimum": 3,
+    "jumpPerHex": 1
+   },
+   "svWeightMultiplier": {
+    "A": 4.0,
+    "B": 3.5,
+    "C": 3.0,
+    "D": 2.8,
+    "E": 2.6,
+    "F": 2.5
+   }
+  },
+  {
+   "id": "battery",
+   "name": "Battery",
+   "mtfNames": [],
+   "weightMultiplier": 1.0,
+   "fusion": false,
+   "supportVehicleOnly": true,
+   "freeHeatSinks": 0,
+   "heat": {
+    "standing": 0,
+    "walk": 1,
+    "run": 2,
+    "jumpMinimum": 3,
+    "jumpPerHex": 1
+   },
+   "svWeightMultiplier": {
+    "A": 0.0,
+    "B": 0.0,
+    "C": 1.5,
+    "D": 1.2,
+    "E": 1.0,
+    "F": 0.8
+   }
+  },
+  {
+   "id": "solar",
+   "name": "Solar",
+   "mtfNames": [],
+   "weightMultiplier": 1.0,
+   "fusion": false,
+   "supportVehicleOnly": true,
+   "freeHeatSinks": 0,
+   "heat": {
+    "standing": 0,
+    "walk": 1,
+    "run": 2,
+    "jumpMinimum": 3,
+    "jumpPerHex": 1
+   },
+   "svWeightMultiplier": {
+    "A": 0.0,
+    "B": 0.0,
+    "C": 5.0,
+    "D": 4.5,
+    "E": 4.0,
+    "F": 3.5
+   }
+  },
+  {
+   "id": "external",
+   "name": "External",
+   "mtfNames": [],
+   "weightMultiplier": 1.0,
+   "fusion": false,
+   "supportVehicleOnly": true,
+   "freeHeatSinks": 0,
+   "heat": {
+    "standing": 0,
+    "walk": 1,
+    "run": 2,
+    "jumpMinimum": 3,
+    "jumpPerHex": 1
+   },
+   "svWeightMultiplier": {
+    "A": 0.0,
+    "B": 1.4,
+    "C": 1.0,
+    "D": 0.8,
+    "E": 0.7,
+    "F": 0.6
+   }
+  }
+ ],
+ "sideTorsoCriticalSlots": {
+  "_note": "Slots PER SIDE TORSO. A type absent from this table places no slots in the side torsos -- the whole engine sits in the center torso. `clan: null` means the flag does not affect this type.",
+  "default": 0,
+  "table": [
+   {
+    "type": "light",
+    "clan": null,
+    "superheavy": false,
+    "slotsPerSide": 2
+   },
+   {
+    "type": "light",
+    "clan": null,
+    "superheavy": true,
+    "slotsPerSide": 1
+   },
+   {
+    "type": "xl",
+    "clan": true,
+    "superheavy": false,
+    "slotsPerSide": 2
+   },
+   {
+    "type": "xl",
+    "clan": true,
+    "superheavy": true,
+    "slotsPerSide": 1
+   },
+   {
+    "type": "xl",
+    "clan": false,
+    "superheavy": false,
+    "slotsPerSide": 3
+   },
+   {
+    "type": "xl",
+    "clan": false,
+    "superheavy": true,
+    "slotsPerSide": 2
+   },
+   {
+    "type": "xxl",
+    "clan": true,
+    "superheavy": false,
+    "slotsPerSide": 4
+   },
+   {
+    "type": "xxl",
+    "clan": true,
+    "superheavy": true,
+    "slotsPerSide": 2
+   },
+   {
+    "type": "xxl",
+    "clan": false,
+    "superheavy": false,
+    "slotsPerSide": 6
+   },
+   {
+    "type": "xxl",
+    "clan": false,
+    "superheavy": true,
+    "slotsPerSide": 3
+   }
+  ]
+ },
+ "centerTorsoCriticalSlots": {
+  "_note": "Not flattened: getCenterTorsoCriticalSlots(gyroType) branches on gyro type as well, and the slot INDICES matter rather than just the count, because the gyro occupies the slots between them. Port it as a rule when the crit layout is built.",
+  "standard": 6,
+  "compact": 3,
+  "largeEngine": 8
+ }
+}

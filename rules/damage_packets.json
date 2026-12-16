@@ -1,0 +1,1671 @@
+{
+ "_generated": {
+  "by": "extract_damage_packets.py",
+  "from": "upstream 0.51.01 (weapons/**/*.java)",
+  "kind": "damagePackets",
+  "warning": "Generated -- do not edit. Rerun when upstream updates.",
+  "verified": "Eleven facts checked against the source, plus the munition branch and one conditional handler, before writing.",
+  "notes": {
+   "grouping": "How many hits go in one packet -- WeaponHandler.calculateNumCluster. Five for missiles, one for everything else.",
+   "damagePerHit": "What one hit is worth -- WeaponHandler.calcDamagePerHit. An LRM missile is 1, an SRM missile 2.",
+   "packet": "damagePerHit x min(grouping, hits remaining), and each packet rolls its OWN hit location. That last part is the rule: twenty points in one spot removes a side torso, four fives usually remove nothing.",
+   "byWeaponClass": "Which handler a weapon uses. Look the weapon row's `factory` up here, then each of its `baseClasses` in order -- the same walk Java does to find the inherited method.",
+   "byMunition": "Ammo that selects a different handler, by the AmmoType.Munitions constant without its M_ prefix. Unused until ammunition is tracked, recorded now because it is the same scrape.",
+   "expr": "The Java computes this per attack rather than declaring it. Two handlers really do: ATM reads a rules option and Ultra divides its attack value. A number invented for them would be worse than this."
+  }
+ },
+ "root": "WeaponHandler",
+ "handlers": {
+  "ACAPHandler": {
+   "extends": "ACWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "ACWeaponHandler"
+  },
+  "ACBayHandler": {
+   "extends": "AmmoBayWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "ACCaselessHandler": {
+   "extends": "ACWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "ACWeaponHandler"
+  },
+  "ACFlakHandler": {
+   "extends": "LBXHandler",
+   "grouping": 5,
+   "damagePerHit": 1,
+   "damagePerHitFrom": "LBXHandler"
+  },
+  "ACFlechetteHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) Math.ceil(toReturn)"
+   }
+  },
+  "ACIncendiaryHandler": {
+   "extends": "ACWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "ACWeaponHandler"
+  },
+  "ACTracerHandler": {
+   "extends": "ACWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "ACWeaponHandler"
+  },
+  "ACWeaponHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   }
+  },
+  "ADAMissileWeaponHandler": {
+   "extends": "MissileWeaponHandler",
+   "grouping": 1,
+   "damagePerHit": 20
+  },
+  "AR10Handler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "ASEWMissileWeaponHandler": {
+   "extends": "ThunderBoltWeaponHandler",
+   "grouping": 5,
+   "groupingFrom": "MissileWeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) Math.ceil(toReturn)"
+   },
+   "damagePerHitFrom": "ThunderBoltWeaponHandler"
+  },
+  "ATMHandler": {
+   "extends": "MissileWeaponHandler",
+   "grouping": {
+    "expr": "Game.rulesManager.getRulesWeapons().getATMClusterSize()",
+    "rule": "Weapons.getATMClusterSize"
+   },
+   "damagePerHit": {
+    "expr": "(int) toReturn",
+    "standard": 2,
+    "byMunition": {
+     "EXTENDED_RANGE": 1,
+     "HIGH_EXPLOSIVE": 3
+    }
+   }
+  },
+  "AdvancedSRMHandler": {
+   "extends": "SRMHandler",
+   "grouping": 1,
+   "groupingFrom": "SRMHandler",
+   "damagePerHit": 2,
+   "damagePerHitFrom": "SRMHandler"
+  },
+  "AmmoBayWeaponHandler": {
+   "extends": "BayWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "AmmoWeaponHandler": {
+   "extends": "WeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "ArtilleryBayWeaponCloseFireHandler": {
+   "extends": "ArtilleryBayWeaponDistantFireHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) Math.ceil(toReturn)"
+   },
+   "damagePerHitFrom": "ArtilleryBayWeaponDistantFireHandler"
+  },
+  "ArtilleryBayWeaponCloseHomingHandler": {
+   "extends": "ArtilleryBayWeaponDistantHomingHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) Math.ceil(toReturn)"
+   },
+   "damagePerHitFrom": "ArtilleryBayWeaponDistantFireHandler"
+  },
+  "ArtilleryBayWeaponDistantFireHandler": {
+   "extends": "AmmoBayWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) Math.ceil(toReturn)"
+   }
+  },
+  "ArtilleryBayWeaponDistantHomingHandler": {
+   "extends": "ArtilleryBayWeaponDistantFireHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) Math.ceil(toReturn)"
+   },
+   "damagePerHitFrom": "ArtilleryBayWeaponDistantFireHandler"
+  },
+  "ArtilleryCannonWeaponHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) Math.ceil(toReturn)"
+   }
+  },
+  "ArtilleryWeaponCloseFireHandler": {
+   "extends": "ArtilleryWeaponDistantFireHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) Math.ceil(toReturn)"
+   },
+   "damagePerHitFrom": "ArtilleryWeaponDistantFireHandler"
+  },
+  "ArtilleryWeaponCloseHomingHandler": {
+   "extends": "ArtilleryWeaponDistantHomingHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) Math.ceil(toReturn)"
+   },
+   "damagePerHitFrom": "ArtilleryWeaponDistantFireHandler"
+  },
+  "ArtilleryWeaponDistantFireHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) Math.ceil(toReturn)"
+   }
+  },
+  "ArtilleryWeaponDistantHomingHandler": {
+   "extends": "ArtilleryWeaponDistantFireHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) Math.ceil(toReturn)"
+   },
+   "damagePerHitFrom": "ArtilleryWeaponDistantFireHandler"
+  },
+  "BALBXHandler": {
+   "extends": "WeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": 1
+  },
+  "BAMGHandler": {
+   "extends": "WeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "nDamPerHit"
+   }
+  },
+  "BATaserHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "BPodHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 5,
+   "damagePerHit": {
+    "expr": "(int) toReturn",
+    "standard": 1
+   }
+  },
+  "BarracudaHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "BarracudaTHandler": {
+   "extends": "TeleMissileHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "BayWeaponHandler": {
+   "extends": "WeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "BombAttackHandler": {
+   "extends": "WeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "BombastLaserWeaponHandler": {
+   "extends": "EnergyWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) Math.ceil(toReturn)"
+   },
+   "damagePerHitFrom": "EnergyWeaponHandler"
+  },
+  "CLIATMHandler": {
+   "extends": "ATMHandler",
+   "grouping": {
+    "expr": "Game.rulesManager.getRulesWeapons().getATMClusterSize()",
+    "rule": "Weapons.getATMClusterSize"
+   },
+   "groupingFrom": "ATMHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn",
+    "standard": 2,
+    "byMunition": {
+     "EXTENDED_RANGE": 1,
+     "HIGH_EXPLOSIVE": 3,
+     "IATM_IIW": 2,
+     "IATM_IMP": 1
+    }
+   }
+  },
+  "CLLBXPrototypeHandler": {
+   "extends": "LBXHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": 1,
+   "damagePerHitFrom": "LBXHandler"
+  },
+  "CapitalLaserBayOrbitalBombardmentHandler": {
+   "extends": "BayWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "CapitalMissileBayHandler": {
+   "extends": "AmmoBayWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "CapitalMissileBearingsOnlyHandler": {
+   "extends": "AmmoBayWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn",
+    "standard": 1000
+   }
+  },
+  "CapitalMissileHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn",
+    "standard": 1000
+   }
+  },
+  "CenturionWeaponSystemHandler": {
+   "extends": "EnergyWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": 0
+  },
+  "ChemicalLaserHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) Math.ceil(toReturn)"
+   }
+  },
+  "EnergyWeaponHandler": {
+   "extends": "WeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) Math.ceil(toReturn)"
+   }
+  },
+  "FireExtinguisherHandler": {
+   "extends": "WeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "FirefightingSupportHandler": {
+   "extends": "WeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "FlamerHandler": {
+   "extends": "WeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) applyPainShuntModifier(super.calcDamagePerHit())"
+   }
+  },
+  "FluidGunCoolHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "GRHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) Math.ceil(toReturn)"
+   }
+  },
+  "HAGWeaponHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 5,
+   "damagePerHit": 1
+  },
+  "HGRHandler": {
+   "extends": "GRHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) Math.ceil(toReturn)"
+   },
+   "damagePerHitFrom": "GRHandler"
+  },
+  "HVACWeaponHandler": {
+   "extends": "ACWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "ACWeaponHandler"
+  },
+  "HyperLaserHandler": {
+   "extends": "EnergyWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   }
+  },
+  "InfantryDisposableWeaponHandler": {
+   "extends": "InfantryWeaponHandler",
+   "grouping": 2,
+   "groupingFrom": "InfantryWeaponHandler",
+   "damagePerHit": 1,
+   "damagePerHitFrom": "InfantryWeaponHandler"
+  },
+  "InfantryHeatWeaponHandler": {
+   "extends": "InfantryWeaponHandler",
+   "grouping": 2,
+   "groupingFrom": "InfantryWeaponHandler",
+   "damagePerHit": 1,
+   "damagePerHitFrom": "InfantryWeaponHandler"
+  },
+  "InfantryInfernoSRMHandler": {
+   "extends": "InfantryWeaponHandler",
+   "grouping": 2,
+   "groupingFrom": "InfantryWeaponHandler",
+   "damagePerHit": 1,
+   "damagePerHitFrom": "InfantryWeaponHandler"
+  },
+  "InfantryWeaponHandler": {
+   "extends": "WeaponHandler",
+   "grouping": 2,
+   "damagePerHit": 1
+  },
+  "InsulatedLaserWeaponHandler": {
+   "extends": "EnergyWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) Math.ceil(toReturn)"
+   },
+   "damagePerHitFrom": "EnergyWeaponHandler"
+  },
+  "KillerWhaleHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "KillerWhaleTHandler": {
+   "extends": "TeleMissileHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "KrakenHandler": {
+   "extends": "TeleMissileHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "LBXHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": 1
+  },
+  "LRMARADHandler": {
+   "extends": "LRMHandler",
+   "grouping": 5,
+   "groupingFrom": "MissileWeaponHandler",
+   "damagePerHit": 1,
+   "damagePerHitFrom": "MissileWeaponHandler"
+  },
+  "LRMAntiTSMHandler": {
+   "extends": "LRMSmokeWarheadHandler",
+   "grouping": 5,
+   "groupingFrom": "MissileWeaponHandler",
+   "damagePerHit": 1,
+   "damagePerHitFrom": "MissileWeaponHandler"
+  },
+  "LRMDeadFireHandler": {
+   "extends": "LRMHandler",
+   "grouping": 5,
+   "groupingFrom": "MissileWeaponHandler",
+   "damagePerHit": 2
+  },
+  "LRMFollowTheLeaderHandler": {
+   "extends": "LRMHandler",
+   "grouping": 5,
+   "groupingFrom": "MissileWeaponHandler",
+   "damagePerHit": 1
+  },
+  "LRMFragHandler": {
+   "extends": "LRMHandler",
+   "grouping": 5,
+   "groupingFrom": "MissileWeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn",
+    "standard": 0
+   }
+  },
+  "LRMHandler": {
+   "extends": "MissileWeaponHandler",
+   "grouping": 5,
+   "groupingFrom": "MissileWeaponHandler",
+   "damagePerHit": 1,
+   "damagePerHitFrom": "MissileWeaponHandler"
+  },
+  "LRMMagneticPulseHandler": {
+   "extends": "LRMHandler",
+   "grouping": 5,
+   "groupingFrom": "MissileWeaponHandler",
+   "damagePerHit": 0
+  },
+  "LRMScatterableHandler": {
+   "extends": "MissileWeaponHandler",
+   "grouping": 5,
+   "groupingFrom": "MissileWeaponHandler",
+   "damagePerHit": 1,
+   "damagePerHitFrom": "MissileWeaponHandler"
+  },
+  "LRMSmokeWarheadHandler": {
+   "extends": "LRMHandler",
+   "grouping": 5,
+   "groupingFrom": "MissileWeaponHandler",
+   "damagePerHit": 1,
+   "damagePerHitFrom": "MissileWeaponHandler"
+  },
+  "LRMSwarmHandler": {
+   "extends": "LRMHandler",
+   "grouping": 5,
+   "groupingFrom": "MissileWeaponHandler",
+   "damagePerHit": 1
+  },
+  "LRMSwarmIHandler": {
+   "extends": "LRMSwarmHandler",
+   "grouping": 5,
+   "groupingFrom": "MissileWeaponHandler",
+   "damagePerHit": 1,
+   "damagePerHitFrom": "LRMSwarmHandler"
+  },
+  "LegAttackHandler": {
+   "extends": "WeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "MGAWeaponHandler": {
+   "extends": "MGHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "nDamPerHit"
+   },
+   "damagePerHitFrom": "MGHandler"
+  },
+  "MGHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "nDamPerHit"
+   }
+  },
+  "MPodHandler": {
+   "extends": "LBXHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": 1,
+   "damagePerHitFrom": "LBXHandler"
+  },
+  "MRMHandler": {
+   "extends": "MissileWeaponHandler",
+   "grouping": 5,
+   "groupingFrom": "MissileWeaponHandler",
+   "damagePerHit": 1,
+   "damagePerHitFrom": "MissileWeaponHandler"
+  },
+  "MRMSaturationHandler": {
+   "extends": "MRMHandler",
+   "grouping": 5,
+   "groupingFrom": "MissileWeaponHandler",
+   "damagePerHit": 1,
+   "damagePerHitFrom": "MissileWeaponHandler"
+  },
+  "MantaRayHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "MekMortarAirburstHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "MekMortarAntiPersonnelHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": 1
+  },
+  "MekMortarFlareHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": 0
+  },
+  "MekMortarHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": 2
+  },
+  "MekMortarSmokeHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": 0
+  },
+  "MekTaserHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "MicroBombHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "MissileBayWeaponHandler": {
+   "extends": "AmmoBayWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "MissileMineClearanceHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "MissileWeaponHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 5,
+   "damagePerHit": 1
+  },
+  "NailRivetGunHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "Compute.d6()"
+   }
+  },
+  "NarcExplosiveHandler": {
+   "extends": "MissileWeaponHandler",
+   "grouping": 1,
+   "damagePerHit": {
+    "expr": "(int) toReturn",
+    "standard": 4
+   }
+  },
+  "NarcHandler": {
+   "extends": "MissileWeaponHandler",
+   "grouping": 1,
+   "damagePerHit": 0
+  },
+  "PPCHandler": {
+   "extends": "EnergyWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) Math.ceil(toReturn)"
+   }
+  },
+  "PiranhaHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "PlasmaBayWeaponHandler": {
+   "extends": "AmmoBayWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "PlasmaCannonHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 5,
+   "damagePerHit": {
+    "expr": "toReturn",
+    "standard": 1
+   }
+  },
+  "PlasmaMFUKWeaponHandler": {
+   "extends": "EnergyWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) Math.ceil(toReturn)"
+   },
+   "damagePerHitFrom": "EnergyWeaponHandler"
+  },
+  "PlasmaRifleHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": {
+    "expr": "toReturn"
+   },
+   "damagePerHit": 1
+  },
+  "PopUpMineLauncherHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "PrimitiveACWeaponHandler": {
+   "extends": "ACWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "ACWeaponHandler"
+  },
+  "PrototypeACWeaponHandler": {
+   "extends": "ACWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "ACWeaponHandler"
+  },
+  "PrototypeCLUltraWeaponHandler": {
+   "extends": "UltraWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "UltraWeaponHandler"
+  },
+  "PrototypeGaussHandler": {
+   "extends": "GRHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) Math.ceil(toReturn)"
+   },
+   "damagePerHitFrom": "GRHandler"
+  },
+  "PrototypeISUltraWeaponHandler": {
+   "extends": "UltraWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "UltraWeaponHandler"
+  },
+  "PrototypeLBXHandler": {
+   "extends": "LBXHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": 1,
+   "damagePerHitFrom": "LBXHandler"
+  },
+  "PrototypeLaserHandler": {
+   "extends": "EnergyWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) Math.ceil(toReturn)"
+   },
+   "damagePerHitFrom": "EnergyWeaponHandler"
+  },
+  "PrototypeRLHandler": {
+   "extends": "RLHandler",
+   "grouping": 5,
+   "groupingFrom": "MissileWeaponHandler",
+   "damagePerHit": 1,
+   "damagePerHitFrom": "MissileWeaponHandler"
+  },
+  "PrototypeStreakHandler": {
+   "extends": "SRMHandler",
+   "grouping": 1,
+   "groupingFrom": "SRMHandler",
+   "damagePerHit": 2,
+   "damagePerHitFrom": "SRMHandler"
+  },
+  "PulseLaserWeaponHandler": {
+   "extends": "EnergyWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) Math.ceil(toReturn)"
+   }
+  },
+  "RACHandler": {
+   "extends": "UltraWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "UltraWeaponHandler"
+  },
+  "RLHandler": {
+   "extends": "MissileWeaponHandler",
+   "grouping": 5,
+   "groupingFrom": "MissileWeaponHandler",
+   "damagePerHit": 1,
+   "damagePerHitFrom": "MissileWeaponHandler"
+  },
+  "RapidFireACWeaponHandler": {
+   "extends": "UltraWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "UltraWeaponHandler"
+  },
+  "RapidFireHVACWeaponHandler": {
+   "extends": "RapidFireACWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "UltraWeaponHandler"
+  },
+  "ReengineeredLaserWeaponHandler": {
+   "extends": "EnergyWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) Math.ceil(toReturn)"
+   },
+   "damagePerHitFrom": "EnergyWeaponHandler"
+  },
+  "RifleWeaponHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   }
+  },
+  "SRMARADHandler": {
+   "extends": "SRMHandler",
+   "grouping": 1,
+   "groupingFrom": "SRMHandler",
+   "damagePerHit": 2,
+   "damagePerHitFrom": "SRMHandler"
+  },
+  "SRMAXHandler": {
+   "extends": "SRMHandler",
+   "grouping": 1,
+   "groupingFrom": "SRMHandler",
+   "damagePerHit": 2,
+   "damagePerHitFrom": "SRMHandler"
+  },
+  "SRMAntiTSMHandler": {
+   "extends": "SRMSmokeWarheadHandler",
+   "grouping": 1,
+   "groupingFrom": "SRMHandler",
+   "damagePerHit": 2,
+   "damagePerHitFrom": "SRMHandler"
+  },
+  "SRMDeadFireHandler": {
+   "extends": "SRMHandler",
+   "grouping": 1,
+   "groupingFrom": "SRMHandler",
+   "damagePerHit": 3
+  },
+  "SRMFragHandler": {
+   "extends": "SRMHandler",
+   "grouping": 1,
+   "groupingFrom": "SRMHandler",
+   "damagePerHit": {
+    "expr": "(int) Math.ceil(toReturn)",
+    "standard": 0
+   }
+  },
+  "SRMHandler": {
+   "extends": "MissileWeaponHandler",
+   "grouping": 1,
+   "damagePerHit": 2
+  },
+  "SRMInfernoHandler": {
+   "extends": "SRMHandler",
+   "grouping": 1,
+   "groupingFrom": "SRMHandler",
+   "damagePerHit": 0
+  },
+  "SRMMagneticPulseHandler": {
+   "extends": "SRMHandler",
+   "grouping": 1,
+   "groupingFrom": "SRMHandler",
+   "damagePerHit": 0
+  },
+  "SRMSmokeWarheadHandler": {
+   "extends": "SRMHandler",
+   "grouping": 1,
+   "groupingFrom": "SRMHandler",
+   "damagePerHit": 2,
+   "damagePerHitFrom": "SRMHandler"
+  },
+  "SRMTandemChargeHandler": {
+   "extends": "SRMHandler",
+   "grouping": 1,
+   "groupingFrom": "SRMHandler",
+   "damagePerHit": 2
+  },
+  "ScreenLauncherBayHandler": {
+   "extends": "AmmoBayWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "ScreenLauncherHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "SmallPulseLaserPrototypeHandler": {
+   "extends": "EnergyWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) Math.ceil(toReturn)"
+   },
+   "damagePerHitFrom": "EnergyWeaponHandler"
+  },
+  "SpaceBombAttackHandler": {
+   "extends": "WeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "StingrayHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "StopSwarmAttackHandler": {
+   "extends": "WeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "StreakHandler": {
+   "extends": "MissileWeaponHandler",
+   "grouping": 1,
+   "damagePerHit": 2
+  },
+  "StreakLRMHandler": {
+   "extends": "StreakHandler",
+   "grouping": 5,
+   "damagePerHit": 1
+  },
+  "SwarmAttackHandler": {
+   "extends": "WeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "SwarmWeaponAttackHandler": {
+   "extends": "WeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "damage"
+   }
+  },
+  "SwordfishHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "TAGHandler": {
+   "extends": "WeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": 0
+  },
+  "TSEMPHandler": {
+   "extends": "EnergyWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": 0
+  },
+  "TeleMissileHandler": {
+   "extends": "CapitalMissileBayHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "ThunderBoltWeaponHandler": {
+   "extends": "MissileWeaponHandler",
+   "grouping": 5,
+   "groupingFrom": "MissileWeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) Math.ceil(toReturn)"
+   }
+  },
+  "ThunderboltScatterableHandler": {
+   "extends": "MissileWeaponHandler",
+   "grouping": 5,
+   "groupingFrom": "MissileWeaponHandler",
+   "damagePerHit": 1,
+   "damagePerHitFrom": "MissileWeaponHandler"
+  },
+  "UltraWeaponHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   }
+  },
+  "VGLWeaponHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "VariableSpeedPulseLaserWeaponHandler": {
+   "extends": "EnergyWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) Math.ceil(toReturn)"
+   }
+  },
+  "VehicleFlamerCoolHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "VehicleFlamerHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) applyPainShuntModifier(super.calcDamagePerHit())"
+   }
+  },
+  "WeaponHandler": {
+   "grouping": 1,
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   }
+  },
+  "WhiteSharkHandler": {
+   "extends": "AmmoWeaponHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  },
+  "WhiteSharkTHandler": {
+   "extends": "TeleMissileHandler",
+   "grouping": 1,
+   "groupingFrom": "WeaponHandler",
+   "damagePerHit": {
+    "expr": "(int) toReturn"
+   },
+   "damagePerHitFrom": "WeaponHandler"
+  }
+ },
+ "byWeaponClass": {
+  "ACBayWeapon": {
+   "handler": "ACBayHandler"
+  },
+  "ACWeapon": {
+   "handler": "ACWeaponHandler",
+   "byMunition": {
+    "ARMOR_PIERCING": "ACAPHandler",
+    "CASELESS": "ACCaselessHandler",
+    "FLAK": "ACFlakHandler",
+    "FLECHETTE": "ACFlechetteHandler",
+    "INCENDIARY_AC": "ACIncendiaryHandler",
+    "TRACER": "ACTracerHandler"
+   }
+  },
+  "AR10BayWeapon": {
+   "handler": "CapitalMissileBayHandler"
+  },
+  "ATMBayWeapon": {
+   "handler": "MissileBayWeaponHandler"
+  },
+  "ATMWeapon": {
+   "handler": "ATMHandler"
+  },
+  "AdvancedSRMWeapon": {
+   "handler": "AdvancedSRMHandler"
+  },
+  "AltitudeBombAttack": {
+   "handler": "BombAttackHandler"
+  },
+  "AmmoBayWeapon": {
+   "handler": "AmmoBayWeaponHandler"
+  },
+  "AmmoWeapon": {
+   "handler": "AmmoWeaponHandler"
+  },
+  "ArrowIV": {
+   "handler": "ArtilleryWeaponDistantFireHandler",
+   "inheritsFrom": "ArtilleryWeapon",
+   "byMunition": {
+    "ADA": "ADAMissileWeaponHandler"
+   }
+  },
+  "ArtilleryBayWeapon": {
+   "handler": "ArtilleryBayWeaponDistantFireHandler"
+  },
+  "ArtilleryCannonWeapon": {
+   "handler": "ArtilleryCannonWeaponHandler"
+  },
+  "ArtilleryWeapon": {
+   "handler": "ArtilleryWeaponDistantFireHandler"
+  },
+  "BAFlamerWeapon": {
+   "handler": "FlamerHandler"
+  },
+  "BAMGWeapon": {
+   "handler": "BAMGHandler"
+  },
+  "BPodWeapon": {
+   "handler": "BPodHandler"
+  },
+  "BayWeapon": {
+   "handler": "BayWeaponHandler"
+  },
+  "BombISRL10": {
+   "handler": "RLHandler"
+  },
+  "BombISRLP10": {
+   "handler": "PrototypeRLHandler"
+  },
+  "CLASEWMissileWeapon": {
+   "handler": "ASEWMissileWeaponHandler"
+  },
+  "CLBALBX": {
+   "handler": "BALBXHandler"
+  },
+  "CLBAMicroBomb": {
+   "handler": "MicroBombHandler"
+  },
+  "CLChemicalLaserWeapon": {
+   "handler": "ChemicalLaserHandler"
+  },
+  "CLGaussRifle": {
+   "handler": "GRHandler"
+  },
+  "CLHeavyMGA": {
+   "handler": "MGAWeaponHandler"
+  },
+  "CLIATMWeapon": {
+   "handler": "CLIATMHandler"
+  },
+  "CLImprovedGaussRifle": {
+   "handler": "GRHandler"
+  },
+  "CLLBXACPrototypeWeapon": {
+   "handler": "ACWeaponHandler",
+   "byMunition": {
+    "CLUSTER": "CLLBXPrototypeHandler"
+   }
+  },
+  "CLLightMGA": {
+   "handler": "MGAWeaponHandler"
+  },
+  "CLMGA": {
+   "handler": "MGAWeaponHandler"
+  },
+  "CLPrototypeStreakSRMWeapon": {
+   "handler": "PrototypeStreakHandler"
+  },
+  "CLPrototypeUACWeapon": {
+   "handler": "PrototypeCLUltraWeaponHandler"
+  },
+  "CapitalLaserBayWeapon": {
+   "handler": "CapitalLaserBayOrbitalBombardmentHandler"
+  },
+  "CapitalMissileBayWeapon": {
+   "handler": "CapitalMissileBayHandler"
+  },
+  "CapitalMissileWeapon": {
+   "handler": "CapitalMissileHandler"
+  },
+  "DiveBombAttack": {
+   "handler": "BombAttackHandler"
+  },
+  "EnergyWeapon": {
+   "handler": "EnergyWeaponHandler"
+  },
+  "FlamerWeapon": {
+   "handler": "FlamerHandler"
+  },
+  "FluidGunWeapon": {
+   "handler": "AmmoWeaponHandler",
+   "inheritsFrom": "AmmoWeapon",
+   "byMunition": {
+    "COOLANT": "FluidGunCoolHandler"
+   }
+  },
+  "GaussBayWeapon": {
+   "handler": "ACBayHandler"
+  },
+  "HAGWeapon": {
+   "handler": "HAGWeaponHandler"
+  },
+  "HVACWeapon": {
+   "handler": "HVACWeaponHandler"
+  },
+  "ISAC10Primitive": {
+   "handler": "PrimitiveACWeaponHandler"
+  },
+  "ISAC20Primitive": {
+   "handler": "PrimitiveACWeaponHandler"
+  },
+  "ISAC2Primitive": {
+   "handler": "PrimitiveACWeaponHandler"
+  },
+  "ISAC5Primitive": {
+   "handler": "PrimitiveACWeaponHandler"
+  },
+  "ISASEWMissileWeapon": {
+   "handler": "ASEWMissileWeaponHandler"
+  },
+  "ISBAPopUpMineLauncher": {
+   "handler": "PopUpMineLauncherHandler"
+  },
+  "ISBATaser": {
+   "handler": "BATaserHandler"
+  },
+  "ISBombastLaser": {
+   "handler": "BombastLaserWeaponHandler"
+  },
+  "ISC3RemoteSensorLauncher": {
+   "handler": "MissileWeaponHandler",
+   "inheritsFrom": "MissileWeapon"
+  },
+  "ISCenturionWeaponSystem": {
+   "handler": "CenturionWeaponSystemHandler"
+  },
+  "ISERLaserLargePrototype": {
+   "handler": "PrototypeLaserHandler"
+  },
+  "ISFireExtinguisher": {
+   "handler": "FireExtinguisherHandler"
+  },
+  "ISGaussRifle": {
+   "handler": "GRHandler"
+  },
+  "ISGaussRiflePrototype": {
+   "handler": "PrototypeGaussHandler"
+  },
+  "ISHGaussRifle": {
+   "handler": "HGRHandler"
+  },
+  "ISHeavyMGA": {
+   "handler": "MGAWeaponHandler"
+  },
+  "ISHeavyPlasmaRifle": {
+   "handler": "PlasmaRifleHandler"
+  },
+  "ISImpHGaussRifle": {
+   "handler": "HGRHandler"
+  },
+  "ISLB10XACPrototype": {
+   "handler": "PrototypeACWeaponHandler",
+   "byMunition": {
+    "CLUSTER": "PrototypeLBXHandler"
+   }
+  },
+  "ISLGaussRifle": {
+   "handler": "GRHandler"
+  },
+  "ISLRM10Primitive": {
+   "handler": "LRMHandler"
+  },
+  "ISLRM15Primitive": {
+   "handler": "LRMHandler"
+  },
+  "ISLRM20Primitive": {
+   "handler": "LRMHandler"
+  },
+  "ISLRM5Primitive": {
+   "handler": "LRMHandler"
+  },
+  "ISLightMGA": {
+   "handler": "MGAWeaponHandler"
+  },
+  "ISLightPlasmaRifle": {
+   "handler": "PlasmaRifleHandler"
+  },
+  "ISMGA": {
+   "handler": "MGAWeaponHandler"
+  },
+  "ISMekTaser": {
+   "handler": "MekTaserHandler"
+  },
+  "ISPlasmaRifle": {
+   "handler": "PlasmaRifleHandler"
+  },
+  "ISPulseLaserLargePrototype": {
+   "handler": "PrototypeLaserHandler"
+  },
+  "ISPulseLaserMediumPrototype": {
+   "handler": "PrototypeLaserHandler"
+  },
+  "ISPulseLaserMediumRecovered": {
+   "handler": "PrototypeLaserHandler"
+  },
+  "ISPulseLaserSmallPrototype": {
+   "handler": "SmallPulseLaserPrototypeHandler"
+  },
+  "ISRISCHyperLaser": {
+   "handler": "HyperLaserHandler"
+  },
+  "ISSRM2Primitive": {
+   "handler": "SRMHandler"
+  },
+  "ISSRM4Primitive": {
+   "handler": "SRMHandler"
+  },
+  "ISSRM6Primitive": {
+   "handler": "SRMHandler"
+  },
+  "ISSilverBulletGauss": {
+   "handler": "LBXHandler"
+  },
+  "ISUAC5Prototype": {
+   "handler": "PrototypeISUltraWeaponHandler"
+  },
+  "InfantrySupportTAGWeapon": {
+   "handler": "TAGHandler"
+  },
+  "InfantryWeapon": {
+   "handler": "InfantryWeaponHandler",
+   "byMunition": {
+    "INFERNO": "InfantryHeatWeaponHandler"
+   }
+  },
+  "LBXACWeapon": {
+   "handler": "ACWeaponHandler",
+   "byMunition": {
+    "CLUSTER": "LBXHandler"
+   }
+  },
+  "LRMBayWeapon": {
+   "handler": "MissileBayWeaponHandler"
+  },
+  "LRMWeapon": {
+   "handler": "LRMHandler",
+   "byMunition": {
+    "ANTI_TSM": "LRMAntiTSMHandler",
+    "ARAD": "LRMARADHandler",
+    "DEAD_FIRE": "LRMDeadFireHandler",
+    "FOLLOW_THE_LEADER": "LRMFollowTheLeaderHandler",
+    "FRAGMENTATION": "LRMFragHandler",
+    "MAGNETIC_PULSE": "LRMMagneticPulseHandler",
+    "MINE_CLEARANCE": "MissileMineClearanceHandler",
+    "SMOKE_WARHEAD": "LRMSmokeWarheadHandler",
+    "SWARM": "LRMSwarmHandler",
+    "SWARM_I": "LRMSwarmIHandler",
+    "THUNDER": "LRMScatterableHandler",
+    "THUNDER_ACTIVE": "LRMScatterableHandler",
+    "THUNDER_AUGMENTED": "LRMScatterableHandler",
+    "THUNDER_INFERNO": "LRMScatterableHandler",
+    "THUNDER_VIBRABOMB": "LRMScatterableHandler"
+   }
+  },
+  "LaserWeapon": {
+   "handler": "EnergyWeaponHandler"
+  },
+  "LegAttack": {
+   "handler": "LegAttackHandler"
+  },
+  "MGWeapon": {
+   "handler": "MGHandler"
+  },
+  "MMLBayWeapon": {
+   "handler": "MissileBayWeaponHandler"
+  },
+  "MPodWeapon": {
+   "handler": "MPodHandler"
+  },
+  "MRMBayWeapon": {
+   "handler": "MissileBayWeaponHandler"
+  },
+  "MRMWeapon": {
+   "handler": "MRMHandler"
+  },
+  "MekMortarWeapon": {
+   "handler": "MekMortarHandler",
+   "byMunition": {
+    "AIRBURST": "MekMortarAirburstHandler",
+    "ANTI_PERSONNEL": "MekMortarAntiPersonnelHandler",
+    "FLARE": "MekMortarFlareHandler",
+    "SEMIGUIDED": "MekMortarHandler",
+    "SMOKE_WARHEAD": "MekMortarSmokeHandler"
+   }
+  },
+  "MissileWeapon": {
+   "handler": "MissileWeaponHandler"
+  },
+  "NailRivetGunWeapon": {
+   "handler": "NailRivetGunHandler"
+  },
+  "NarcWeapon": {
+   "handler": "NarcHandler",
+   "byMunition": {
+    "EXPLOSIVE": "NarcExplosiveHandler",
+    "NARC_EX": "NarcExplosiveHandler"
+   }
+  },
+  "PPCWeapon": {
+   "handler": "PPCHandler"
+  },
+  "PlasmaMFUKWeapon": {
+   "handler": "PlasmaMFUKWeaponHandler"
+  },
+  "PrototypeRLWeapon": {
+   "handler": "PrototypeRLHandler"
+  },
+  "PulseLaserWeapon": {
+   "handler": "PulseLaserWeaponHandler"
+  },
+  "RACWeapon": {
+   "handler": "UltraWeaponHandler"
+  },
+  "RLBayWeapon": {
+   "handler": "MissileBayWeaponHandler"
+  },
+  "RLWeapon": {
+   "handler": "RLHandler"
+  },
+  "ReengineeredLaserWeapon": {
+   "handler": "ReengineeredLaserWeaponHandler"
+  },
+  "RifleWeapon": {
+   "handler": "RifleWeaponHandler"
+  },
+  "SRMBayWeapon": {
+   "handler": "MissileBayWeaponHandler"
+  },
+  "SRMWeapon": {
+   "handler": "SRMHandler",
+   "byMunition": {
+    "ANTI_TSM": "SRMAntiTSMHandler",
+    "ARAD": "SRMARADHandler",
+    "AX_HEAD": "SRMAXHandler",
+    "DEAD_FIRE": "SRMDeadFireHandler",
+    "FRAGMENTATION": "SRMFragHandler",
+    "INFERNO": "SRMInfernoHandler",
+    "MAGNETIC_PULSE": "SRMMagneticPulseHandler",
+    "MINE_CLEARANCE": "MissileMineClearanceHandler",
+    "SMOKE_WARHEAD": "SRMSmokeWarheadHandler",
+    "TANDEM_CHARGE": "SRMTandemChargeHandler"
+   }
+  },
+  "SRTWeapon": {
+   "handler": "SRMHandler"
+  },
+  "ScreenLauncherBayWeapon": {
+   "handler": "ScreenLauncherBayHandler"
+  },
+  "ScreenLauncherWeapon": {
+   "handler": "ScreenLauncherHandler"
+  },
+  "SpaceBombAttack": {
+   "handler": "SpaceBombAttackHandler"
+  },
+  "StopSwarmAttack": {
+   "handler": "StopSwarmAttackHandler"
+  },
+  "StreakLRMWeapon": {
+   "handler": "StreakLRMHandler"
+  },
+  "StreakSRMWeapon": {
+   "handler": "StreakHandler"
+  },
+  "SubCapitalMissileBayWeapon": {
+   "handler": "CapitalMissileBayHandler"
+  },
+  "SwarmAttack": {
+   "handler": "SwarmAttackHandler"
+  },
+  "SwarmWeaponAttack": {
+   "handler": "SwarmWeaponAttackHandler"
+  },
+  "TAGWeapon": {
+   "handler": "TAGHandler"
+  },
+  "TSEMPWeapon": {
+   "handler": "TSEMPHandler"
+  },
+  "TeleOperatedMissileBayWeapon": {
+   "handler": "CapitalMissileBayHandler"
+  },
+  "ThunderboltBayWeapon": {
+   "handler": "MissileBayWeaponHandler"
+  },
+  "ThunderboltWeapon": {
+   "handler": "ThunderBoltWeaponHandler",
+   "byMunition": {
+    "THUNDER": "ThunderboltScatterableHandler",
+    "THUNDER_ACTIVE": "ThunderboltScatterableHandler",
+    "THUNDER_AUGMENTED": "ThunderboltScatterableHandler",
+    "THUNDER_INFERNO": "ThunderboltScatterableHandler",
+    "THUNDER_VIBRABOMB": "ThunderboltScatterableHandler"
+   }
+  },
+  "UACWeapon": {
+   "handler": "UltraWeaponHandler"
+  },
+  "VariableSpeedPulseLaserWeapon": {
+   "handler": "VariableSpeedPulseLaserWeaponHandler"
+  },
+  "VehicleFlamerWeapon": {
+   "handler": "VehicleFlamerHandler",
+   "byMunition": {
+    "COOLANT": "VehicleFlamerCoolHandler"
+   }
+  },
+  "VehicularGrenadeLauncherWeapon": {
+   "handler": "VGLWeaponHandler"
+  },
+  "Weapon": {
+   "handler": "WeaponHandler"
+  }
+ }
+}

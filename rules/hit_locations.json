@@ -1,0 +1,249 @@
+{
+ "_generated": {
+  "by": "extract_hit_locations.py",
+  "from": "upstream 0.51.01 (units/Mek.java)",
+  "kind": "hitLocation",
+  "warning": "Generated -- do not edit. Rerun when upstream updates.",
+  "verified": "Every cell checked against the published Total Warfare Hit Location Table; the extractor refuses to write on any disagreement.",
+  "notes": {
+   "rows": "Keyed by firing arc. Each value is an array of 11 results for 2d6 rolls of 2 through 12, in order.",
+   "minRoll": 2,
+   "maxRoll": 12,
+   "critical": "A roll of 2 is a Through-Armor Critical: damage lands on the location AND a critical is rolled.",
+   "rear": "A rear-arc hit comes off that location's REAR armor, which a 'Mech tracks separately on its torsos.",
+   "excluded": "Punch and kick tables (physical attacks) and the advanced toAdvHitLoc variant are not taken."
+  }
+ },
+ "minRoll": 2,
+ "maxRoll": 12,
+ "rows": {
+  "front": [
+   {
+    "location": "Center Torso",
+    "critical": true,
+    "rear": false
+   },
+   {
+    "location": "Right Arm",
+    "critical": false,
+    "rear": false
+   },
+   {
+    "location": "Right Arm",
+    "critical": false,
+    "rear": false
+   },
+   {
+    "location": "Right Leg",
+    "critical": false,
+    "rear": false
+   },
+   {
+    "location": "Right Torso",
+    "critical": false,
+    "rear": false
+   },
+   {
+    "location": "Center Torso",
+    "critical": false,
+    "rear": false
+   },
+   {
+    "location": "Left Torso",
+    "critical": false,
+    "rear": false
+   },
+   {
+    "location": "Left Leg",
+    "critical": false,
+    "rear": false
+   },
+   {
+    "location": "Left Arm",
+    "critical": false,
+    "rear": false
+   },
+   {
+    "location": "Left Arm",
+    "critical": false,
+    "rear": false
+   },
+   {
+    "location": "Head",
+    "critical": false,
+    "rear": false
+   }
+  ],
+  "left": [
+   {
+    "location": "Left Torso",
+    "critical": true,
+    "rear": false
+   },
+   {
+    "location": "Left Leg",
+    "critical": false,
+    "rear": false
+   },
+   {
+    "location": "Left Arm",
+    "critical": false,
+    "rear": false
+   },
+   {
+    "location": "Left Arm",
+    "critical": false,
+    "rear": false
+   },
+   {
+    "location": "Left Leg",
+    "critical": false,
+    "rear": false
+   },
+   {
+    "location": "Left Torso",
+    "critical": false,
+    "rear": false
+   },
+   {
+    "location": "Center Torso",
+    "critical": false,
+    "rear": false
+   },
+   {
+    "location": "Right Torso",
+    "critical": false,
+    "rear": false
+   },
+   {
+    "location": "Right Arm",
+    "critical": false,
+    "rear": false
+   },
+   {
+    "location": "Right Leg",
+    "critical": false,
+    "rear": false
+   },
+   {
+    "location": "Head",
+    "critical": false,
+    "rear": false
+   }
+  ],
+  "right": [
+   {
+    "location": "Right Torso",
+    "critical": true,
+    "rear": false
+   },
+   {
+    "location": "Right Leg",
+    "critical": false,
+    "rear": false
+   },
+   {
+    "location": "Right Arm",
+    "critical": false,
+    "rear": false
+   },
+   {
+    "location": "Right Arm",
+    "critical": false,
+    "rear": false
+   },
+   {
+    "location": "Right Leg",
+    "critical": false,
+    "rear": false
+   },
+   {
+    "location": "Right Torso",
+    "critical": false,
+    "rear": false
+   },
+   {
+    "location": "Center Torso",
+    "critical": false,
+    "rear": false
+   },
+   {
+    "location": "Left Torso",
+    "critical": false,
+    "rear": false
+   },
+   {
+    "location": "Left Arm",
+    "critical": false,
+    "rear": false
+   },
+   {
+    "location": "Left Leg",
+    "critical": false,
+    "rear": false
+   },
+   {
+    "location": "Head",
+    "critical": false,
+    "rear": false
+   }
+  ],
+  "rear": [
+   {
+    "location": "Center Torso",
+    "critical": true,
+    "rear": true
+   },
+   {
+    "location": "Right Arm",
+    "critical": false,
+    "rear": true
+   },
+   {
+    "location": "Right Arm",
+    "critical": false,
+    "rear": true
+   },
+   {
+    "location": "Right Leg",
+    "critical": false,
+    "rear": true
+   },
+   {
+    "location": "Right Torso",
+    "critical": false,
+    "rear": true
+   },
+   {
+    "location": "Center Torso",
+    "critical": false,
+    "rear": true
+   },
+   {
+    "location": "Left Torso",
+    "critical": false,
+    "rear": true
+   },
+   {
+    "location": "Left Leg",
+    "critical": false,
+    "rear": true
+   },
+   {
+    "location": "Left Arm",
+    "critical": false,
+    "rear": true
+   },
+   {
+    "location": "Left Arm",
+    "critical": false,
+    "rear": true
+   },
+   {
+    "location": "Head",
+    "critical": false,
+    "rear": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,631 @@
+{
+ "_generated": {
+  "by": "extract_enums.py",
+  "from": "upstream 0.51.01",
+  "kind": "enums",
+  "warning": "Generated -- do not edit. The `meaning` text on each sentinel is hand-written in the extractor, not scraped; change it there."
+ },
+ "ammoCategories": [
+  "Artillery",
+  "Ballistic",
+  "Bomb",
+  "Chemical",
+  "Energy",
+  "Missile",
+  "Special"
+ ],
+ "ammoTypes": {
+  "AAA_MISSILE": {
+   "id": 77,
+   "display": "AAA Missile",
+   "category": "Missile"
+  },
+  "AC": {
+   "id": 1,
+   "display": "Autocannon",
+   "category": "Ballistic"
+  },
+  "AC_IMP": {
+   "id": 104,
+   "display": "Improved Autocannon",
+   "category": "Ballistic"
+  },
+  "AC_LBX": {
+   "id": 19,
+   "display": "LB-X Autocannon",
+   "category": "Ballistic"
+  },
+  "AC_LBX_THB": {
+   "id": 32,
+   "display": "LB-X Autocannon THB",
+   "category": "Ballistic"
+  },
+  "AC_PRIMITIVE": {
+   "id": 95,
+   "display": "Primitive Autocannon",
+   "category": "Ballistic"
+  },
+  "AC_ROTARY": {
+   "id": 23,
+   "display": "Rotary Autocannon",
+   "category": "Ballistic"
+  },
+  "AC_ULTRA": {
+   "id": 20,
+   "display": "Ultra Autocannon",
+   "category": "Ballistic"
+  },
+  "AC_ULTRA_THB": {
+   "id": 33,
+   "display": "Ultra Autocannon THB",
+   "category": "Ballistic"
+  },
+  "ACi": {
+   "id": 88,
+   "display": "ACi",
+   "category": "Ballistic"
+  },
+  "ALAMO": {
+   "id": 63,
+   "display": "Alamo",
+   "category": "Missile"
+  },
+  "AMS": {
+   "id": 14,
+   "display": "Anti-Missile System",
+   "category": "Special"
+  },
+  "APDS": {
+   "id": 103,
+   "display": "APDS",
+   "category": "Ballistic"
+  },
+  "APGAUSS": {
+   "id": 38,
+   "display": "AP Gauss Rifle",
+   "category": "Ballistic"
+  },
+  "AR10": {
+   "id": 61,
+   "display": "AR10",
+   "category": "Missile"
+  },
+  "ARROWIV_PROTO": {
+   "id": 109,
+   "display": "Prototype Arrow IV",
+   "category": "Artillery"
+  },
+  "ARROW_IV": {
+   "id": 15,
+   "display": "Arrow IV",
+   "category": "Artillery"
+  },
+  "ARROW_IV_BOMB": {
+   "id": 82,
+   "display": "Arrow IV Bomb",
+   "category": "Bomb"
+  },
+  "ASEW_MISSILE": {
+   "id": 79,
+   "display": "ASEW Missile",
+   "category": "Missile"
+  },
+  "AS_MISSILE": {
+   "id": 78,
+   "display": "AS Missile",
+   "category": "Missile"
+  },
+  "ATM": {
+   "id": 28,
+   "display": "Advanced Tactical Missile",
+   "category": "Missile"
+  },
+  "BARRACUDA": {
+   "id": 59,
+   "display": "Barracuda",
+   "category": "Missile"
+  },
+  "BARRACUDA_T": {
+   "id": 112,
+   "display": "Barracuda-T",
+   "category": "Missile"
+  },
+  "BA_MICRO_BOMB": {
+   "id": 25,
+   "display": "BA Micro Bomb",
+   "category": "Bomb"
+  },
+  "BA_TUBE": {
+   "id": 98,
+   "display": "BA Tube Artillery",
+   "category": "Artillery"
+  },
+  "BOMB": {
+   "id": 76,
+   "display": "Bomb",
+   "category": "Bomb"
+  },
+  "BPOD": {
+   "id": 69,
+   "display": "B-Pod",
+   "category": "Special"
+  },
+  "C3_REMOTE_SENSOR": {
+   "id": 94,
+   "display": "C3 Remote Sensor",
+   "category": "Special"
+  },
+  "CHEMICAL_LASER": {
+   "id": 65,
+   "display": "Chemical Laser",
+   "category": "Energy"
+  },
+  "COOLANT_POD": {
+   "id": 36,
+   "display": "Coolant Pod",
+   "category": "Special"
+  },
+  "CRUISE_MISSILE": {
+   "id": 68,
+   "display": "Cruise Missile",
+   "category": "Missile"
+  },
+  "EXLRM": {
+   "id": 37,
+   "display": "Extended LRM",
+   "category": "Missile"
+  },
+  "FLUID_GUN": {
+   "id": 83,
+   "display": "Fluid Gun",
+   "category": "Chemical"
+  },
+  "GAC": {
+   "id": 115,
+   "display": "Gatling Autocannon",
+   "category": "Ballistic"
+  },
+  "GAUSS": {
+   "id": 6,
+   "display": "Gauss Rifle",
+   "category": "Ballistic"
+  },
+  "GAUSS_HEAVY": {
+   "id": 22,
+   "display": "Heavy Gauss Rifle",
+   "category": "Ballistic"
+  },
+  "GAUSS_IMP": {
+   "id": 105,
+   "display": "Improved Gauss",
+   "category": "Ballistic"
+  },
+  "GAUSS_LIGHT": {
+   "id": 21,
+   "display": "Light Gauss Rifle",
+   "category": "Ballistic"
+  },
+  "HAG": {
+   "id": 44,
+   "display": "Hyper Assault Gauss",
+   "category": "Ballistic"
+  },
+  "HEAVY_FLAMER": {
+   "id": 35,
+   "display": "Heavy Flamer",
+   "category": "Chemical"
+  },
+  "HEAVY_NGAUSS": {
+   "id": 56,
+   "display": "Heavy Naval Gauss",
+   "category": "Ballistic"
+  },
+  "HMASS": {
+   "id": 102,
+   "display": "Heavy Mass Driver",
+   "category": "Ballistic"
+  },
+  "HYPER_VELOCITY": {
+   "id": 66,
+   "display": "Hyper Velocity AC",
+   "category": "Ballistic"
+  },
+  "IATM": {
+   "id": 99,
+   "display": "Improved ATM",
+   "category": "Missile"
+  },
+  "IGAUSS_HEAVY": {
+   "id": 64,
+   "display": "Heavy iGauss",
+   "category": "Ballistic"
+  },
+  "INARC": {
+   "id": 30,
+   "display": "iNARC",
+   "category": "Special"
+  },
+  "INFANTRY": {
+   "id": 113,
+   "display": "Infantry",
+   "category": "Special"
+  },
+  "KILLER_WHALE": {
+   "id": 57,
+   "display": "Killer Whale",
+   "category": "Missile"
+  },
+  "KILLER_WHALE_T": {
+   "id": 110,
+   "display": "Killer Whale-T",
+   "category": "Missile"
+  },
+  "KRAKENM": {
+   "id": 89,
+   "display": "Kraken-M",
+   "category": "Missile"
+  },
+  "KRAKEN_T": {
+   "id": 60,
+   "display": "Kraken-T",
+   "category": "Missile"
+  },
+  "LAA_MISSILE": {
+   "id": 80,
+   "display": "LAA Missile",
+   "category": "Missile"
+  },
+  "LAC": {
+   "id": 34,
+   "display": "Light Autocannon",
+   "category": "Ballistic"
+  },
+  "LIGHT_NGAUSS": {
+   "id": 54,
+   "display": "Light Naval Gauss",
+   "category": "Ballistic"
+  },
+  "LMASS": {
+   "id": 100,
+   "display": "Light Mass Driver",
+   "category": "Ballistic"
+  },
+  "LONG_TOM": {
+   "id": 16,
+   "display": "Long Tom",
+   "category": "Artillery"
+  },
+  "LONG_TOM_CANNON": {
+   "id": 86,
+   "display": "Long Tom Cannon",
+   "category": "Artillery"
+  },
+  "LONG_TOM_PRIM": {
+   "id": 108,
+   "display": "Primitive Long Tom",
+   "category": "Artillery"
+  },
+  "LRM": {
+   "id": 7,
+   "display": "Long Range Missile",
+   "category": "Missile"
+  },
+  "LRM_IMP": {
+   "id": 107,
+   "display": "Improved LRM",
+   "category": "Missile"
+  },
+  "LRM_PRIMITIVE": {
+   "id": 96,
+   "display": "Primitive LRM",
+   "category": "Missile"
+  },
+  "LRM_STREAK": {
+   "id": 31,
+   "display": "Streak LRM",
+   "category": "Missile"
+  },
+  "LRM_TORPEDO": {
+   "id": 8,
+   "display": "LRM Torpedo",
+   "category": "Missile"
+  },
+  "LRM_TORPEDO_COMBO": {
+   "id": 26,
+   "display": "LRM Torpedo Combo",
+   "category": "Missile"
+  },
+  "MAGSHOT": {
+   "id": 39,
+   "display": "MagShot Gauss Rifle",
+   "category": "Ballistic"
+  },
+  "MANTA_RAY": {
+   "id": 71,
+   "display": "Manta Ray",
+   "category": "Missile"
+  },
+  "MED_NGAUSS": {
+   "id": 55,
+   "display": "Medium Naval Gauss",
+   "category": "Ballistic"
+  },
+  "MEK_MORTAR": {
+   "id": 67,
+   "display": "Mek Mortar",
+   "category": "Artillery"
+  },
+  "MG": {
+   "id": 3,
+   "display": "Machine Gun",
+   "category": "Ballistic"
+  },
+  "MG_HEAVY": {
+   "id": 4,
+   "display": "Heavy Machine Gun",
+   "category": "Ballistic"
+  },
+  "MG_LIGHT": {
+   "id": 5,
+   "display": "Light Machine Gun",
+   "category": "Ballistic"
+  },
+  "MINE": {
+   "id": 27,
+   "display": "Mine",
+   "category": "Special"
+  },
+  "MMASS": {
+   "id": 101,
+   "display": "Medium Mass Driver",
+   "category": "Ballistic"
+  },
+  "MML": {
+   "id": 45,
+   "display": "Multi-Missile Launcher",
+   "category": "Missile"
+  },
+  "MPOD": {
+   "id": 43,
+   "display": "M-Pod",
+   "category": "Special"
+  },
+  "MRM": {
+   "id": 12,
+   "display": "Medium Range Missile",
+   "category": "Missile"
+  },
+  "NA": {
+   "id": -1,
+   "display": "N/A",
+   "category": "Special"
+  },
+  "NAC": {
+   "id": 53,
+   "display": "Naval Autocannon",
+   "category": "Ballistic"
+  },
+  "NAIL_RIVET_GUN": {
+   "id": 87,
+   "display": "Nail/Rivet Gun",
+   "category": "Ballistic"
+  },
+  "NARC": {
+   "id": 13,
+   "display": "NARC",
+   "category": "Special"
+  },
+  "NLRM": {
+   "id": 91,
+   "display": "NLRM",
+   "category": "Missile"
+  },
+  "NLRM_TORPEDO": {
+   "id": 114,
+   "display": "NLRM Torpedo",
+   "category": "Missile"
+  },
+  "PAC": {
+   "id": 90,
+   "display": "ProtoMech AC",
+   "category": "Ballistic"
+  },
+  "PIRANHA": {
+   "id": 74,
+   "display": "Piranha",
+   "category": "Missile"
+  },
+  "PLASMA": {
+   "id": 46,
+   "display": "Plasma Rifle",
+   "category": "Energy"
+  },
+  "RAIL_GUN": {
+   "id": 48,
+   "display": "Rail Gun",
+   "category": "Ballistic"
+  },
+  "RIFLE": {
+   "id": 92,
+   "display": "Rifle",
+   "category": "Ballistic"
+  },
+  "RL_BOMB": {
+   "id": 81,
+   "display": "RL Bomb",
+   "category": "Bomb"
+  },
+  "ROCKET_LAUNCHER": {
+   "id": 29,
+   "display": "Rocket Launcher",
+   "category": "Missile"
+  },
+  "SBGAUSS": {
+   "id": 47,
+   "display": "Silver Bullet Gauss",
+   "category": "Ballistic"
+  },
+  "SCC": {
+   "id": 70,
+   "display": "Sub-Capital Cannon",
+   "category": "Ballistic"
+  },
+  "SCREEN_LAUNCHER": {
+   "id": 62,
+   "display": "Screen Launcher",
+   "category": "Special"
+  },
+  "SNIPER": {
+   "id": 17,
+   "display": "Sniper",
+   "category": "Artillery"
+  },
+  "SNIPER_CANNON": {
+   "id": 84,
+   "display": "Sniper Cannon",
+   "category": "Artillery"
+  },
+  "SRM": {
+   "id": 9,
+   "display": "Short Range Missile",
+   "category": "Missile"
+  },
+  "SRM_ADVANCED": {
+   "id": 24,
+   "display": "Advanced SRM",
+   "category": "Missile"
+  },
+  "SRM_IMP": {
+   "id": 106,
+   "display": "Improved SRM",
+   "category": "Missile"
+  },
+  "SRM_PRIMITIVE": {
+   "id": 97,
+   "display": "Primitive SRM",
+   "category": "Missile"
+  },
+  "SRM_STREAK": {
+   "id": 11,
+   "display": "Streak SRM",
+   "category": "Missile"
+  },
+  "SRM_TORPEDO": {
+   "id": 10,
+   "display": "SRM Torpedo",
+   "category": "Missile"
+  },
+  "STINGRAY": {
+   "id": 73,
+   "display": "Stingray",
+   "category": "Missile"
+  },
+  "SWORDFISH": {
+   "id": 72,
+   "display": "Swordfish",
+   "category": "Missile"
+  },
+  "TASER": {
+   "id": 75,
+   "display": "Taser",
+   "category": "Special"
+  },
+  "TBOLT_10": {
+   "id": 50,
+   "display": "Thunderbolt 10",
+   "category": "Missile"
+  },
+  "TBOLT_15": {
+   "id": 51,
+   "display": "Thunderbolt 15",
+   "category": "Missile"
+  },
+  "TBOLT_20": {
+   "id": 52,
+   "display": "Thunderbolt 20",
+   "category": "Missile"
+  },
+  "TBOLT_5": {
+   "id": 49,
+   "display": "Thunderbolt 5",
+   "category": "Missile"
+  },
+  "THUMPER": {
+   "id": 18,
+   "display": "Thumper",
+   "category": "Artillery"
+  },
+  "THUMPER_CANNON": {
+   "id": 85,
+   "display": "Thumper Cannon",
+   "category": "Artillery"
+  },
+  "VEHICLE_FLAMER": {
+   "id": 2,
+   "display": "Vehicle Flamer",
+   "category": "Chemical"
+  },
+  "VGL": {
+   "id": 93,
+   "display": "Vehicle Grenade Launcher",
+   "category": "Special"
+  },
+  "WHITE_SHARK": {
+   "id": 58,
+   "display": "White Shark",
+   "category": "Missile"
+  },
+  "WHITE_SHARK_T": {
+   "id": 111,
+   "display": "White Shark-T",
+   "category": "Missile"
+  }
+ },
+ "sentinels": {
+  "BV_VARIABLE": {
+   "java": "Integer.MIN_VALUE",
+   "resolve": "rule",
+   "meaning": "Battle value is computed from the mounted instance."
+  },
+  "COST_VARIABLE": {
+   "java": "Integer.MIN_VALUE",
+   "resolve": "rule",
+   "meaning": "Cost is computed from the mounted instance."
+  },
+  "CRITICAL_SLOTS_VARIABLE": {
+   "java": "Integer.MIN_VALUE",
+   "resolve": "rule",
+   "meaning": "Slot count depends on the mounting unit."
+  },
+  "DAMAGE_ARTILLERY": {
+   "java": "-5",
+   "resolve": "rule",
+   "meaning": "Damage follows the artillery rules."
+  },
+  "DAMAGE_BY_CLUSTER_TABLE": {
+   "java": "-2",
+   "resolve": "rule",
+   "meaning": "Damage comes from the cluster hits table, driven by rackSize -- see the missile rules."
+  },
+  "DAMAGE_SPECIAL": {
+   "java": "-4",
+   "resolve": "rule",
+   "meaning": "Damage is resolved by weapon-specific rules."
+  },
+  "DAMAGE_VARIABLE": {
+   "java": "-3",
+   "resolve": "rule",
+   "meaning": "Damage varies with range bracket or ammo."
+  },
+  "TONNAGE_VARIABLE": {
+   "java": "Float.MIN_VALUE",
+   "resolve": "rule",
+   "meaning": "Weight depends on the mounting unit."
+  },
+  "WEAPON_NA": {
+   "java": "Integer.MIN_VALUE",
+   "resolve": "null",
+   "meaning": "Not applicable. On minimumRange this means the weapon has no minimum range at all; upstream's own checks are `> 0`, so the very negative value never reads as a real range."
+  }
+ }
+}

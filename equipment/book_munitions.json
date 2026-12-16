@@ -1,0 +1,235 @@
+{
+	"_source": {
+		"what": "Rounds the books print and MegaMek's data does not, and corrections the books make to its rows. Hand-written; a row with `patch` changes the fields it names on the row of that id.",
+		"rows": {
+			"ISArrowIVThunder Active-IVAmmo": "TO:AUE p.169; TO:AR p.152 (Thunder Active-IV: Arrow IV, an active minefield of 20, cost x3, IS D/X-X-E, prototype 3056, production 3065 per IO:AE p.54). Battle Value as the Vibrabomb-IV row.",
+			"Davy Crockett-M": "IO:AE p.169: a ton of nuclear ordnance for a Long Tom or an Arrow IV is one shot. No Battle Value (IO:AE p.160). IS/E, FFFF, prototype 2480 (TH) per the IO:AE p.57 tech table.",
+			"Nuclear missiles": "IO:AE p.160: nuclear weapons receive no Battle Value. The Type III is the Santa Ana (IO:AE p.170); the old spelling stays a name a unit file may use. The Alamo is IS/E, FFFF, prototype 2200 (TA) per the IO:AE p.57 tech table, an experimental weapon."
+		}
+	},
+	"entries": [
+		{
+			"name": "Arrow IV Thunder Active Ammo",
+			"id": "ISArrowIVThunder Active-IVAmmo",
+			"aliases": [
+				"ISArrowIVThunder Active-IV Ammo",
+				"ISArrowIV Thunder Active-IV Ammo",
+				"IS Thunder Active-IV Ammo Arrow",
+				"IS Arrow IV Thunder Active-IV Ammo",
+				"ISArrowIVAmmo - Thunder Active-IV",
+				"ISArrowIV Ammo - Thunder Active-IV",
+				"IS Ammo Arrow - Thunder Active-IV",
+				"IS Arrow IV Ammo - Thunder Active-IV"
+			],
+			"ammoType": "ARROW_IV",
+			"rackSize": 20,
+			"damagePerShot": 1,
+			"shots": 5,
+			"tonnage": 1.0,
+			"criticalSlots": 1,
+			"bv": 100,
+			"cost": 30000,
+			"techBase": "IS",
+			"shortName": "Arrow IV T-A",
+			"munition": "M_THUNDER_ACTIVE_IV",
+			"mutator": "Thunder Active-IV",
+			"weightRatio": 1,
+			"kgPerShot": 200,
+			"baseId": "ISArrowIVAmmo",
+			"tech": {
+				"base": "IS",
+				"rating": "D",
+				"level": "ADVANCED",
+				"availability": [
+					"X",
+					"X",
+					"E",
+					"E"
+				],
+				"is": [
+					3056,
+					3065,
+					-1,
+					-1,
+					-1
+				],
+				"clan": [
+					-1,
+					-1,
+					-1,
+					-1,
+					-1
+				]
+			},
+			"rulesBooks": [
+				"TO_AUE"
+			]
+		},
+		{
+			"id": "ISArrowIVDavy Crockett-MAmmo",
+			"patch": true,
+			"shots": 1,
+			"bv": 0,
+			"tech": {
+				"base": "IS",
+				"rating": "E",
+				"level": "EXPERIMENTAL",
+				"availability": [
+					"F",
+					"F",
+					"F",
+					"F"
+				],
+				"is": [
+					2480,
+					-1,
+					-1,
+					-1,
+					-1
+				],
+				"clan": [
+					-1,
+					-1,
+					-1,
+					-1,
+					-1
+				]
+			}
+		},
+		{
+			"id": "Davy Crockett-M Long Tom Ammo",
+			"patch": true,
+			"shots": 1,
+			"bv": 0,
+			"tech": {
+				"base": "IS",
+				"rating": "E",
+				"level": "EXPERIMENTAL",
+				"availability": [
+					"F",
+					"F",
+					"F",
+					"F"
+				],
+				"is": [
+					2480,
+					-1,
+					-1,
+					-1,
+					-1
+				],
+				"clan": [
+					-1,
+					-1,
+					-1,
+					-1,
+					-1
+				]
+			}
+		},
+		{
+			"id": "ProtoTypeArrowIVDavy Crockett-MAmmo",
+			"patch": true,
+			"shots": 1,
+			"bv": 0,
+			"tech": {
+				"base": "IS",
+				"rating": "E",
+				"level": "EXPERIMENTAL",
+				"availability": [
+					"F",
+					"F",
+					"F",
+					"F"
+				],
+				"is": [
+					2480,
+					-1,
+					-1,
+					-1,
+					-1
+				],
+				"clan": [
+					-1,
+					-1,
+					-1,
+					-1,
+					-1
+				]
+			}
+		},
+		{
+			"id": "Ammo Alamo",
+			"patch": true,
+			"bv": 0
+		},
+		{
+			"id": "Ammo Peacemaker",
+			"patch": true,
+			"bv": 0
+		},
+		{
+			"id": "Ammo AR10 Peacemaker",
+			"patch": true,
+			"bv": 0
+		},
+		{
+			"id": "Ammo Santa Anna",
+			"patch": true,
+			"bv": 0,
+			"name": "Santa Ana Ammo",
+			"aliases": [
+				"Ammo Santa Anna",
+				"SantaAnna Ammo",
+				"CLSantaAnna Ammo",
+				"Ammo Santa Ana",
+				"SantaAna Ammo",
+				"CLSantaAna Ammo",
+				"Santa Anna Ammo"
+			],
+			"shortName": "Santa Ana"
+		},
+		{
+			"id": "Ammo AR10 Santa Anna",
+			"patch": true,
+			"bv": 0,
+			"name": "AR10 Santa Ana Ammo",
+			"aliases": [
+				"Ammo AR10 Santa Anna",
+				"AR10 SantaAnna Ammo",
+				"Ammo AR10 Santa Ana",
+				"AR10 SantaAna Ammo",
+				"AR10 Santa Anna Ammo"
+			]
+		},
+		{
+			"id": "Alamo Missile",
+			"patch": true,
+			"tech": {
+				"base": "IS",
+				"rating": "E",
+				"level": "EXPERIMENTAL",
+				"availability": [
+					"F",
+					"F",
+					"F",
+					"F"
+				],
+				"is": [
+					2200,
+					-1,
+					-1,
+					-1,
+					-1
+				],
+				"clan": [
+					-1,
+					-1,
+					-1,
+					-1,
+					-1
+				]
+			}
+		}
+	]
+}

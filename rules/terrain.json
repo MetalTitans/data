@@ -1,0 +1,322 @@
+{
+ "_generated": {
+  "by": "extract_terrain.py",
+  "from": "upstream 0.51.01",
+  "kind": "terrain",
+  "warning": "Generated -- do not edit. Rerun the extractor when upstream updates. Corrections and house rules belong in an overrides file merged over this one; an edit made here is lost on the next run.",
+  "notes": {
+   "id": "Terrains.<JAVA>, and the index into upstream's `names`.",
+   "name": "How a `.board` file spells it. 2,409 board files ship with MegaMek and every one of them uses these.",
+   "levels": "What the LEVEL in `name:level` means, in upstream's own words. It differs per terrain: `woods:2` is heavy woods and `water:2` is two levels deep.",
+   "unnamed": "Names with no matching constant. They are real terrains -- upstream reaches them by index -- and are listed so a parser does not refuse a board that uses one."
+  }
+ },
+ "terrains": {
+  "woods": {
+   "id": 1,
+   "java": "WOODS",
+   "levels": "1: light 2: heavy 3: ultra"
+  },
+  "water": {
+   "id": 2,
+   "java": "WATER",
+   "levels": "level = depth"
+  },
+  "rough": {
+   "id": 3,
+   "java": "ROUGH",
+   "levels": "1: normal 2: ultra"
+  },
+  "rubble": {
+   "id": 4,
+   "java": "RUBBLE",
+   "levels": "1: light bldg 2: medium bldg 3: heavy"
+  },
+  "jungle": {
+   "id": 5,
+   "java": "JUNGLE",
+   "levels": "1: light 2: heavy 3: ultra"
+  },
+  "sand": {
+   "id": 6,
+   "java": "SAND",
+   "levels": null
+  },
+  "tundra": {
+   "id": 7,
+   "java": "TUNDRA",
+   "levels": null
+  },
+  "magma": {
+   "id": 8,
+   "java": "MAGMA",
+   "levels": "1: crust 2: liquid"
+  },
+  "planted_fields": {
+   "id": 9,
+   "java": "FIELDS",
+   "levels": null
+  },
+  "heavy_industrial": {
+   "id": 10,
+   "java": "INDUSTRIAL",
+   "levels": "level indicates height"
+  },
+  "space": {
+   "id": 11,
+   "java": "SPACE",
+   "levels": null
+  },
+  "pavement": {
+   "id": 12,
+   "java": "PAVEMENT",
+   "levels": null
+  },
+  "road": {
+   "id": 13,
+   "java": "ROAD",
+   "levels": "1: normal 2: alley 3: dirt 4: gravel"
+  },
+  "swamp": {
+   "id": 14,
+   "java": "SWAMP",
+   "levels": "1: normal 2: just became quicksand 3:"
+  },
+  "mud": {
+   "id": 15,
+   "java": "MUD",
+   "levels": null
+  },
+  "rapids": {
+   "id": 16,
+   "java": "RAPIDS",
+   "levels": "1: rapids 2: torrent"
+  },
+  "ice": {
+   "id": 17,
+   "java": "ICE",
+   "levels": null
+  },
+  "snow": {
+   "id": 18,
+   "java": "SNOW",
+   "levels": "1: thin 2: deep"
+  },
+  "fire": {
+   "id": 19,
+   "java": "FIRE",
+   "levels": "1: normal, fire 2: inferno fire, 3:"
+  },
+  "smoke": {
+   "id": 20,
+   "java": "SMOKE",
+   "levels": "1: light smoke 2: heavy smoke 3:light"
+  },
+  "geyser": {
+   "id": 21,
+   "java": "GEYSER",
+   "levels": "1: dormant 2: active 3: magma vent"
+  },
+  "building": {
+   "id": 22,
+   "java": "BUILDING",
+   "levels": "1: light 2: medium 3: heavy 4:"
+  },
+  "bldg_cf": {
+   "id": 23,
+   "java": "BLDG_CF",
+   "levels": null
+  },
+  "bldg_elev": {
+   "id": 24,
+   "java": "BLDG_ELEV",
+   "levels": null
+  },
+  "bldg_basement_type": {
+   "id": 25,
+   "java": "BLDG_BASEMENT_TYPE",
+   "levels": "level equals"
+  },
+  "bldg_class": {
+   "id": 26,
+   "java": "BLDG_CLASS",
+   "levels": "1: hangars 2: fortresses 3: gun"
+  },
+  "bldg_armor": {
+   "id": 27,
+   "java": "BLDG_ARMOR",
+   "levels": null
+  },
+  "bridge": {
+   "id": 28,
+   "java": "BRIDGE",
+   "levels": null
+  },
+  "bridge_cf": {
+   "id": 29,
+   "java": "BRIDGE_CF",
+   "levels": null
+  },
+  "bridge_elev": {
+   "id": 30,
+   "java": "BRIDGE_ELEV",
+   "levels": null
+  },
+  "fuel_tank": {
+   "id": 31,
+   "java": "FUEL_TANK",
+   "levels": null
+  },
+  "fuel_tank_cf": {
+   "id": 32,
+   "java": "FUEL_TANK_CF",
+   "levels": null
+  },
+  "fuel_tank_elev": {
+   "id": 33,
+   "java": "FUEL_TANK_ELEV",
+   "levels": null
+  },
+  "fuel_tank_magn": {
+   "id": 34,
+   "java": "FUEL_TANK_MAGN",
+   "levels": null
+  },
+  "impassable": {
+   "id": 35,
+   "java": "IMPASSABLE",
+   "levels": null
+  },
+  "solaris_elevator": {
+   "id": 36,
+   "java": "SOLARIS_ELEVATOR",
+   "levels": null
+  },
+  "fortified": {
+   "id": 37,
+   "java": "FORTIFIED",
+   "levels": null
+  },
+  "screen": {
+   "id": 38,
+   "java": "SCREEN",
+   "levels": null
+  },
+  "fluff": {
+   "id": 39,
+   "java": "FLUFF",
+   "levels": null
+  },
+  "arms": {
+   "id": 40,
+   "java": "ARMS",
+   "levels": "blown off arms for use as clubs, level"
+  },
+  "legs": {
+   "id": 41,
+   "java": "LEGS",
+   "levels": "blown off legs for use as clubs, level"
+  },
+  "metal_deposit": {
+   "id": 42,
+   "java": "METAL_CONTENT",
+   "levels": "Is there metal content that"
+  },
+  "bldg_base_collapsed": {
+   "id": 43,
+   "java": "BLDG_BASE_COLLAPSED",
+   "levels": "1 means collapsed"
+  },
+  "bldg_fluff": {
+   "id": 44,
+   "java": "BLDG_FLUFF",
+   "levels": "Ideally used to denote special bldg images"
+  },
+  "road_fluff": {
+   "id": 45,
+   "java": "ROAD_FLUFF",
+   "levels": "Ideally used to denote special road images"
+  },
+  "ground_fluff": {
+   "id": 46,
+   "java": "GROUND_FLUFF",
+   "levels": "Ideally used to denote special ground images"
+  },
+  "water_fluff": {
+   "id": 47,
+   "java": "WATER_FLUFF",
+   "levels": "Ideally used to denote special water images"
+  },
+  "cliff_top": {
+   "id": 48,
+   "java": "CLIFF_TOP",
+   "levels": null
+  },
+  "cliff_bottom": {
+   "id": 49,
+   "java": "CLIFF_BOTTOM",
+   "levels": null
+  },
+  "incline_top": {
+   "id": 50,
+   "java": "INCLINE_TOP",
+   "levels": null
+  },
+  "incline_bottom": {
+   "id": 51,
+   "java": "INCLINE_BOTTOM",
+   "levels": null
+  },
+  "incline_high_top": {
+   "id": 52,
+   "java": "INCLINE_HIGH_TOP",
+   "levels": null
+  },
+  "incline_high_bottom": {
+   "id": 53,
+   "java": "INCLINE_HIGH_BOTTOM",
+   "levels": null
+  },
+  "foliage_elev": {
+   "id": 54,
+   "java": "FOLIAGE_ELEV",
+   "levels": null
+  },
+  "black_ice": {
+   "id": 55,
+   "java": "BLACK_ICE",
+   "levels": null
+  },
+  "sky": {
+   "id": 56,
+   "java": "SKY",
+   "levels": null
+  },
+  "deployment_zone": {
+   "id": 57,
+   "java": "DEPLOYMENT_ZONE",
+   "levels": null
+  },
+  "hazardous_liquid": {
+   "id": 58,
+   "java": "HAZARDOUS_LIQUID",
+   "levels": null
+  },
+  "ultra_sublevel": {
+   "id": 59,
+   "java": "ULTRA_SUBLEVEL",
+   "levels": null
+  },
+  "bridge_repaired": {
+   "id": 60,
+   "java": "BRIDGE_REPAIRED",
+   "levels": null
+  },
+  "industrial_elevator": {
+   "id": 61,
+   "java": "INDUSTRIAL_ELEVATOR",
+   "levels": null
+  }
+ },
+ "unnamed": []
+}

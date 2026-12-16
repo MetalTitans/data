@@ -1,0 +1,675 @@
+{
+ "_generated": {
+  "by": "extract_components.py",
+  "from": "upstream 0.51.01",
+  "source": "verifier/TestMek.getWeightGyro, verifier/TestMek.getWeightCockpit, verifier/Structure.getWeightStructure, units/Mek.getHeatCapacity, units/InfantryMount, enums/MDAugmentationType",
+  "warning": "Generated -- do not edit. Rerun when upstream updates.",
+  "notes": {
+   "gyroTypes": "weightMultiplier applies to ceil(engineRating / 100), then ceilings to the half ton.",
+   "cockpitTypes": "A flat tonnage.",
+   "structureTypes": "massFraction of the unit's mass, ceilinged to the half ton. superHeavyMassFraction and tripodMultiplier are recorded but not yet read by any rule.",
+   "heatSinkTypes": "Points of heat shed per sink per turn.",
+   "infantryMounts": "InfantryMount.sampleMounts, read from the Java: the beasts a .blk names as \"Beast:<name>\", each beast's weight in tons and its BeastSize.",
+   "beastSizes": "InfantryMount.BeastSize: troopers a creature carries, how many to a platoon, the support weapons a squad on one may carry, and the anti-'Mech attacks it allows.",
+   "mdAugmentations": "MDAugmentationType, read from the Java: the crew option an infantry .blk's <augmentation> names and its price per trooper in C-bills.",
+   "mtfNames": "Spellings MEASURED across the 4,295 shipped .mtf files, not guessed."
+  }
+ },
+ "gyroTypes": [
+  {
+   "id": "standard",
+   "java": "default",
+   "name": "Standard",
+   "mtfNames": [
+    "Standard Gyro"
+   ],
+   "weightMultiplier": 1.0
+  },
+  {
+   "id": "xl",
+   "java": "GYRO_XL",
+   "name": "XL",
+   "mtfNames": [
+    "XL Gyro"
+   ],
+   "weightMultiplier": 0.5
+  },
+  {
+   "id": "compact",
+   "java": "GYRO_COMPACT",
+   "name": "Compact",
+   "mtfNames": [
+    "Compact Gyro"
+   ],
+   "weightMultiplier": 1.5
+  },
+  {
+   "id": "heavy_duty",
+   "java": "GYRO_HEAVY_DUTY",
+   "name": "Heavy Duty",
+   "mtfNames": [
+    "Heavy Duty Gyro"
+   ],
+   "weightMultiplier": 2.0
+  },
+  {
+   "id": "superheavy",
+   "java": "GYRO_SUPERHEAVY",
+   "name": "Superheavy",
+   "mtfNames": [
+    "Superheavy Gyro"
+   ],
+   "weightMultiplier": 2.0
+  },
+  {
+   "id": "none",
+   "java": "GYRO_NONE",
+   "name": "None",
+   "mtfNames": [
+    "None"
+   ],
+   "weightMultiplier": 0.0
+  }
+ ],
+ "cockpitTypes": [
+  {
+   "id": "standard",
+   "java": "default",
+   "name": "Standard",
+   "mtfNames": [
+    "Standard Cockpit"
+   ],
+   "tons": 3.0
+  },
+  {
+   "id": "industrial",
+   "java": "default",
+   "name": "Industrial",
+   "mtfNames": [
+    "Industrial Cockpit"
+   ],
+   "tons": 3.0
+  },
+  {
+   "id": "small",
+   "java": "COCKPIT_SMALL",
+   "name": "Small",
+   "mtfNames": [
+    "Small Cockpit"
+   ],
+   "tons": 2.0
+  },
+  {
+   "id": "torso_mounted",
+   "java": "COCKPIT_TORSO_MOUNTED",
+   "name": "Torso-Mounted",
+   "mtfNames": [
+    "Torso-Mounted Cockpit"
+   ],
+   "tons": 4.0
+  },
+  {
+   "id": "vrrp",
+   "java": "COCKPIT_VRRP",
+   "name": "Virtual Reality Piloting Pod",
+   "mtfNames": [
+    "Virtual Reality Piloting Pod",
+    "VRPP"
+   ],
+   "tons": 3.0
+  },
+  {
+   "id": "dual",
+   "java": "COCKPIT_DUAL",
+   "name": "Dual",
+   "mtfNames": [
+    "Dual Cockpit"
+   ],
+   "tons": 4.0
+  },
+  {
+   "id": "interface",
+   "java": "COCKPIT_INTERFACE",
+   "name": "Interface",
+   "mtfNames": [
+    "Interface Cockpit"
+   ],
+   "tons": 4.0
+  },
+  {
+   "id": "quadvee",
+   "java": "COCKPIT_QUADVEE",
+   "name": "QuadVee",
+   "mtfNames": [
+    "QuadVee Cockpit"
+   ],
+   "tons": 4.0
+  },
+  {
+   "id": "tripod",
+   "java": "COCKPIT_TRIPOD",
+   "name": "Tripod",
+   "mtfNames": [
+    "Tripod Cockpit"
+   ],
+   "tons": 4.0
+  },
+  {
+   "id": "tripod_industrial",
+   "java": "COCKPIT_TRIPOD_INDUSTRIAL",
+   "name": "Tripod Industrial",
+   "mtfNames": [
+    "Tripod Industrial Cockpit"
+   ],
+   "tons": 4.0
+  },
+  {
+   "id": "superheavy",
+   "java": "COCKPIT_SUPERHEAVY",
+   "name": "Superheavy",
+   "mtfNames": [
+    "Superheavy Cockpit"
+   ],
+   "tons": 4.0
+  },
+  {
+   "id": "superheavy_industrial",
+   "java": "COCKPIT_SUPERHEAVY_INDUSTRIAL",
+   "name": "Superheavy Industrial",
+   "mtfNames": [
+    "Superheavy Industrial Cockpit"
+   ],
+   "tons": 4.0
+  },
+  {
+   "id": "primitive",
+   "java": "COCKPIT_PRIMITIVE",
+   "name": "Primitive",
+   "mtfNames": [
+    "Primitive Cockpit"
+   ],
+   "tons": 5.0
+  },
+  {
+   "id": "primitive_industrial",
+   "java": "COCKPIT_PRIMITIVE_INDUSTRIAL",
+   "name": "Primitive Industrial",
+   "mtfNames": [
+    "Primitive Industrial Cockpit"
+   ],
+   "tons": 5.0
+  },
+  {
+   "id": "superheavy_tripod",
+   "java": "COCKPIT_SUPERHEAVY_TRIPOD",
+   "name": "Superheavy Tripod",
+   "mtfNames": [
+    "Superheavy Tripod Cockpit"
+   ],
+   "tons": 5.0
+  },
+  {
+   "id": "superheavy_tripod_industrial",
+   "java": "COCKPIT_SUPERHEAVY_TRIPOD_INDUSTRIAL",
+   "name": "Superheavy Tripod Industrial",
+   "mtfNames": [
+    "Superheavy Tripod Industrial Cockpit"
+   ],
+   "tons": 5.0
+  },
+  {
+   "id": "small_command_console",
+   "java": "COCKPIT_SMALL_COMMAND_CONSOLE",
+   "name": "Small Command Console",
+   "mtfNames": [
+    "Small Command Console"
+   ],
+   "tons": 5.0
+  },
+  {
+   "id": "command_console",
+   "java": "COCKPIT_COMMAND_CONSOLE",
+   "name": "Command Console",
+   "mtfNames": [
+    "Command Console"
+   ],
+   "tons": 6.0
+  },
+  {
+   "id": "superheavy_command_console",
+   "java": "COCKPIT_SUPERHEAVY_COMMAND_CONSOLE",
+   "name": "Superheavy Command Console",
+   "mtfNames": [
+    "Superheavy Command Console"
+   ],
+   "tons": 7.0
+  }
+ ],
+ "structureTypes": [
+  {
+   "id": "standard",
+   "java": "T_STRUCTURE_STANDARD",
+   "name": "Standard",
+   "mtfNames": [
+    "Standard",
+    "IS Standard",
+    "Clan Standard"
+   ],
+   "massFraction": 0.1,
+   "superHeavyMassFraction": 0.2
+  },
+  {
+   "id": "endo_steel",
+   "java": "T_STRUCTURE_ENDO_STEEL",
+   "name": "Endo Steel",
+   "mtfNames": [
+    "Endo Steel",
+    "IS Endo Steel",
+    "Clan Endo Steel",
+    "Endo-Steel"
+   ],
+   "massFraction": 0.05,
+   "superHeavyMassFraction": 0.1
+  },
+  {
+   "id": "endo_steel_prototype",
+   "java": "T_STRUCTURE_ENDO_PROTOTYPE",
+   "name": "Endo Steel Prototype",
+   "mtfNames": [
+    "Endo Steel Prototype",
+    "IS Endo Steel Prototype"
+   ],
+   "massFraction": 0.05,
+   "superHeavyMassFraction": 0.05
+  },
+  {
+   "id": "reinforced",
+   "java": "T_STRUCTURE_REINFORCED",
+   "name": "Reinforced",
+   "mtfNames": [
+    "Reinforced",
+    "IS Reinforced",
+    "Clan Reinforced"
+   ],
+   "massFraction": 0.2,
+   "superHeavyMassFraction": 0.2
+  },
+  {
+   "id": "composite",
+   "java": "T_STRUCTURE_COMPOSITE",
+   "name": "Composite",
+   "mtfNames": [
+    "Composite",
+    "IS Composite",
+    "Clan Composite"
+   ],
+   "massFraction": 0.05,
+   "superHeavyMassFraction": 0.05
+  },
+  {
+   "id": "industrial",
+   "java": "T_STRUCTURE_INDUSTRIAL",
+   "name": "Industrial",
+   "mtfNames": [
+    "Industrial",
+    "IS Industrial",
+    "Clan Industrial"
+   ],
+   "massFraction": 0.2,
+   "superHeavyMassFraction": 0.4
+  },
+  {
+   "id": "endo_composite",
+   "java": "T_STRUCTURE_ENDO_COMPOSITE",
+   "name": "Endo-Composite",
+   "mtfNames": [
+    "Endo-Composite",
+    "IS Endo-Composite",
+    "Clan Endo-Composite"
+   ],
+   "massFraction": 0.075,
+   "superHeavyMassFraction": 0.15
+  }
+ ],
+ "tripodMultiplier": 1.1,
+ "heatSinkTypes": [
+  {
+   "id": "single",
+   "java": "F_HEAT_SINK",
+   "name": "Single",
+   "mtfNames": [
+    "Single",
+    "IS Single",
+    "Clan Single"
+   ],
+   "dissipation": 1
+  },
+  {
+   "id": "double",
+   "java": "F_DOUBLE_HEAT_SINK",
+   "name": "Double",
+   "mtfNames": [
+    "Double",
+    "IS Double",
+    "Clan Double"
+   ],
+   "dissipation": 2
+  },
+  {
+   "id": "laser",
+   "java": "F_DOUBLE_HEAT_SINK",
+   "name": "Laser",
+   "mtfNames": [
+    "Laser",
+    "Clan Laser"
+   ],
+   "dissipation": 2
+  },
+  {
+   "id": "prototype_double",
+   "java": "F_IS_DOUBLE_HEAT_SINK_PROTOTYPE",
+   "name": "Double Prototype",
+   "mtfNames": [],
+   "dissipation": 2,
+   "notInCorpus": true
+  },
+  {
+   "id": "compact",
+   "java": "F_HEAT_SINK",
+   "name": "Compact",
+   "mtfNames": [
+    "Compact"
+   ],
+   "dissipation": 1,
+   "ambiguous": true
+  }
+ ],
+ "beastSizes": {
+  "LARGE": {
+   "troopsPerCreature": 1,
+   "creaturesPerPlatoon": 21,
+   "supportWeaponsPerCreature": 0,
+   "canMakeLegAttacks": true,
+   "canMakeSwarmAttacks": true
+  },
+  "VERY_LARGE": {
+   "troopsPerCreature": 2,
+   "creaturesPerPlatoon": 7,
+   "supportWeaponsPerCreature": 2,
+   "canMakeLegAttacks": true,
+   "canMakeSwarmAttacks": false
+  },
+  "MONSTROUS": {
+   "troopsPerCreature": 4,
+   "creaturesPerPlatoon": 2,
+   "supportWeaponsPerCreature": 3,
+   "canMakeLegAttacks": false,
+   "canMakeSwarmAttacks": false
+  }
+ },
+ "infantryMounts": [
+  {
+   "name": "Donkey",
+   "size": "LARGE",
+   "weight": 0.15,
+   "movementPoints": 2,
+   "movementMode": "INF_LEG",
+   "secondaryGroundMP": 0,
+   "damageDivisor": 1.0
+  },
+  {
+   "name": "Coventry Kangaroo",
+   "size": "LARGE",
+   "weight": 0.11,
+   "movementPoints": 3,
+   "movementMode": "INF_LEG",
+   "secondaryGroundMP": 0,
+   "damageDivisor": 1.0
+  },
+  {
+   "name": "Horse",
+   "size": "LARGE",
+   "weight": 0.5,
+   "movementPoints": 3,
+   "movementMode": "INF_LEG",
+   "secondaryGroundMP": 0,
+   "damageDivisor": 1.0
+  },
+  {
+   "name": "Camel",
+   "size": "LARGE",
+   "weight": 0.65,
+   "movementPoints": 2,
+   "movementMode": "INF_LEG",
+   "secondaryGroundMP": 0,
+   "damageDivisor": 1.0
+  },
+  {
+   "name": "Branth",
+   "size": "LARGE",
+   "weight": 0.72,
+   "movementPoints": 6,
+   "movementMode": "VTOL",
+   "secondaryGroundMP": 0,
+   "damageDivisor": 1.0
+  },
+  {
+   "name": "Odessan Raxx",
+   "size": "LARGE",
+   "weight": 2.4,
+   "movementPoints": 2,
+   "movementMode": "INF_LEG",
+   "secondaryGroundMP": 0,
+   "damageDivisor": 1.0
+  },
+  {
+   "name": "Tabiranth",
+   "size": "LARGE",
+   "weight": 0.25,
+   "movementPoints": 2,
+   "movementMode": "INF_LEG",
+   "secondaryGroundMP": 0,
+   "damageDivisor": 1.0
+  },
+  {
+   "name": "Tariq",
+   "size": "LARGE",
+   "weight": 0.51,
+   "movementPoints": 5,
+   "movementMode": "INF_LEG",
+   "secondaryGroundMP": 0,
+   "damageDivisor": 1.0
+  },
+  {
+   "name": "Elephant",
+   "size": "VERY_LARGE",
+   "weight": 6.0,
+   "movementPoints": 2,
+   "movementMode": "INF_LEG",
+   "secondaryGroundMP": 0,
+   "damageDivisor": 2.0
+  },
+  {
+   "name": "Orca",
+   "size": "VERY_LARGE",
+   "weight": 7.2,
+   "movementPoints": 5,
+   "movementMode": "SUBMARINE",
+   "secondaryGroundMP": 0,
+   "damageDivisor": 2.0
+  },
+  {
+   "name": "Hipposaur",
+   "size": "MONSTROUS",
+   "weight": 35.5,
+   "movementPoints": 2,
+   "movementMode": "SUBMARINE",
+   "secondaryGroundMP": 1,
+   "damageDivisor": 4.0
+  }
+ ],
+ "mdAugmentations": [
+  {
+   "id": "PAIN_SHUNT",
+   "option": "artificial_pain_shunt",
+   "name": "Artificial Pain Shunt",
+   "cost": 500000
+  },
+  {
+   "id": "COMM_IMPLANT",
+   "option": "comm_implant",
+   "name": "Communications Implant",
+   "cost": 8000
+  },
+  {
+   "id": "BOOSTED_COMM_IMPLANT",
+   "option": "boost_comm_implant",
+   "name": "Boosted Communications Implant",
+   "cost": 8000
+  },
+  {
+   "id": "CYBER_IMP_AUDIO",
+   "option": "cyber_imp_audio",
+   "name": "Sensory Implants (Audio)",
+   "cost": 650000
+  },
+  {
+   "id": "CYBER_IMP_VISUAL",
+   "option": "cyber_imp_visual",
+   "name": "Sensory Implants (IR/EM)",
+   "cost": 650000
+  },
+  {
+   "id": "CYBER_IMP_LASER",
+   "option": "cyber_imp_laser",
+   "name": "Sensory Implants (Laser)",
+   "cost": 600000
+  },
+  {
+   "id": "CYBER_IMP_TELE",
+   "option": "cyber_imp_tele",
+   "name": "Sensory Implants (Telescopic)",
+   "cost": 600000
+  },
+  {
+   "id": "MM_IMPLANTS",
+   "option": "mm_implants",
+   "name": "Multi-Modal Sensory Implants",
+   "cost": 900000
+  },
+  {
+   "id": "ENH_MM_IMPLANTS",
+   "option": "enh_mm_implants",
+   "name": "Enhanced Multi-Modal Sensory Implants",
+   "cost": 1600000
+  },
+  {
+   "id": "FILTRATION",
+   "option": "filtration_implants",
+   "name": "Filtration Implants",
+   "cost": 60000
+  },
+  {
+   "id": "GAS_EFFUSER_PHEROMONE",
+   "option": "gas_effuser_pheromone",
+   "name": "Gas Effuser Implant (Pheromone)",
+   "cost": 40000
+  },
+  {
+   "id": "GAS_EFFUSER_TOXIN",
+   "option": "gas_effuser_toxin",
+   "name": "Gas Effuser Implant (Toxin)",
+   "cost": 10000
+  },
+  {
+   "id": "DERMAL_ARMOR",
+   "option": "dermal_armor",
+   "name": "Dermal Armor Implants",
+   "cost": 1500000
+  },
+  {
+   "id": "DERMAL_CAMO_ARMOR",
+   "option": "dermal_camo_armor",
+   "name": "Dermal Camouflage Implants",
+   "cost": 1100000
+  },
+  {
+   "id": "TSM_IMPLANT",
+   "option": "tsm_implant",
+   "name": "Triple-Strength Myomer Implants",
+   "cost": 2500000
+  },
+  {
+   "id": "TRIPLE_CORE_PROCESSOR",
+   "option": "triple_core_processor",
+   "name": "Triple-Core Processor Implant",
+   "cost": 3000000
+  },
+  {
+   "id": "VDNI",
+   "option": "vdni",
+   "name": "Vehicular Direct Neural Interface",
+   "cost": 1400000
+  },
+  {
+   "id": "BVDNI",
+   "option": "bvdni",
+   "name": "Buffered VDNI",
+   "cost": 2000000
+  },
+  {
+   "id": "PROTO_DNI",
+   "option": "proto_dni",
+   "name": "Prototype Direct Neural Interface",
+   "cost": 2500000
+  },
+  {
+   "id": "SUICIDE_IMPLANTS",
+   "option": "suicide_implants",
+   "name": "Explosive Suicide Implant",
+   "cost": 250
+  },
+  {
+   "id": "PL_MASC",
+   "option": "pl_masc",
+   "name": "Prosthetic Leg MASC",
+   "cost": 255000
+  },
+  {
+   "id": "PL_ENHANCED",
+   "option": "pl_enhanced",
+   "name": "Prosthetic Limb, Enhanced",
+   "cost": 100000
+  },
+  {
+   "id": "PL_I_ENHANCED",
+   "option": "pl_ienhanced",
+   "name": "Prosthetic Limb, Improved Enhanced",
+   "cost": 202000
+  },
+  {
+   "id": "PL_EXTRA_LIMBS",
+   "option": "pl_extra_limbs",
+   "name": "Prosthetic Limb, Extraneous",
+   "cost": 400000
+  },
+  {
+   "id": "PL_TAIL",
+   "option": "pl_tail",
+   "name": "Prosthetic Tail, Enhanced",
+   "cost": 60000
+  },
+  {
+   "id": "PL_GLIDER",
+   "option": "pl_glider",
+   "name": "Prosthetic Glider Wings",
+   "cost": 90000
+  },
+  {
+   "id": "PL_FLIGHT",
+   "option": "pl_flight",
+   "name": "Prosthetic Powered Flight Wings",
+   "cost": 120000
+  }
+ ]
+}

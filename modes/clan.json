@@ -1,0 +1,33 @@
+{
+	"_comment": "The Clan game mode: Clan trials by the MechWarrior's Guide to the Clans, fought under the Gladiatura rulebook's duel rules, Clan BattleMechs only.",
+	"id": "clan",
+	"rulebooks": [
+		"gladiatura"
+	],
+	"defaultRulebook": "gladiatura",
+	"hexMeters": 7.5,
+	"unitTypes": [
+		"BattleMech"
+	],
+	"_rosterComment": "The 'Mechs the hangar offers: every Clan 'Mech with a model to draw it.",
+	"roster": {
+		"chassis": [],
+		"clan": true,
+		"modeledOnly": true
+	},
+	"_optionsComment": "The options a new lobby starts with, and the trials one of which is always chosen: a Clan match is always a trial.",
+	"options": {
+		"gladiatura_trial_position": true,
+		"gladiatura_zellbrigen": true
+	},
+	"oneOf": [
+		"gladiatura_trial_position",
+		"gladiatura_trial_grievance"
+	],
+	"_menusComment": "The main menu entries the mode hides: the random force builds armies, not duels; unit lists and the Ludus have no place among Clan warriors.",
+	"hiddenMenus": [
+		"forces",
+		"randomForce",
+		"ludus"
+	]
+}

@@ -1,0 +1,683 @@
+{
+ "_generated": {
+  "by": "extract_quirks.py",
+  "from": "upstream 0.51.01",
+  "kind": "quirks",
+  "warning": "Generated -- do not edit. Rerun the extractor when upstream updates.",
+  "notes": {
+   "id": "The internal name a unit file's quirk line uses.",
+   "name": "What upstream shows: its options messages' displayableName.",
+   "kind": "boolean, string, integer or choice, from the default value."
+  }
+ },
+ "quirks": [
+  {
+   "id": "animalistic",
+   "name": "Animalistic Appearance",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "anti_air",
+   "name": "Anti-Aircraft Targeting",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "atmo_flyer",
+   "name": "Atmospheric Flyer",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "battle_computer",
+   "name": "Battle Computer",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "barrel_fists_la",
+   "name": "Barrel Fists (LA)",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "barrel_fists_ra",
+   "name": "Barrel Fists (RA)",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "battle_fists_la",
+   "name": "Battle Fists (LA)",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "battle_fists_ra",
+   "name": "Battle Fists (RA)",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "combat_computer",
+   "name": "Combat Computer",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "command_mech",
+   "name": "Command 'Mek",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "compact_mech",
+   "name": "Compact 'Mek",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "cowl",
+   "name": "Cowl",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "directional_torso_mount",
+   "name": "Directional Torso Mount",
+   "kind": "string",
+   "group": "posQuirk"
+  },
+  {
+   "id": "directional_torso_mount_360",
+   "name": "Directional Torso Mount (360)",
+   "kind": "string",
+   "group": "posQuirk"
+  },
+  {
+   "id": "distracting",
+   "name": "Distracting",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "docking_arms",
+   "name": "Docking Arms",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "easy_maintain",
+   "name": "Easy to Maintain",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "easy_pilot",
+   "name": "Easy to Pilot",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "ext_twist",
+   "name": "Extended Torso Twist",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "fast_reload",
+   "name": "Fast Reload",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "fine_manipulators",
+   "name": "Fine Manipulators",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "good_rep_1",
+   "name": "Good Reputation (1)",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "good_rep_2",
+   "name": "Good Reputation (2)",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "hyper_actuator",
+   "name": "Hyper-Extending Actuators",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "imp_com",
+   "name": "Improved Communications",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "imp_life_support",
+   "name": "Improved Life Support",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "imp_target_long",
+   "name": "Improved Targeting (Long)",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "imp_target_med",
+   "name": "Improved Targeting (Medium)",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "imp_target_short",
+   "name": "Improved Targeting (Short)",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "imp_sensors",
+   "name": "Improved Sensors",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "internal_bomb",
+   "name": "Internal Bomb Bay",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "low_profile",
+   "name": "Narrow/Low Profile",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "multi_trac",
+   "name": "Multi-Trac",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "nimble_jumper",
+   "name": "Nimble Jumper",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "overhead_arms",
+   "name": "Overhead Arms",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "power_reverse",
+   "name": "Power Reverse",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "pro_actuator",
+   "name": "Protected Actuators",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "reinforced_legs",
+   "name": "Reinforced Legs",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "rugged_1",
+   "name": "Rugged (1 Point)",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "rugged_2",
+   "name": "Rugged (2 Point)",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "rumble_seat",
+   "name": "Rumble Seat (Legacy)",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "scout_bike",
+   "name": "Scout Bike",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "searchlight",
+   "name": "Searchlight",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "stable",
+   "name": "Stable",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "trailer_hitch",
+   "name": "Trailer Hitch",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "ubiquitous_is",
+   "name": "Ubiquitous (Inner Sphere)",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "ubiquitous_clan",
+   "name": "Ubiquitous (Clans)",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "variable_range_targeting",
+   "name": "Variable Range Targeting",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "vestigial_hands_la",
+   "name": "Vestigial Hands (Left)",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "vestigial_hands_ra",
+   "name": "Vestigial Hands (Right)",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "vtol_rotor_coaxial",
+   "name": "VTOL Rotor Arrangement (Co-Axial)",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "vtol_rotor_dual",
+   "name": "VTOL Rotor Arrangement (Dual Rotors)",
+   "kind": "boolean",
+   "group": "posQuirk"
+  },
+  {
+   "id": "bad_rep_is",
+   "name": "Bad Reputation (Inner Sphere)",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "bad_rep_clan",
+   "name": "Bad Reputation (Clan)",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "cramped_cockpit",
+   "name": "Cramped Cockpit",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "difficult_eject",
+   "name": "Difficult Ejection",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "difficult_maintain",
+   "name": "Difficult to Maintain",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "em_inter_whole",
+   "name": "EM Interference (Whole Unit)",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "exp_actuator",
+   "name": "Exposed Actuators",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "flawed_cooling",
+   "name": "Flawed Cooling System",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "fragile_fuel",
+   "name": "Fragile Fuel Tank",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "gas_hog",
+   "name": "Gas Hog",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "hard_pilot",
+   "name": "Hard to Pilot",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "illegal_design",
+   "name": "Illegal Design",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "large_dropper",
+   "name": "Large DropShip",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "low_arms",
+   "name": "Low-Mounted Arms",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "no_arms",
+   "name": "No/Minimal Arms",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "no_eject",
+   "name": "No Ejection System",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "no_twist",
+   "name": "No Torso Twist (Legacy)",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "non_standard",
+   "name": "Non-Standard Parts",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "obsolete",
+   "name": "Obsolete",
+   "kind": "string",
+   "group": "negQuirk"
+  },
+  {
+   "id": "poor_life_support",
+   "name": "Poor Life Support",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "poor_performance",
+   "name": "Poor Performance",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "poor_sealing",
+   "name": "Poor Sealing",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "poor_target_long",
+   "name": "Poor Targeting (Long)",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "poor_target_med",
+   "name": "Poor Targeting (Medium)",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "poor_target_short",
+   "name": "Poor Targeting (Short)",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "poor_work",
+   "name": "Poor Workmanship",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "prototype",
+   "name": "Prototype",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "ramshackle",
+   "name": "Ramshackle",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "sensor_ghosts",
+   "name": "Sensor Ghosts",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "susceptible_cws",
+   "name": "Susceptible to Centurion Weapon System",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "unbalanced",
+   "name": "Unbalanced",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "unstreamlined",
+   "name": "Un-streamlined",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "weak_head_1",
+   "name": "Weak Head Armor (1)",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "weak_head_2",
+   "name": "Weak Head Armor (2)",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "weak_head_3",
+   "name": "Weak Head Armor (3)",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "weak_head_4",
+   "name": "Weak Head Armor (4)",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "weak_head_5",
+   "name": "Weak Head Armor (5)",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "weak_legs",
+   "name": "Weak Legs",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "weak_undercarriage",
+   "name": "Weak Undercarriage",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "atmo_instability",
+   "name": "Atmospheric Flight Instability",
+   "kind": "boolean",
+   "group": "negQuirk"
+  },
+  {
+   "id": "oversized",
+   "name": "Oversized",
+   "kind": "boolean",
+   "group": "negQuirk"
+  }
+ ],
+ "weaponQuirks": [
+  {
+   "id": "accurate",
+   "name": "Accurate Weapon",
+   "kind": "boolean",
+   "group": "wpnQuirk"
+  },
+  {
+   "id": "inaccurate",
+   "name": "Inaccurate Weapon",
+   "kind": "boolean",
+   "group": "wpnQuirk"
+  },
+  {
+   "id": "stable_weapon",
+   "name": "Stabilized Weapon",
+   "kind": "boolean",
+   "group": "wpnQuirk"
+  },
+  {
+   "id": "imp_cooling",
+   "name": "Improved Cooling Jacket",
+   "kind": "boolean",
+   "group": "wpnQuirk"
+  },
+  {
+   "id": "poor_cooling",
+   "name": "Poor Cooling Jacket",
+   "kind": "boolean",
+   "group": "wpnQuirk"
+  },
+  {
+   "id": "no_cooling",
+   "name": "No Cooling Jacket",
+   "kind": "boolean",
+   "group": "wpnQuirk"
+  },
+  {
+   "id": "exposed_linkage",
+   "name": "Exposed Weapon Linkage",
+   "kind": "boolean",
+   "group": "wpnQuirk"
+  },
+  {
+   "id": "ammo_feed_problems",
+   "name": "Ammo Feed Problems",
+   "kind": "boolean",
+   "group": "wpnQuirk"
+  },
+  {
+   "id": "static_feed",
+   "name": "Static Ammo Feed",
+   "kind": "boolean",
+   "group": "wpnQuirk"
+  },
+  {
+   "id": "em_interference",
+   "name": "EM Interference",
+   "kind": "boolean",
+   "group": "wpnQuirk"
+  },
+  {
+   "id": "fast_reload",
+   "name": "Fast Reload",
+   "kind": "boolean",
+   "group": "wpnQuirk"
+  },
+  {
+   "id": "direct_torso_mount",
+   "name": "Directional Torso Mount",
+   "kind": "boolean",
+   "group": "wpnQuirk"
+  },
+  {
+   "id": "direct_torso_mount_quad",
+   "name": "Directional Torso Mount (360)",
+   "kind": "boolean",
+   "group": "wpnQuirk"
+  },
+  {
+   "id": "mod_weapons",
+   "name": "Modular Weapon",
+   "kind": "boolean",
+   "group": "wpnQuirk"
+  },
+  {
+   "id": "jettison_capable",
+   "name": "Jettison-Capable Weapon",
+   "kind": "boolean",
+   "group": "wpnQuirk"
+  },
+  {
+   "id": "non_functional",
+   "name": "Non-Functional",
+   "kind": "boolean",
+   "group": "wpnQuirk"
+  },
+  {
+   "id": "misrepaired_weapon",
+   "name": "Misrepaired Weapon",
+   "kind": "boolean",
+   "group": "wpnQuirk"
+  },
+  {
+   "id": "misreplaced_weapon",
+   "name": "Misreplaced Weapon",
+   "kind": "boolean",
+   "group": "wpnQuirk"
+  }
+ ]
+}
