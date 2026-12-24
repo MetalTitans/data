@@ -6,10 +6,11 @@
   "warning": "Generated -- do not edit. Rerun when upstream updates.",
   "verified": "Nine facts checked against the source, including that a tripod's gunner sits in a different slot from its pilot.",
   "notes": {
-   "byCockpit": "Which layout a 'Mech has, and it is the COCKPIT that decides -- Mek's constructor switches on it. Keyed by the string a `cockpit:` header carries. A cockpit that is not listed seats a SINGLE crew, which is most of them.",
+   "byCockpit": "Which layout a 'Mech has, and it is the COCKPIT that decides -- MegaMek's constructor for a 'Mech switches on it. Keyed by the string a `cockpit:` header carries. A cockpit that is not listed seats a SINGLE crew, which is most of them.",
    "default": "The layout for any cockpit byCockpit does not name.",
    "layouts": "CrewType. Each slot carries its OWN skills and its own hits, so a gunner can be knocked out while the pilot walks the 'Mech home.",
    "positions": "Which slot answers for which job. Absent means the layout has nobody in that job -- upstream writes -1, which is not carried across.",
+   "maxPrimaryTargets": "Upstream's, except a dual cockpit's: 1, not upstream's 2. The books print extra primary targets only for a tripod (Core p.236, IO p.158) and a QuadVee (IO).",
    "death": "Crew.DEATH: hits at or above this are fatal.",
    "maxSkill": "Crew.MAX_SKILL: the worst a skill can be.",
    "consciousness": "RulesCharts.escalatingFailure, which RulesPilot.pilotHits rolls against ONCE PER HIT TAKEN -- the first hit is a 3+, the second a 5+. Both rule systems inherit this chart from the abstract base, so it is one table and not two.",
@@ -102,7 +103,7 @@
    ],
    "pilotPos": 0,
    "gunnerPos": 1,
-   "maxPrimaryTargets": 2
+   "maxPrimaryTargets": 1
   },
   "COMMAND_CONSOLE": {
    "roles": [

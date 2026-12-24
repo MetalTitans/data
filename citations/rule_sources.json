@@ -6197,7 +6197,7 @@
 				{
 					"book": "core_rules",
 					"page": 80,
-					"section": "Interrupted DFA: a cancelled DFA lands as a normal jump",
+					"section": "Interrupted DFA: a canceled DFA lands as a normal jump",
 					"verified": true
 				}
 			]
